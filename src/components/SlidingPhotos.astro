@@ -69,7 +69,10 @@ const FRAMES = 3;
     border: 24px solid transparent;
     border-image: var(--theme-border-img) 16 stretch;
     transform: translateX(-50%);
-    animation: 12s linear infinite;
+    /* Longhands on purpose: a shorthand without a name gets mangled by the CSS minifier. */
+    animation-duration: 12s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
     /* Spread the frames out along the loop. */
     animation-delay: calc(-8s / 3 * var(--i));
   }
