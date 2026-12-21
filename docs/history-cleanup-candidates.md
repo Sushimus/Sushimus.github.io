@@ -1,6 +1,6 @@
 # Git history cleanup — candidate list
 
-_Generated 2026-12-21. These files exist **only in old commits** (their contents are not in the current site). Nothing has been removed._
+_Generated 2026-12-21. These files exist **only in old commits** (their contents are not in the current site). **Done 2026-12-21:** Rex and the old-site media (images/video/audio) were stripped from history; old-site media was backed up first. Brew files were kept and restored to `src/assets/photos/brew/archive/`. Old code files were left in history._
 
 ## Rex (old "good noodle" gallery, 2020)
 

@@ -4,15 +4,15 @@ _Drafted 2026-12-21 from a grilling session._
 
 ## Status (2026-12-21)
 
-| Phase                    | State                                                                                                                                                                                                                        |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 Safety net             | ✅ Mirror backup at `C:\Users\sushi\Backups\Sushimus.github.io\repo-mirror.git`; live reference screenshots taken                                                                                                            |
-| 1 Clean house            | ✅ Email removed from live site; Brew's Instagram footage kept in `src/assets/photos/brew/instagram/` (never published) with a copy in `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram`; dependabot branch deleted |
-| 2–5 Rebuild + automation | ✅ Done on the `overhaul` branch                                                                                                                                                                                             |
-| 6 Visual parity          | ⏳ Awaiting owner sign-off                                                                                                                                                                                                   |
-| 7 Cutover                | ⏳ Needs owner: Settings → Pages → Source = "GitHub Actions", then merge                                                                                                                                                     |
-| 8 History rewrite        | ⏳ Needs owner OK on the file list                                                                                                                                                                                           |
-| 9 Docs                   | ✅ `README.md`, `CLAUDE.md`                                                                                                                                                                                                  |
+| Phase                    | State                                                                                                                                                                                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 Safety net             | ✅ Mirror backup at `C:\Users\sushi\Backups\Sushimus.github.io\repo-mirror.git`; live reference screenshots taken                                                                                                                 |
+| 1 Clean house            | ✅ Email removed from live site; Brew's Instagram footage kept in `src/assets/photos/brew/instagram/` (never published) with a copy in `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram`; dependabot branch deleted      |
+| 2–5 Rebuild + automation | ✅ Done on the `overhaul` branch                                                                                                                                                                                                  |
+| 6 Visual parity          | ✅ Signed off by owner                                                                                                                                                                                                            |
+| 7 Cutover                | ✅ Live via GitHub Actions; gh-pages and overhaul branches deleted                                                                                                                                                                |
+| 8 History rewrite        | ✅ Rex gallery and old-site media stripped (repo ~288 MB → ~78 MB). All Brew files kept; older Brew photos restored to `src/assets/photos/brew/archive/`; old-site media backed up to `Backups\Sushimus.github.io\old-site-media` |
+| 9 Docs                   | ✅ `README.md`, `CLAUDE.md`                                                                                                                                                                                                       |
 
 **Changes from the plan made during the build:**
 
