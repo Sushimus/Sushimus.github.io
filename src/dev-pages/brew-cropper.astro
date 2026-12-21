@@ -1,0 +1,12 @@
+---
+/**
+ * DEV ONLY. Injected at /brew/cropper by astro.config.mjs when running `npm run dev`;
+ * it is never part of the published site. See src/islands/brew-cropper/Cropper.tsx.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Cropper from "../islands/brew-cropper/Cropper";
+---
+
+<BaseLayout title="Brew cropper (dev)" hidden>
+  <Cropper client:load />
+</BaseLayout>

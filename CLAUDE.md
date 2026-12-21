@@ -12,8 +12,9 @@ before saying something is done. Verify visual changes in the browser preview (`
 - **Hidden pages stay hidden.** `/brew`, `/moss`, `/cobblemon` are reachable by URL only.
   Do not link them from the home page or header. They carry `noindex` (`hidden` prop on BaseLayout).
 - **No email or social links on the site** for now. The owner will ask when they want them back.
-- **The Moss editor is dev-only.** It is injected by the `dev-only-pages` integration in
-  `astro.config.mjs` and must never be published.
+- **The Moss editor and the Brew cropper are dev-only.** They are injected by the `dev-only-pages`
+  integration in `astro.config.mjs` (pages plus the cropper's local save helper) and must never be
+  published.
 - **Never publish anything from a `todo/` or `archive/` folder.** `src/assets/archive/` holds
   Buggcraft/Slimecraft art that is intentionally unused for now.
 - **Everything of Brew (the owner's cat) is precious.** `src/assets/photos/brew/instagram/`
@@ -22,6 +23,8 @@ before saying something is done. Verify visual changes in the browser preview (`
   git history, and never publish these subfolders: the photo globs in `src/lib/photos.ts`
   (top-level files only) skip them. Copies live in
   `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram\` and `...\brew-archive\`.
+  Crops made from the Instagram files with the Brew cropper (`brew/ig-<id>-<n>.jpg`) are copies and
+  are meant to be published.
 - **No other big media in git.** Videos and other files over ~5 MB stay out of the repo (history was
   cleaned once already). Keep backups outside the repo.
 - Publishing = pushing to `master` (GitHub Actions deploys). Commit/push only when the owner asks.
@@ -61,10 +64,22 @@ Drop `.jpg/.png/.webp` files into `src/assets/photos/brew/` (cats) or `src/asset
 To keep the repo small, cap new photos at 2000px on the long edge (JPEG quality ~85) before
 committing; that is the only resizing to do.
 
-The Brew photos on the site (`0.jpg`…`221.jpg`) are AI-upscaled (Real-ESRGAN x4plus, saved at
-1200px, Dec 2026) because the true originals were lost. The 400px versions they were made from
-are the real photos: they live in `src/assets/photos/brew/archive/pre-upscale-400px/` under the
-same names. Never delete them. To drop a bad upscale, copy its 400px version back over it.
+The Brew photos on the site (`0.jpg`…`221.jpg`, and the Instagram crops `ig-*.jpg`) are
+AI-upscaled (Real-ESRGAN x4plus, saved at 1200px, Dec 2026) because the true originals were lost.
+The versions they were made from (400px; 480px for the `ig-` crops) are the real photos: they live
+in `src/assets/photos/brew/archive/pre-upscale-400px/` under the same names. Never delete them. To
+drop a bad upscale, copy its original back over it.
+
+### Crop Instagram photos/videos of Brew into the gallery
+
+1. `npm run dev`, open `http://localhost:4321/brew/cropper`.
+2. Pick a photo (or a video: pause it, click **Use this frame**), rotate if needed, place the square
+   box, click **Save crop**. Each crop is saved as `src/assets/photos/brew/ig-<id>-<n>.jpg`;
+   **Remove** deletes only those crop files, never the Instagram originals.
+3. Crops are at the source's resolution (≤480px for photos, ≤720px for video frames). Restart
+   `npm run dev` to see new crops on `/brew` (the dev server ignores them so saving doesn't reload
+   the page). To match the rest of the gallery, upscale new crops the same way and move the
+   un-upscaled crops into `archive/pre-upscale-400px/`. Commit and push to publish.
 
 ### Add an Of Moss and Bones encounter
 

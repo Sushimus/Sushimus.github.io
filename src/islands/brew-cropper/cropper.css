@@ -1,0 +1,149 @@
+/* Brew cropper (dev only). Panels and buttons come from global.css. */
+
+.cropper {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--gap);
+  height: 100vh;
+  padding: var(--gap);
+}
+
+.cropper [hidden] {
+  display: none !important;
+}
+
+.cropper-list {
+  overflow-y: auto;
+}
+
+.cropper-list ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cropper-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-strip);
+  background: var(--theme-soft);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cropper-item.current {
+  border-color: var(--color-outline);
+  background: var(--theme-strong);
+}
+
+.cropper-item img,
+.cropper-video-thumb {
+  flex: none;
+  width: 36px;
+  height: 64px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cropper-video-thumb {
+  display: grid;
+  place-items: center;
+  background: #222;
+  color: #fff;
+}
+
+.cropper-done {
+  margin-left: auto;
+  font-weight: bold;
+}
+
+.cropper-main {
+  overflow-y: auto;
+}
+
+.cropper-stage {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border-radius: var(--radius-strip);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.cropper-stage video,
+.cropper-frame canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+}
+
+.cropper-frame {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.cropper-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  outline: 1px solid #000;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  cursor: move;
+}
+
+.cropper-handle {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #000;
+  background: #fff;
+  cursor: nwse-resize;
+}
+
+.cropper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cropper-save {
+  font-size: 1.1em;
+}
+
+.cropper-size.soft {
+  background: var(--theme-strong);
+}
+
+.cropper-saved ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px;
+  list-style: none;
+}
+
+.cropper-saved li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cropper-saved img {
+  width: 140px;
+  height: 140px;
+  border-radius: 4px;
+}
