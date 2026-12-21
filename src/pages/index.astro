@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SlidingPhotos from "../components/SlidingPhotos.astro";
+import Panel from "../components/Panel.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { Content as About } from "../content/about.md";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout>
+  <SiteHeader />
+  <div class="page-grid">
+    <SlidingPhotos side="left" />
+    <main class="page-main">
+      <Panel title="About">
+        <About />
+      </Panel>
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </main>
+    <SlidingPhotos side="right" />
+  </div>
+</BaseLayout>

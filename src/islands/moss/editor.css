@@ -1,0 +1,81 @@
+/* Of Moss and Bones editor (dev only). */
+
+.editor {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, var(--content-width)) 1fr;
+  min-height: 100vh;
+}
+
+.editor-column {
+  padding: var(--gap);
+  overflow-y: auto;
+}
+
+.editor-column + .editor-column {
+  border-left: 2px solid #333;
+}
+
+.editor-stack,
+.editor-field,
+.editor-options,
+.editor-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editor-row {
+  display: flex;
+  gap: 10px;
+}
+
+.editor-actions {
+  justify-content: center;
+}
+
+.editor-field > span:first-child,
+.editor-options h3 {
+  width: fit-content;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--theme-strong);
+  font-weight: bold;
+}
+
+.editor input,
+.editor textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius-strip);
+  background: var(--theme-soft);
+  color: inherit;
+}
+
+.editor-options {
+  gap: 1rem;
+  padding: 15px;
+  border: 2px dashed var(--theme-strong);
+  border-radius: var(--radius-image);
+}
+
+.editor-option {
+  padding: 15px;
+  border-radius: var(--radius-strip);
+  background: var(--theme-soft);
+}
+
+.editor-option p {
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--theme-wash);
+}
+
+.editor-missing {
+  color: red;
+}
+
+.button.is-current {
+  background: #555;
+}

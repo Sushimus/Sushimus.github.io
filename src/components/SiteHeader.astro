@@ -1,0 +1,61 @@
+---
+/**
+ * The sticky "sushimus" bar at the top of most pages. The title links home.
+ * Contact/social buttons were removed on purpose (see CLAUDE.md before adding them back).
+ */
+---
+
+<header class="site-header">
+  <a class="site-title" href="/">
+    <span class="big">sushimus</span>
+    <span class="small">-Undeniably Indie™</span>
+  </a>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: var(--border-thin);
+    background: var(--theme-strong);
+  }
+
+  .site-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-weight: bold;
+    text-decoration: none;
+    text-shadow: var(--text-outline);
+  }
+
+  .big {
+    font-size: 2rem;
+    /* Letter-spacing also pads the last letter; nudge it back so the word stays centered. */
+    letter-spacing: 20px;
+    margin-right: -20px;
+  }
+
+  .small {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 500px) {
+    .big {
+      font-size: 1.5rem;
+      letter-spacing: 12px;
+      margin-right: -12px;
+    }
+
+    .small {
+      font-size: 0.85rem;
+    }
+  }
+</style>

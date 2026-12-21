@@ -1,0 +1,113 @@
+---
+/**
+ * A side column of framed photos drifting down (left) or up (right). Each frame shows a
+ * random photo from the cat or personal pool and swaps to a new one every loop.
+ * Hidden below 800px wide. Use one on each side of `.page-main` inside `.page-grid`.
+ */
+import { photoUrls } from "../lib/photos";
+
+interface Props {
+  side: "left" | "right";
+}
+
+const { side } = Astro.props;
+const pools = [await photoUrls("brew"), await photoUrls("me")];
+const FRAMES = 3;
+---
+
+<div class:list={["photo-column", side]} aria-hidden="true">
+  {Array.from({ length: FRAMES }, (_, i) => (
+    <div class="frame" style={`--i: ${i}`}>
+      <img src={pools[i % 2][0]} alt="" decoding="async" />
+    </div>
+  ))}
+  <script type="application/json" data-photo-pools set:html={JSON.stringify(pools)} />
+</div>
+
+<script>
+  function pick<T>(list: T[]): T | undefined {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  for (const column of document.querySelectorAll<HTMLElement>(".photo-column")) {
+    const data = column.querySelector("[data-photo-pools]")?.textContent ?? "[]";
+    const pools = (JSON.parse(data) as string[][]).filter((p) => p.length > 0);
+
+    const swap = (img: HTMLImageElement) => {
+      // Pick a pool first so cats and personal photos show up equally often.
+      const pool = pick(pools);
+      const url = pool && pick(pool);
+      if (url) img.src = url;
+    };
+
+    for (const frame of column.querySelectorAll<HTMLElement>(".frame")) {
+      const img = frame.querySelector("img");
+      if (!img) continue;
+      swap(img);
+      frame.addEventListener("animationiteration", () => swap(img));
+    }
+  }
+</script>
+
+<style>
+  .photo-column {
+    position: relative;
+    display: none;
+    overflow: hidden;
+  }
+
+  @media (min-width: 800px) {
+    .photo-column {
+      display: block;
+    }
+  }
+
+  .frame {
+    position: absolute;
+    left: 50%;
+    width: 50%;
+    border: 24px solid transparent;
+    border-image: var(--theme-border-img) 16 stretch;
+    transform: translateX(-50%);
+    animation: 12s linear infinite;
+    /* Spread the frames out along the loop. */
+    animation-delay: calc(-8s / 3 * var(--i));
+  }
+
+  .left .frame {
+    animation-name: fall;
+  }
+
+  .right .frame {
+    animation-name: rise;
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+  }
+
+  @keyframes fall {
+    from {
+      top: -50%;
+    }
+    to {
+      top: 150%;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      top: 150%;
+    }
+    to {
+      top: -50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame {
+      animation-play-state: paused;
+    }
+  }
+</style>

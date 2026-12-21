@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Panel from "../components/Panel.astro";
+---
+
+<BaseLayout title="Page not found — sushimus" hidden>
+  <SiteHeader />
+  <main class="not-found">
+    <Panel title="Howdy! You've gotten a bad link :|">
+      <p>
+        <a href="/">Click here to head home...</a>
+      </p>
+    </Panel>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    padding: var(--gap);
+  }
+
+  .not-found :global(.panel) {
+    max-width: 600px;
+  }
+</style>

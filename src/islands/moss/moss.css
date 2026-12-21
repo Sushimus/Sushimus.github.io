@@ -1,0 +1,42 @@
+/* Of Moss and Bones: game layout. Colors come from tokens.css (--moss-*, --bone-*, --dark-dirt). */
+
+.moss-encounter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.moss-ascii {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: var(--radius-image);
+  background: var(--theme-strong);
+}
+
+.moss-ascii pre {
+  margin: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+.moss-options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.moss-options .button {
+  padding: 10px 20px;
+  white-space: pre-line;
+}
+
+.moss-error {
+  text-align: center;
+}

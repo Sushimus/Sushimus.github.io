@@ -1,0 +1,63 @@
+---
+/**
+ * Every page uses this layout. It owns <head>, the day/night theme switch and the
+ * random tab-title slogan.
+ */
+import "../styles/global.css";
+import slogans from "../content/slogans.json";
+
+interface Props {
+  /** Fallback tab title, shown until the random slogan replaces it (and to search engines). */
+  title?: string;
+  description?: string;
+  /** Hidden pages are reachable by URL but asked to stay out of search results. */
+  hidden?: boolean;
+}
+
+const {
+  title = "sushimus — Undeniably Indie™",
+  description = "Portfolio of John Mitchell (sushimus): software developer and game developer.",
+  hidden = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-time="day" data-day="monday">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hidden && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+
+    <!-- Theme: runs before first paint so there is no flash. See src/styles/theme.css. -->
+    <script is:inline>
+      (() => {
+        const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+        const now = new Date();
+        const params = new URLSearchParams(location.search);
+        const hour = now.getHours();
+        const time = params.get("time") ?? (hour >= 6 && hour < 18 ? "day" : "night");
+        const day = params.get("day") ?? days[now.getDay()];
+        document.documentElement.dataset.time = time === "night" ? "night" : "day";
+        document.documentElement.dataset.day = days.includes(day) ? day : days[now.getDay()];
+      })();
+    </script>
+
+    <!-- A random slogan from src/content/slogans.json becomes the tab title. -->
+    <script is:inline define:vars={{ slogans }}>
+      document.title = slogans[Math.floor(Math.random() * slogans.length)];
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

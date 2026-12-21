@@ -1,0 +1,91 @@
+# CLAUDE.md — working on sushimus.github.io
+
+The owner is not a web developer and relies on Claude for edits. Keep the setup conventional,
+keep changes small and explained in plain language, and run `npm run check` and `npm run build`
+before saying something is done. Verify visual changes in the browser preview (`dev` in
+`.claude/launch.json`, port 4321).
+
+## Ground rules (decisions the owner made — do not undo without asking)
+
+- **The look is sacred.** Day/night pixel backgrounds, translucent panels, outlined text,
+  sliding photo columns. Change colors/sizes only in `src/styles/tokens.css`.
+- **Hidden pages stay hidden.** `/brew`, `/moss`, `/cobblemon` are reachable by URL only.
+  Do not link them from the home page or header. They carry `noindex` (`hidden` prop on BaseLayout).
+- **No email or social links on the site** for now. The owner will ask when they want them back.
+- **The Moss editor is dev-only.** It is injected by the `dev-only-pages` integration in
+  `astro.config.mjs` and must never be published.
+- **Never publish anything from a `todo/` or `archive/` folder.** `src/assets/archive/` holds
+  Buggcraft/Slimecraft art that is intentionally unused for now.
+- **No big media in git.** Videos and other files over ~5 MB stay out of the repo (history was
+  cleaned once already). Keep backups outside the repo.
+- Publishing = pushing to `master` (GitHub Actions deploys). Commit/push only when the owner asks.
+
+## Conventions
+
+- Content (text, data) → `src/content/`. Look → `src/styles/` and component `<style>` blocks.
+  Structure → `src/components/`, `src/layouts/`. One page file per URL in `src/pages/`.
+- Use plain Astro components and small `<script>` tags by default. Use a React island
+  (`src/islands/`, `client:load`) only for genuinely stateful tools.
+- The `.panel` and `.button` classes in `global.css` are the shared building blocks; reuse them
+  (including inside React islands) instead of writing new panel styles.
+- No inline `style=""` except for per-instance values (e.g. random positions).
+- File and folder names: lowercase, hyphenated (`buggos-2-cover.jpg`). Import paths must match case
+  exactly (the build server is Linux).
+- Formatting is Prettier's; run `npm run format` rather than hand-formatting.
+
+## Recipes
+
+### Add or edit a project card (home page)
+
+1. Put the art in `src/assets/projects/`: `<slug>-cover.jpg` (tall, ~600×900) and optionally
+   `<slug>-capsule.jpg` (wide, ~616×353, shown on phones; without it the cover is cropped).
+2. Create `src/content/projects/<slug>.md` copying an existing one. Frontmatter: `title`, `order`
+   (lower = higher on the page), `link`, `cover`, `capsule` (optional), `alt`. The body is Markdown;
+   `### Heading` and `- bullets` get the strip styling automatically.
+
+### Edit the About text
+
+`src/content/about.md`.
+
+### Add photos to the sliding columns / Brew page
+
+Drop `.jpg/.png/.webp` files into `src/assets/photos/brew/` (cats) or `src/assets/photos/me/`.
+They are resized to 480px WebP at build. Keep originals under ~3 MB.
+
+### Add an Of Moss and Bones encounter
+
+1. `npm run dev`, open `http://localhost:4321/moss/editor`, fill it in, click **Download JSON**.
+2. Save the file into `src/content/moss/encounters/`. The schema in `src/content.config.ts`
+   rejects malformed files at build time.
+3. ASCII art goes in `src/content/moss/ascii/<name>.txt`; reference it as `asciiUrl: "<name>"`.
+
+### Add a tab-title slogan
+
+`src/content/slogans.json`.
+
+### Add a redirect for an old link
+
+`redirects` in `astro.config.mjs`.
+
+### Bring back the email / social buttons (only when asked)
+
+The sprite sheet is `src/assets/theme/{day,night}/buttons.png` (3×3 icons: twitch, youtube,
+instagram, bluesky, mail). Add buttons to `src/components/SiteHeader.astro`. Prefer a contact
+form or an obfuscated address over a plain `mailto:` to limit scraping.
+
+### Add Buggcraft / Slimecraft (only when asked)
+
+Their screenshots and paintings are in `src/assets/archive/`. Move what's needed into
+`src/assets/projects/` and add project files as above.
+
+### Custom domain (only when asked)
+
+Add `public/CNAME` containing the domain, update `site` in `astro.config.mjs`, and configure DNS
+plus Settings → Pages → Custom domain on GitHub.
+
+## Known loose ends
+
+- Moss editor: "Test Tree" (walk every path from Start, report dead ends) and the right-hand
+  "future tools" column are TODOs.
+- Cobblemon exporter logs `0488 not in cobblemonLookupTable` (Cresselia missing from
+  `master_national_dex.txt`). Pre-existing; output is otherwise fine.

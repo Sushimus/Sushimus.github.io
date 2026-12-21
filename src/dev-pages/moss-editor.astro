@@ -1,0 +1,15 @@
+---
+/**
+ * DEV ONLY. Injected at /moss/editor by astro.config.mjs when running `npm run dev`;
+ * it is never part of the published site.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Editor from "../islands/moss/Editor";
+import { loadMossData } from "../lib/moss";
+
+const { encounters } = await loadMossData();
+---
+
+<BaseLayout title="Moss editor (dev)" hidden>
+  <Editor client:load encounters={encounters} />
+</BaseLayout>

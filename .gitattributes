@@ -1,0 +1,9 @@
+# Keep line endings consistent between Windows and the Linux build server.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.aseprite binary

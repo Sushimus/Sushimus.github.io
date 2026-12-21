@@ -1,0 +1,81 @@
+---
+/**
+ * Brew: an endless pop-up wall of polaroid cat photos. Hidden page (not linked anywhere).
+ * Photos come from src/assets/photos/brew.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { photoUrls } from "../lib/photos";
+
+const photos = await photoUrls("brew");
+---
+
+<BaseLayout title="Brew — sushimus" description="Mr Brew, a floppy boi." hidden>
+  <main class="brew-wall" aria-label="Photos of Brew the cat">
+    <script type="application/json" id="brew-photos" set:html={JSON.stringify(photos)} />
+  </main>
+</BaseLayout>
+
+<script>
+  const wall = document.querySelector<HTMLElement>(".brew-wall");
+  const photos = JSON.parse(document.getElementById("brew-photos")?.textContent ?? "[]") as string[];
+
+  /** How often a new photo pops up, and how long each one lasts (matches the CSS animation). */
+  const SPAWN_MS = 600;
+  const LIFETIME_MS = 4000;
+
+  function spawn() {
+    if (!wall || photos.length === 0) return;
+    const narrow = window.innerWidth < 768;
+    const img = document.createElement("img");
+    img.className = "polaroid";
+    img.alt = "";
+    img.src = photos[Math.floor(Math.random() * photos.length)] ?? "";
+    img.style.width = `${narrow ? 80 + Math.random() * 100 : 150 + Math.random() * 250}px`;
+    img.style.left = `${Math.random() * (narrow ? 60 : 85)}%`;
+    img.style.top = `${Math.random() * 80}%`;
+    img.style.setProperty("--rot", `${Math.random() * 60 - 30}deg`);
+    wall.append(img);
+    setTimeout(() => img.remove(), LIFETIME_MS);
+  }
+
+  setInterval(spawn, SPAWN_MS);
+</script>
+
+<style>
+  .brew-wall {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .brew-wall :global(.polaroid) {
+    position: absolute;
+    object-fit: cover;
+    border: 6px solid white;
+    border-bottom-width: 25px;
+    border-radius: 4px;
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    animation: pop-fade 4s ease-in-out forwards;
+  }
+
+  @keyframes pop-fade {
+    0% {
+      opacity: 0;
+      transform: scale(0.1) rotate(0deg);
+    }
+    10% {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rot));
+    }
+    80% {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rot));
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.2) rotate(var(--rot));
+    }
+  }
+</style>

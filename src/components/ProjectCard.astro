@@ -1,0 +1,96 @@
+---
+/**
+ * A home-page project card: tall cover art beside a Panel on wide screens, wide capsule
+ * art above it on narrow screens (or a cropped cover if there is no capsule).
+ * Content comes from src/content/projects/<name>.md.
+ */
+import { getImage } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Panel from "./Panel.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, link, cover, capsule, alt } = project.data;
+const { Content } = await render(project);
+
+const coverImg = await getImage({ src: cover, width: 600, format: "webp" });
+const capsuleImg = capsule ? await getImage({ src: capsule, width: 616, format: "webp" }) : null;
+---
+
+<article class="card">
+  <a
+    class:list={["art", { "crop-cover": !capsuleImg }]}
+    href={link}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <picture>
+      {capsuleImg && <source media="(max-width: 800px)" srcset={capsuleImg.src} />}
+      <img
+        src={coverImg.src}
+        alt={alt}
+        width={coverImg.attributes.width}
+        height={coverImg.attributes.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </a>
+  <Panel title={title}>
+    <Content />
+  </Panel>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    align-items: stretch;
+    gap: 2rem;
+    width: 100%;
+    padding: var(--gap);
+    border-radius: var(--radius-panel);
+    background: var(--theme-wash);
+  }
+
+  .art {
+    display: flex;
+    flex: 0 0 300px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-image);
+  }
+
+  @media (max-width: 800px) {
+    .card {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .art {
+      flex: none;
+      width: 100%;
+    }
+
+    /* No wide art available: show the top of the tall cover in a 2:1 window. */
+    .crop-cover {
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      border-radius: var(--radius-image);
+    }
+
+    .crop-cover img {
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+</style>

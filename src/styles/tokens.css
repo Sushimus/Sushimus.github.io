@@ -1,0 +1,38 @@
+/*
+ * Design tokens: every color, size and shadow the site uses.
+ * Change the look here rather than in individual components.
+ */
+
+:root {
+  /* Text */
+  --font-body: "Comfortaa", sans-serif;
+  --color-text: #ffffff;
+  --color-title: #e4d1d0;
+  --color-outline: #190f12;
+  --text-outline:
+    1px 0px 2px var(--color-outline), 0px 1px 2px var(--color-outline), -1px 0px 2px var(--color-outline),
+    0px -1px 2px var(--color-outline), 1px 1px 2px var(--color-outline), -1px 1px 2px var(--color-outline),
+    1px -1px 2px var(--color-outline), -1px -1px 2px var(--color-outline);
+  --border-thin: 1px solid var(--color-outline);
+
+  /* Layout */
+  --content-width: 800px;
+  --gap: 20px;
+  --radius-panel: 10px;
+  --radius-strip: 6px;
+  --radius-image: 8px;
+
+  /* Day palette (overridden for night in theme.css) */
+  --theme-strong: rgba(205, 145, 142, 0.89); /* header bar, panel titles, buttons */
+  --theme-soft: rgba(205, 145, 142, 0.67); /* panel body strips */
+  --theme-wash: rgba(255, 255, 255, 0.45); /* panel backing */
+  --theme-hover: #cd918e;
+
+  /* Of Moss and Bones palette */
+  --moss-green: #2d4a22;
+  --bone-white: #e3dac9;
+  --dark-dirt: #1a1614;
+  --bone-outline:
+    1px 0px 2px var(--dark-dirt), 0px 1px 2px var(--dark-dirt), -1px 0px 2px var(--dark-dirt),
+    0px -1px 2px var(--dark-dirt);
+}

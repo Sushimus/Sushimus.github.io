@@ -1,0 +1,67 @@
+/*
+ * Day/night + weekday theme.
+ *
+ * A tiny script in BaseLayout sets two attributes on <html> before the page paints:
+ *   data-time="day" | "night"   (day is 6am–6pm local time)
+ *   data-day="monday" … "sunday"
+ * Test any combination with ?time=night&day=saturday in the URL.
+ *
+ * The background art lives in src/assets/theme/<time>/background/<day>/{desktop,mobile}.png
+ */
+
+/* ---------- Night palette and sprites ---------- */
+:root {
+  --theme-border-img: url("../assets/theme/day/border.png");
+}
+
+:root[data-time="night"] {
+  --theme-strong: rgba(142, 145, 205, 0.89);
+  --theme-soft: rgba(142, 145, 205, 0.67);
+  --theme-wash: rgba(0, 0, 0, 0.45);
+  --theme-border-img: url("../assets/theme/night/border.png");
+}
+
+/* ---------- Background art: one pair of images per day ---------- */
+/* prettier-ignore */
+:root[data-time="day"][data-day="monday"]      { --bg-wide: url("../assets/theme/day/background/monday/desktop.png");      --bg-tall: url("../assets/theme/day/background/monday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="tuesday"]     { --bg-wide: url("../assets/theme/day/background/tuesday/desktop.png");     --bg-tall: url("../assets/theme/day/background/tuesday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="wednesday"]   { --bg-wide: url("../assets/theme/day/background/wednesday/desktop.png");   --bg-tall: url("../assets/theme/day/background/wednesday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="thursday"]    { --bg-wide: url("../assets/theme/day/background/thursday/desktop.png");    --bg-tall: url("../assets/theme/day/background/thursday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="friday"]      { --bg-wide: url("../assets/theme/day/background/friday/desktop.png");      --bg-tall: url("../assets/theme/day/background/friday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="saturday"]    { --bg-wide: url("../assets/theme/day/background/saturday/desktop.png");    --bg-tall: url("../assets/theme/day/background/saturday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="day"][data-day="sunday"]      { --bg-wide: url("../assets/theme/day/background/sunday/desktop.png");      --bg-tall: url("../assets/theme/day/background/sunday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="monday"]    { --bg-wide: url("../assets/theme/night/background/monday/desktop.png");    --bg-tall: url("../assets/theme/night/background/monday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="tuesday"]   { --bg-wide: url("../assets/theme/night/background/tuesday/desktop.png");   --bg-tall: url("../assets/theme/night/background/tuesday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="wednesday"] { --bg-wide: url("../assets/theme/night/background/wednesday/desktop.png"); --bg-tall: url("../assets/theme/night/background/wednesday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="thursday"]  { --bg-wide: url("../assets/theme/night/background/thursday/desktop.png");  --bg-tall: url("../assets/theme/night/background/thursday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="friday"]    { --bg-wide: url("../assets/theme/night/background/friday/desktop.png");    --bg-tall: url("../assets/theme/night/background/friday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="saturday"]  { --bg-wide: url("../assets/theme/night/background/saturday/desktop.png");  --bg-tall: url("../assets/theme/night/background/saturday/mobile.png"); }
+/* prettier-ignore */
+:root[data-time="night"][data-day="sunday"]    { --bg-wide: url("../assets/theme/night/background/sunday/desktop.png");    --bg-tall: url("../assets/theme/night/background/sunday/mobile.png"); }
+
+/* Landscape screens get the wide art, portrait screens the tall art. */
+body {
+  background-color: var(--color-outline);
+  background-image: var(--bg-wide);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (orientation: portrait) {
+  body {
+    background-image: var(--bg-tall);
+  }
+}
