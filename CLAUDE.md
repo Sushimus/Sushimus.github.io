@@ -16,11 +16,12 @@ before saying something is done. Verify visual changes in the browser preview (`
   `astro.config.mjs` and must never be published.
 - **Never publish anything from a `todo/` or `archive/` folder.** `src/assets/archive/` holds
   Buggcraft/Slimecraft art that is intentionally unused for now.
-- **Brew's Instagram footage is precious.** `src/assets/photos/brew/instagram/` (videos and
-  images of the owner's cat) is kept in the repo on purpose. Never delete, move out, compress,
-  or strip it from git history, and never publish it: it sits in a subfolder so the photo
-  globs in `src/lib/photos.ts` (top-level files only) skip it. A copy also lives in
-  `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram\`.
+- **Everything of Brew (the owner's cat) is precious.** `src/assets/photos/brew/instagram/`
+  (Instagram videos/images) and `src/assets/photos/brew/archive/` (older photos and brew.gif)
+  are kept in the repo on purpose. Never delete, move out, compress, or strip any Brew file from
+  git history, and never publish these subfolders: the photo globs in `src/lib/photos.ts`
+  (top-level files only) skip them. Copies live in
+  `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram\` and `...\brew-archive\`.
 - **No other big media in git.** Videos and other files over ~5 MB stay out of the repo (history was
   cleaned once already). Keep backups outside the repo.
 - Publishing = pushing to `master` (GitHub Actions deploys). Commit/push only when the owner asks.
