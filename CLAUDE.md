@@ -56,7 +56,11 @@ before saying something is done. Verify visual changes in the browser preview (`
 ### Add photos to the sliding columns / Brew page
 
 Drop `.jpg/.png/.webp` files into `src/assets/photos/brew/` (cats) or `src/assets/photos/me/`.
-They are resized to 480px WebP at build. Keep originals under ~3 MB.
+**Never shrink photos for speed.** The build (`src/lib/photos.ts`) makes AVIF + WebP copies at
+480px and 960px (never larger than the original) and each browser downloads only what it needs.
+To keep the repo small, cap new photos at 2000px on the long edge (JPEG quality ~85) before
+committing; that is the only resizing to do. Existing Brew photos are 400px and no originals
+exist; do not replace or "upscale" them without asking.
 
 ### Add an Of Moss and Bones encounter
 

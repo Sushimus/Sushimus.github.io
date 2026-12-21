@@ -5,8 +5,10 @@
  * Content comes from src/content/projects/<name>.md.
  */
 import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { render, type CollectionEntry } from "astro:content";
 import Panel from "./Panel.astro";
+import { QUALITY } from "../lib/photos";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -16,8 +18,22 @@ const { project } = Astro.props;
 const { title, link, cover, capsule, alt } = project.data;
 const { Content } = await render(project);
 
-const coverImg = await getImage({ src: cover, width: 600, format: "webp" });
-const capsuleImg = capsule ? await getImage({ src: capsule, width: 616, format: "webp" }) : null;
+/** AVIF + WebP srcsets at the given widths (never wider than the original). */
+async function variants(src: ImageMetadata, widths: number[]) {
+  const fit = [...new Set(widths.map((w) => Math.min(w, src.width)))];
+  const [avif, webp] = await Promise.all(
+    (["avif", "webp"] as const).map((format) =>
+      getImage({ src, widths: fit, format, quality: QUALITY[format] }),
+    ),
+  );
+  return { avif: avif.srcSet.attribute, webp: webp.srcSet.attribute, src: webp.src };
+}
+
+// The cover is 300px wide beside the text; the capsule spans the card on phones.
+const coverImg = await variants(cover, [300, 600]);
+const capsuleImg = capsule ? await variants(capsule, [400, 800]) : null;
+const COVER_SIZES = "300px";
+const CAPSULE_SIZES = "calc(100vw - 80px)";
 ---
 
 <article class="card">
@@ -28,12 +44,30 @@ const capsuleImg = capsule ? await getImage({ src: capsule, width: 616, format: 
     rel="noopener noreferrer"
   >
     <picture>
-      {capsuleImg && <source media="(max-width: 800px)" srcset={capsuleImg.src} />}
+      {capsuleImg && (
+        <>
+          <source
+            media="(max-width: 800px)"
+            type="image/avif"
+            srcset={capsuleImg.avif}
+            sizes={CAPSULE_SIZES}
+          />
+          <source
+            media="(max-width: 800px)"
+            type="image/webp"
+            srcset={capsuleImg.webp}
+            sizes={CAPSULE_SIZES}
+          />
+        </>
+      )}
+      <source type="image/avif" srcset={coverImg.avif} sizes={COVER_SIZES} />
       <img
         src={coverImg.src}
+        srcset={coverImg.webp}
+        sizes={COVER_SIZES}
         alt={alt}
-        width={coverImg.attributes.width}
-        height={coverImg.attributes.height}
+        width={cover.width}
+        height={cover.height}
         loading="lazy"
         decoding="async"
       />

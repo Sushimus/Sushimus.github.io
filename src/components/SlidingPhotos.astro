@@ -2,50 +2,51 @@
 /**
  * A side column of framed photos drifting down (left) or up (right). Each frame shows a
  * random photo from the cat or personal pool and swaps to a new one every loop.
- * Hidden below 800px wide. Use one on each side of `.page-main` inside `.page-grid`.
+ * Hidden below 800px wide. Use one on each side of `.page-main` inside `.page-grid`;
+ * the left one also carries the photo list for both.
  */
-import { photoUrls } from "../lib/photos";
+import { photos } from "../lib/photos";
 
 interface Props {
   side: "left" | "right";
 }
 
 const { side } = Astro.props;
-const pools = [await photoUrls("brew"), await photoUrls("me")];
+const pools = [await photos("brew"), await photos("me")];
 const FRAMES = 3;
 ---
 
 <div class:list={["photo-column", side]} aria-hidden="true">
   {Array.from({ length: FRAMES }, (_, i) => (
     <div class="frame" style={`--i: ${i}`}>
-      <img src={pools[i % 2][0]} alt="" decoding="async" />
+      <picture>
+        <source type="image/avif" />
+        <img alt="" decoding="async" />
+      </picture>
     </div>
   ))}
-  <script type="application/json" data-photo-pools set:html={JSON.stringify(pools)} />
+  {side === "left" && <script type="application/json" id="photo-pools" set:html={JSON.stringify(pools)} />}
 </div>
 
 <script>
-  function pick<T>(list: T[]): T | undefined {
-    return list[Math.floor(Math.random() * list.length)];
+  import type { Photo } from "../lib/photos";
+  import { pick, readJson, showPhoto } from "../lib/photo-client";
+
+  /** A frame is a quarter of the space beside the 800px content column. */
+  const SIZES = "calc((100vw - 800px) / 4)";
+  const pools = readJson<Photo[][]>("photo-pools", []).filter((p) => p.length > 0);
+
+  function swap(picture: HTMLPictureElement) {
+    // Pick a pool first so cats and personal photos show up equally often.
+    const photo = pick(pick(pools) ?? []);
+    if (photo) showPhoto(picture, photo, SIZES);
   }
 
-  for (const column of document.querySelectorAll<HTMLElement>(".photo-column")) {
-    const data = column.querySelector("[data-photo-pools]")?.textContent ?? "[]";
-    const pools = (JSON.parse(data) as string[][]).filter((p) => p.length > 0);
-
-    const swap = (img: HTMLImageElement) => {
-      // Pick a pool first so cats and personal photos show up equally often.
-      const pool = pick(pools);
-      const url = pool && pick(pool);
-      if (url) img.src = url;
-    };
-
-    for (const frame of column.querySelectorAll<HTMLElement>(".frame")) {
-      const img = frame.querySelector("img");
-      if (!img) continue;
-      swap(img);
-      frame.addEventListener("animationiteration", () => swap(img));
-    }
+  for (const frame of document.querySelectorAll<HTMLElement>(".photo-column .frame")) {
+    const picture = frame.querySelector("picture");
+    if (!picture) continue;
+    swap(picture);
+    frame.addEventListener("animationiteration", () => swap(picture));
   }
 </script>
 
@@ -88,6 +89,7 @@ const FRAMES = 3;
   .frame img {
     display: block;
     width: 100%;
+    height: auto;
   }
 
   @keyframes fall {

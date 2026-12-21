@@ -4,38 +4,42 @@
  * Photos come from src/assets/photos/brew.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { photoUrls } from "../lib/photos";
+import { photos } from "../lib/photos";
 
-const photos = await photoUrls("brew");
+const brew = await photos("brew");
 ---
 
 <BaseLayout title="Brew — sushimus" description="Mr Brew, a floppy boi." hidden>
   <main class="brew-wall" aria-label="Photos of Brew the cat">
-    <script type="application/json" id="brew-photos" set:html={JSON.stringify(photos)} />
+    <script type="application/json" id="brew-photos" set:html={JSON.stringify(brew)} />
   </main>
 </BaseLayout>
 
 <script>
+  import type { Photo } from "../lib/photos";
+  import { createPicture, pick, readJson } from "../lib/photo-client";
+
   const wall = document.querySelector<HTMLElement>(".brew-wall");
-  const photos = JSON.parse(document.getElementById("brew-photos")?.textContent ?? "[]") as string[];
+  const photos = readJson<Photo[]>("brew-photos", []);
 
   /** How often a new photo pops up, and how long each one lasts (matches the CSS animation). */
   const SPAWN_MS = 600;
   const LIFETIME_MS = 4000;
 
   function spawn() {
-    if (!wall || photos.length === 0) return;
+    const photo = pick(photos);
+    if (!wall || !photo) return;
     const narrow = window.innerWidth < 768;
-    const img = document.createElement("img");
+    const width = Math.round(narrow ? 80 + Math.random() * 100 : 150 + Math.random() * 250);
+    const picture = createPicture(photo, `${width}px`);
+    const img = picture.querySelector("img")!;
     img.className = "polaroid";
-    img.alt = "";
-    img.src = photos[Math.floor(Math.random() * photos.length)] ?? "";
-    img.style.width = `${narrow ? 80 + Math.random() * 100 : 150 + Math.random() * 250}px`;
+    img.style.width = `${width}px`;
     img.style.left = `${Math.random() * (narrow ? 60 : 85)}%`;
     img.style.top = `${Math.random() * 80}%`;
     img.style.setProperty("--rot", `${Math.random() * 60 - 30}deg`);
-    wall.append(img);
-    setTimeout(() => img.remove(), LIFETIME_MS);
+    wall.append(picture);
+    setTimeout(() => picture.remove(), LIFETIME_MS);
   }
 
   setInterval(spawn, SPAWN_MS);
@@ -48,8 +52,14 @@ const photos = await photoUrls("brew");
     overflow: hidden;
   }
 
+  /* The <picture> wrapper takes no space, so each photo is positioned against the wall. */
+  .brew-wall :global(picture) {
+    display: contents;
+  }
+
   .brew-wall :global(.polaroid) {
     position: absolute;
+    height: auto;
     object-fit: cover;
     border: 6px solid white;
     border-bottom-width: 25px;
