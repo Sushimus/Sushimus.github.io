@@ -1,18 +1,18 @@
-# sushimus.github.io â€” Overhaul Plan
+# sushimus.github.io — Overhaul Plan
 
 _Drafted 2026-12-21 from a grilling session._
 
 ## Status (2026-12-21)
 
-| Phase                      | State                                                                                                                                                                                                                         |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 Safety net               | âœ… Mirror backup at `C:\Users\sushi\Backups\Sushimus.github.io\repo-mirror.git`; live reference screenshots taken                                                                                                            |
-| 1 Clean house              | âœ… Email removed from live site; Brew's Instagram footage kept in `src/assets/photos/brew/instagram/` (never published) with a copy in `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram`; dependabot branch deleted |
-| 2â€“5 Rebuild + automation | âœ… Done on the `overhaul` branch                                                                                                                                                                                             |
-| 6 Visual parity            | â³ Awaiting owner sign-off                                                                                                                                                                                                    |
-| 7 Cutover                  | â³ Needs owner: Settings â†’ Pages â†’ Source = "GitHub Actions", then merge                                                                                                                                                  |
-| 8 History rewrite          | â³ Needs owner OK on the file list                                                                                                                                                                                            |
-| 9 Docs                     | âœ… `README.md`, `CLAUDE.md`                                                                                                                                                                                                  |
+| Phase                    | State                                                                                                                                                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 Safety net             | ✅ Mirror backup at `C:\Users\sushi\Backups\Sushimus.github.io\repo-mirror.git`; live reference screenshots taken                                                                                                            |
+| 1 Clean house            | ✅ Email removed from live site; Brew's Instagram footage kept in `src/assets/photos/brew/instagram/` (never published) with a copy in `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram`; dependabot branch deleted |
+| 2–5 Rebuild + automation | ✅ Done on the `overhaul` branch                                                                                                                                                                                             |
+| 6 Visual parity          | ⏳ Awaiting owner sign-off                                                                                                                                                                                                   |
+| 7 Cutover                | ⏳ Needs owner: Settings → Pages → Source = "GitHub Actions", then merge                                                                                                                                                     |
+| 8 History rewrite        | ⏳ Needs owner OK on the file list                                                                                                                                                                                           |
+| 9 Docs                   | ✅ `README.md`, `CLAUDE.md`                                                                                                                                                                                                  |
 
 **Changes from the plan made during the build:**
 
@@ -37,7 +37,7 @@ Rebuild how the site works so it is orderly, modern and easy for Claude-assisted
 | Framework              | **Astro**: real static pages. The interactive tools are React "islands" inside it.                                                   |
 | Hosting                | GitHub Pages on `sushimus.github.io`. No custom domain for now.                                                                      |
 | Publishing             | **GitHub Action builds and deploys on every push to `master`.** No `gh-pages` branch, no Windows-only script.                        |
-| Home / projects        | Cards work as they do now (Praise Dead, Buggos, Buggos 2 â†’ Steam). Each project's text becomes one data file.                      |
+| Home / projects        | Cards work as they do now (Praise Dead, Buggos, Buggos 2 → Steam). Each project's text becomes one data file.                        |
 | Sections kept          | Brew (cats), Of Moss and Bones (game), Cobblemon quest exporter.                                                                     |
 | Navigation             | Side pages stay **hidden**: reachable by URL, not linked from home.                                                                  |
 | Moss encounter editor  | **Dev-only.** Available when running locally, never published.                                                                       |
@@ -65,45 +65,45 @@ Rebuild how the site works so it is orderly, modern and easy for Claude-assisted
 
 ```
 Sushimus.github.io/
-â”œâ”€ .github/workflows/deploy.yml   # check â†’ build â†’ deploy to Pages
-â”œâ”€ CLAUDE.md                      # conventions + "how to add X" recipes
-â”œâ”€ README.md                      # what this is, how to run it
-â”œâ”€ astro.config.mjs               # site URL, redirects, React integration
-â”œâ”€ public/                        # served as-is: favicon
-â”œâ”€ src/
-â”‚  â”œâ”€ layouts/BaseLayout.astro    # <head>, slogan title, theme script, header
-â”‚  â”œâ”€ components/
-â”‚  â”‚  â”œâ”€ SiteHeader.astro
-â”‚  â”‚  â”œâ”€ Panel.astro              # the layered translucent text block
-â”‚  â”‚  â”œâ”€ ProjectCard.astro
-â”‚  â”‚  â””â”€ SlidingPhotos.astro      # CSS-animated photo columns
-â”‚  â”œâ”€ islands/                    # React, only where interactivity is needed
-â”‚  â”‚  â”œâ”€ BrewWall.tsx
-â”‚  â”‚  â”œâ”€ moss/Game.tsx
-â”‚  â”‚  â”œâ”€ moss/Editor.tsx          # dev-only
-â”‚  â”‚  â””â”€ cobblemon/Exporter.tsx (+ quest-generation modules)
-â”‚  â”œâ”€ content/                    # all editable content lives here
-â”‚  â”‚  â”œâ”€ projects/*.md            # one file per project card
-â”‚  â”‚  â”œâ”€ about.md
-â”‚  â”‚  â”œâ”€ slogans.json
-â”‚  â”‚  â””â”€ moss/encounters/*.json, moss/ascii/*.txt
-â”‚  â”œâ”€ assets/                     # images/fonts processed at build
-â”‚  â”‚  â”œâ”€ theme/                   # backgrounds, border, buttons (day/night)
-â”‚  â”‚  â”œâ”€ photos/brew/  photos/me/
-â”‚  â”‚  â”œâ”€ projects/                # card images
-â”‚  â”‚  â””â”€ fonts/comfortaa.ttf
-â”‚  â”œâ”€ styles/
-â”‚  â”‚  â”œâ”€ tokens.css               # colors, spacing, fonts as CSS variables
-â”‚  â”‚  â”œâ”€ theme.css                # day/night via [data-time], weekday via [data-day]
-â”‚  â”‚  â””â”€ global.css
-â”‚  â””â”€ pages/
-â”‚     â”œâ”€ index.astro              # home / portfolio
-â”‚     â”œâ”€ brew.astro
-â”‚     â”œâ”€ moss/index.astro
-â”‚     â”œâ”€ moss/editor.astro        # only generated in dev
-â”‚     â”œâ”€ cobblemon.astro
-â”‚     â””â”€ 404.astro
-â””â”€ docs/overhaul-plan.md          # this file
+├─ .github/workflows/deploy.yml   # check → build → deploy to Pages
+├─ CLAUDE.md                      # conventions + "how to add X" recipes
+├─ README.md                      # what this is, how to run it
+├─ astro.config.mjs               # site URL, redirects, React integration
+├─ public/                        # served as-is: favicon
+├─ src/
+│  ├─ layouts/BaseLayout.astro    # <head>, slogan title, theme script, header
+│  ├─ components/
+│  │  ├─ SiteHeader.astro
+│  │  ├─ Panel.astro              # the layered translucent text block
+│  │  ├─ ProjectCard.astro
+│  │  └─ SlidingPhotos.astro      # CSS-animated photo columns
+│  ├─ islands/                    # React, only where interactivity is needed
+│  │  ├─ BrewWall.tsx
+│  │  ├─ moss/Game.tsx
+│  │  ├─ moss/Editor.tsx          # dev-only
+│  │  └─ cobblemon/Exporter.tsx (+ quest-generation modules)
+│  ├─ content/                    # all editable content lives here
+│  │  ├─ projects/*.md            # one file per project card
+│  │  ├─ about.md
+│  │  ├─ slogans.json
+│  │  └─ moss/encounters/*.json, moss/ascii/*.txt
+│  ├─ assets/                     # images/fonts processed at build
+│  │  ├─ theme/                   # backgrounds, border, buttons (day/night)
+│  │  ├─ photos/brew/  photos/me/
+│  │  ├─ projects/                # card images
+│  │  └─ fonts/comfortaa.ttf
+│  ├─ styles/
+│  │  ├─ tokens.css               # colors, spacing, fonts as CSS variables
+│  │  ├─ theme.css                # day/night via [data-time], weekday via [data-day]
+│  │  └─ global.css
+│  └─ pages/
+│     ├─ index.astro              # home / portfolio
+│     ├─ brew.astro
+│     ├─ moss/index.astro
+│     ├─ moss/editor.astro        # only generated in dev
+│     ├─ cobblemon.astro
+│     └─ 404.astro
+└─ docs/overhaul-plan.md          # this file
 ```
 
 **Rule of thumb:** _content_ lives in `src/content`, _look_ lives in `src/styles`, _structure_ lives in `src/components` and `src/layouts`. Adding a project means adding one Markdown file and one image.
@@ -112,33 +112,33 @@ Sushimus.github.io/
 
 ## Phases
 
-### Phase 0 â€” Safety net
+### Phase 0 — Safety net
 
 1. Make a full mirror backup of the repo (`git clone --mirror`) in `C:\Users\sushi\Backups\`. This is the undo button for everything below, especially the history rewrite.
 2. Take reference screenshots of the **live** site: home, brew, moss and cobblemon, each at desktop and mobile, day and night. These are the visual target.
 
-### Phase 1 â€” Clean house (on `master`, small and safe)
+### Phase 1 — Clean house (on `master`, small and safe)
 
 1. Move `src/assets/brew/todo/` (37 MB) to the backup folder and remove it from the repo.
 2. Remove the email `mailto` button from the live site right away. Use a quick patch plus the existing deploy, so this doesn't wait for the rebuild.
 3. Delete the stale dependabot branch.
 
-### Phase 2 â€” Scaffold (branch `overhaul`)
+### Phase 2 — Scaffold (branch `overhaul`)
 
 1. Create a fresh Astro + TypeScript project with the React integration. Set `site: "https://sushimus.github.io"` in the config.
 2. Add Prettier, ESLint and `astro check`, with a single `npm run check` script that runs all three.
 3. Add `.gitattributes` so line endings are consistent. Write every path in the code with exact case, because the current `brew.css` vs `Brew.css` mismatch would break the build on Linux CI.
 
-### Phase 3 â€” Port the look (design system)
+### Phase 3 — Port the look (design system)
 
-1. **Tokens**: move every color, radius, outline and spacing value into `tokens.css`. That covers the dusty pink `rgba(205,145,142,â€¦)`, the lavender `rgba(142,145,205,â€¦)`, the outline `#190f12`, the title `#e4d1d0`, and the Moss palette (moss green, bone white, dirt).
+1. **Tokens**: move every color, radius, outline and spacing value into `tokens.css`. That covers the dusty pink `rgba(205,145,142,…)`, the lavender `rgba(142,145,205,…)`, the outline `#190f12`, the title `#e4d1d0`, and the Moss palette (moss green, bone white, dirt).
 2. **Day/night and weekday theme**: today, JavaScript writes styles onto `<body>`. Replace that with a tiny inline script in `<head>` that sets `data-day="tue"` and `data-time="night"` on `<html>` _before the first paint_, so there's no flash. CSS picks the background, border and button sprites from those attributes. Add a `?time=night&day=sat` override so every combination can be tested and screenshotted on demand.
 3. **Font**: self-host Comfortaa under its real name, instead of being registered as "Maker".
 4. **Components**: `Panel` (heading strip, body, list) replaces `TextBlock` and the duplicated styles in the editor's CSS module. `SiteHeader` shows "sushimus" and the subtitle, with no contact buttons.
 5. **Sliding photos**: rebuild them as pure CSS animation from the photo folders. Photos are picked at build time and optimized. Keep the cat column falling on the left and the personal column rising on the right.
 6. Remove all inline `style={{}}` blocks.
 
-### Phase 4 â€” Pages
+### Phase 4 — Pages
 
 1. **Home**: the About text comes from `about.md` and the cards from `content/projects/*.md`. Each project file has a title, blurb, Steam URL, image and order. The cards look and behave like today.
 2. **Brew**: the polaroid pop-up wall becomes a small React island fed by the optimized photos.
@@ -146,37 +146,37 @@ Sushimus.github.io/
 4. **Moss editor**: generated only in dev (`npm run dev`), never in the production build. The `testTree` stub and the "Future Tools Here" placeholder are kept as clearly marked TODOs, not shipped.
 5. **Cobblemon exporter**: a React island. Replace the module-level `export var` flags with proper component state, and give the page the site look (panels, header).
 6. **404**: a real styled page with a working "go home" link. The current one sends visitors to `/brew`.
-7. **Redirects** in `astro.config.mjs`. Proposed list: `/cat` and `/brew.html` â†’ `/brew`; `/quests`, `/quest` and `/ftb` â†’ `/cobblemon`; `/bones` and `/of-moss-and-bones` â†’ `/moss`.
+7. **Redirects** in `astro.config.mjs`. Proposed list: `/cat` and `/brew.html` → `/brew`; `/quests`, `/quest` and `/ftb` → `/cobblemon`; `/bones` and `/of-moss-and-bones` → `/moss`.
 
-### Phase 5 â€” Automation
+### Phase 5 — Automation
 
 1. Add `.github/workflows/deploy.yml`:
    - On a pull request or a push to `overhaul`: run `npm ci`, `npm run check` and `npm run build`. Nothing is deployed.
    - On a push to `master`: run the same steps, then deploy with the official `actions/deploy-pages`. A failing check means nothing goes live.
 2. Remove `gh-pages`, `file-saver` (if it can be replaced natively) and the old deploy scripts.
 
-### Phase 6 â€” Visual parity check
+### Phase 6 — Visual parity check
 
-1. Run the new site locally. Screenshot the same pages Ã— desktop/mobile Ã— day/night (using the `?time=` override) and compare them against the Phase 0 references.
+1. Run the new site locally. Screenshot the same pages × desktop/mobile × day/night (using the `?time=` override) and compare them against the Phase 0 references.
 2. Fix differences until only the intended polish remains. Show you the side-by-sides for sign-off.
 3. Delete all screenshot captures once you've seen them.
 
-### Phase 7 â€” Cutover
+### Phase 7 — Cutover
 
-1. In the repo's GitHub settings, set **Pages â†’ Source** to "GitHub Actions". I can do this with `gh`, with your OK.
+1. In the repo's GitHub settings, set **Pages → Source** to "GitHub Actions". I can do this with `gh`, with your OK.
 2. Merge `overhaul` into `master`. The Action deploys it.
 3. Check the live site: all pages, the redirects and the 404.
 4. Delete the `gh-pages` branch.
 
-### Phase 8 â€” History rewrite (after the new site is live and stable)
+### Phase 8 — History rewrite (after the new site is live and stable)
 
 1. Use the mirror backup from Phase 0 as the restore point.
-2. Run `git filter-repo` to drop: `axed/`, the old site's media (rex videos and photos, `brew.gif`, `Start.mp3`, â€¦), and `.vs/`. **Never** drop Brew's Instagram footage (`src/assets/photos/brew/instagram/`, formerly `src/assets/brew/todo/`) or any other Brew photo or video, even though they are large and unused by the site. Show you the list before running it.
+2. Run `git filter-repo` to drop: `axed/`, the old site's media (rex videos and photos, `brew.gif`, `Start.mp3`, …), and `.vs/`. **Never** drop Brew's Instagram footage (`src/assets/photos/brew/instagram/`, formerly `src/assets/brew/todo/`) or any other Brew photo or video, even though they are large and unused by the site. Show you the list before running it.
 3. Force-push `master`. Old commit IDs change, and any other clone (for example on another computer) must be re-cloned.
 4. Expected result: the repo drops from about 290 MB to a few MB.
 5. Check the address on your commits (`git log --format='%ae'`) and tell you what it exposes. Old file contents are not scrubbed, as you decided.
 
-### Phase 9 â€” Documentation
+### Phase 9 — Documentation
 
 1. **`README.md`**: what the site is, `npm install`, `npm run dev` and how deploy works.
 2. **`CLAUDE.md`**: the folder conventions above, plus short recipes for:
