@@ -59,8 +59,12 @@ Drop `.jpg/.png/.webp` files into `src/assets/photos/brew/` (cats) or `src/asset
 **Never shrink photos for speed.** The build (`src/lib/photos.ts`) makes AVIF + WebP copies at
 480px and 960px (never larger than the original) and each browser downloads only what it needs.
 To keep the repo small, cap new photos at 2000px on the long edge (JPEG quality ~85) before
-committing; that is the only resizing to do. Existing Brew photos are 400px and no originals
-exist; do not replace or "upscale" them without asking.
+committing; that is the only resizing to do.
+
+The Brew photos on the site (`0.jpg`…`221.jpg`) are AI-upscaled (Real-ESRGAN x4plus, saved at
+1200px, Dec 2026) because the true originals were lost. The 400px versions they were made from
+are the real photos: they live in `src/assets/photos/brew/archive/pre-upscale-400px/` under the
+same names. Never delete them. To drop a bad upscale, copy its 400px version back over it.
 
 ### Add an Of Moss and Bones encounter
 
