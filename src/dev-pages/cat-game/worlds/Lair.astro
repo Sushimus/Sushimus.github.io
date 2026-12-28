@@ -1,0 +1,99 @@
+---
+/** The hall, as the dragon's lair. The dragon is, of course, a vacuum cleaner. */
+import RealmScene from "./RealmScene.astro";
+const id = "pass";
+const cut = `url(#${id}-cut)`;
+const foil = `url(#${id}-foil)`;
+---
+
+<RealmScene name={id} sky="#2a1238" land="#5a2036">
+  <Fragment slot="behind">
+    <circle cx="780" cy="420" r="520" fill={`url(#${id}-glow)`} opacity="0.55"></circle>
+    <g filter={cut}>
+      <path
+        d="M-20 -20H1620V210L1520 120L1440 260L1330 110L1210 220L1100 90L960 150L820 60L640 160L520 70L400 230L300 90L-20 220Z"
+        fill="#160a1e"
+      ></path>
+      <path d="M1340 660L1400 360L1470 300L1620 260V660Z" fill="#3b2450"></path>
+    </g>
+  </Fragment>
+
+  <!-- Hoard -->
+  <g class="prop" data-prop="hoard">
+    <g filter={cut}>
+      <path d="M330 680Q350 600 410 590Q440 540 486 580Q540 600 552 680Z" fill={foil}></path>
+      <circle cx="376" cy="640" r="20" fill="#b7a8c4"></circle>
+      <circle cx="500" cy="636" r="26" fill="#b7a8c4"></circle>
+    </g>
+    <path
+      d="M420 620a16 16 0 1 0 .1 0M460 656a16 16 0 1 0 .1 0"
+      stroke="#d9415d"
+      stroke-width="8"
+      fill="none"
+    ></path>
+    <path
+      d="M400 560l5 13l13 5l-13 5l-5 13l-5-13l-13-5l13-5zM520 556l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z"
+      fill="#fff6c4"
+    ></path>
+  </g>
+
+  <!-- Tail: a cable, plugged into the wall -->
+  <g class="prop" data-prop="tail">
+    <path
+      d="M960 610C1040 660 1080 560 1150 610S1250 640 1296 584"
+      stroke="#1b0f22"
+      stroke-width="20"
+      fill="none"
+    ></path>
+    <path
+      d="M960 610C1040 660 1080 560 1150 610S1250 640 1296 584"
+      stroke="#d9415d"
+      stroke-width="10"
+      stroke-dasharray="26 14"
+      fill="none"
+    ></path>
+    <g filter={cut}>
+      <path d="M1312 530H1380V622H1312Z" fill="#fff4e6"></path>
+    </g>
+    <g data-until="partThree" filter={cut}>
+      <path d="M1288 556H1334V598H1288Z" fill="#1b0f22"></path>
+    </g>
+  </g>
+
+  <!-- Dragon -->
+  <g data-speaker="Dragon">
+    <g filter={cut}>
+      <path
+        d="M660 640L560 400L690 470L650 300L770 420ZM900 640L1000 400L870 470L910 300L790 420Z"
+        fill="#6b2a5a"
+      ></path>
+      <path d="M640 654Q620 440 780 430Q940 440 920 654Z" fill="#8e1f33"></path>
+      <path d="M700 640V520Q780 484 860 520V640Z" fill="#fff4e6"></path>
+      <path d="M740 460Q700 330 730 260H830Q860 330 820 460Z" fill="#a3203f"></path>
+      <path d="M690 270Q690 190 780 186Q870 190 870 270L890 330H670Z" fill="#8e1f33"></path>
+      <path d="M706 200L690 140L742 184ZM854 200L870 140L818 184Z" fill={foil}></path>
+      <path d="M660 322H900L888 352H672Z" fill="#1b0f22"></path>
+    </g>
+    <path d="M690 350l10 20l10-20l10 20l10-20M830 350l10 20l10-20l10 20l10-20" fill="#fff4e6"></path>
+    <g data-until="partThree">
+      <path d="M716 240L764 256Q744 280 720 262ZM844 240L796 256Q816 280 840 262Z" fill="#ffb52e"></path>
+    </g>
+    <path
+      data-when="partThree"
+      d="M718 256Q740 270 762 256M798 256Q820 270 842 256"
+      stroke="#1b0f22"
+      stroke-width="7"
+      fill="none"
+    ></path>
+    <path
+      d="M720 560C760 540 800 580 840 556M716 596C760 580 800 614 846 590"
+      stroke="#7a4a2a"
+      stroke-width="5"
+      fill="none"
+    ></path>
+  </g>
+
+  <g class="prop" data-prop="knight's boots" filter={cut} fill="#a9b4c9">
+    <path d="M1398 550H1440V620L1480 636V664H1398ZM1490 546H1530V618L1564 634V662H1490Z"></path>
+  </g>
+</RealmScene>

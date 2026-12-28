@@ -1,0 +1,148 @@
+---
+/** The balcony: Gary, the whole city, and one lit window across the street. */
+import Room from "./Room.astro";
+const cut = "url(#balcony-cut)";
+---
+
+<Room
+  name="balcony"
+  wall="#a9cbd8"
+  accent="#fff"
+  pattern="none"
+  floor="#a99a8c"
+  boards="#8b7c6f"
+  glow={[240, 300]}
+>
+  <Fragment slot="behind">
+    <g filter={cut}>
+      <circle cx="1330" cy="140" r="62" fill="#e8c15f"></circle>
+    </g>
+    <g filter={cut} fill="#fbf6ea">
+      <path d="M420 200C414 160 460 144 484 164C504 128 562 138 564 176C600 176 602 212 572 214H440Z"></path>
+      <path d="M1080 90C1076 62 1110 52 1126 66C1142 42 1180 48 1182 76C1206 76 1208 100 1186 102H1094Z"></path>
+    </g>
+    <g class="night-only">
+      <path d="M0 0H1600V660H0Z" fill="#2c3a72"></path>
+      <circle cx="1330" cy="140" r="56" fill="#fbf3d6"></circle>
+      <path
+        d="M460 120l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4zM1130 70l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4zM700 60l3 8l8 3l-8 3l-3 8l-3-8l-8-3l8-3z"
+        fill="#f4e6b4"
+      ></path>
+    </g>
+    <g filter={cut}>
+      <path
+        d="M300 660V340H390V290H480V380H560V320H680V400H760V300H850V360H960V280H1050V350H1140V310H1230V660Z"
+        fill="#7d7f8d"
+      ></path>
+      <path d="M1190 660V250H1470V660ZM1500 660V330H1620V660Z" fill="#b5614a"></path>
+      <path d="M300 660V470Q520 430 760 470T1210 460V660Z" fill="#6c8f4e"></path>
+    </g>
+    <path
+      d="M1226 290h44v56h-44zM1306 290h44v56h-44zM1386 290h44v56h-44zM1226 382h44v56h-44zM1386 382h44v56h-44z"
+      fill="#4a2f2a"
+    ></path>
+    <path
+      d="M330 372h20v26h-20zM420 320h20v26h-20zM600 350h20v26h-20zM790 330h20v26h-20zM990 312h20v26h-20zM1090 380h20v26h-20z"
+      fill="#5f6170"
+    ></path>
+  </Fragment>
+
+  <!-- Railing -->
+  <g filter={cut}>
+    <path d="M300 470H1620V490H300Z" fill="#4a2f2a"></path>
+    <path
+      d="M340 480H352V660H340ZM440 480H452V660H440ZM540 480H552V660H540ZM640 480H652V660H640ZM740 480H752V660H740ZM840 480H852V660H840ZM940 480H952V660H940ZM1040 480H1052V660H1040ZM1140 480H1152V660H1140ZM1240 480H1252V660H1240ZM1340 480H1352V660H1340ZM1440 480H1452V660H1440ZM1540 480H1552V660H1540Z"
+      fill="#4a2f2a"
+    ></path>
+  </g>
+
+  <!-- Washing line -->
+  <g class="prop hangs" data-prop="washing line">
+    <path d="M296 90Q820 170 1610 80" stroke="#f3ead6" stroke-width="6" fill="none"></path>
+    <g filter={cut}>
+      <path d="M590 124H624V176L650 190Q652 210 630 208L590 194Z" fill="#c74b35"></path>
+      <path d="M676 128H710V180L736 194Q738 214 716 212L676 198Z" fill="#c74b35"></path>
+      <path d="M790 128H824V180L850 194Q852 214 830 212L790 198Z" fill="#5fb878"></path>
+      <path
+        d="M910 128L990 124L1040 160L1022 184L1002 172V262H900V172L880 184L864 160Z"
+        fill="#e8c15f"
+      ></path>
+    </g>
+  </g>
+
+  <!-- The wall and the door back in -->
+  <g filter={cut}>
+    <path d="M-20 -20H312V660H-20Z" fill="#c98a6a"></path>
+    <path d="M36 126H300V664H36Z" fill="#fbf6ea"></path>
+    <path d="M60 150H276V660H60Z" fill="#f0c987"></path>
+    <path d="M60 480H200V660H60Z" fill="#6c8f4e"></path>
+    <path d="M60 464H210V482H60Z" fill="#fbf6ea"></path>
+    <path d="M232 150L276 160V672L232 656Z" fill="#c74b35"></path>
+  </g>
+
+  <!-- Flower pots -->
+  <g class="prop" data-prop="flower pots">
+    <g filter={cut}>
+      <path
+        d="M372 620C350 580 366 560 360 530M390 620C392 570 410 560 412 520M500 620C490 570 512 560 508 522"
+        stroke="#5f9a4e"
+        stroke-width="10"
+        fill="none"
+      ></path>
+      <circle cx="360" cy="526" r="21" fill="#e0607a"></circle>
+      <circle cx="412" cy="514" r="21" fill="#e8c15f"></circle>
+      <circle cx="508" cy="516" r="23" fill="#fbf6ea"></circle>
+      <path d="M344 616H434L422 706H356ZM456 616H546L534 706H468Z" fill="#c76f45"></path>
+      <path d="M338 606H440V628H338ZM450 606H552V628H450Z" fill="#b5614a"></path>
+    </g>
+    <circle cx="508" cy="516" r="9" fill="#e8c15f"></circle>
+  </g>
+
+  <!-- Deckchair -->
+  <g class="prop" data-prop="deckchair">
+    <g filter={cut}>
+      <path
+        d="M1300 470L1316 460L1530 700L1514 712ZM1500 470L1516 480L1340 712L1322 700Z"
+        fill="#a9713b"
+      ></path>
+      <path d="M1308 466L1396 466L1540 640L1480 660Z" fill="#fbf6ea"></path>
+    </g>
+    <path d="M1330 470L1496 654M1360 470L1516 648" stroke="#5d83a6" stroke-width="15"></path>
+  </g>
+
+  <!-- Gary, on the railing -->
+  <g data-speaker="Gary">
+    <path d="M932 446V474M962 446V474" stroke="#e39a5f" stroke-width="8"></path>
+    <g filter={cut}>
+      <path d="M884 424L852 456L904 450Z" fill="#5f6170"></path>
+      <path
+        d="M884 446Q874 392 936 388Q944 340 978 338Q1012 342 1008 380Q1006 452 940 456Q904 458 884 446Z"
+        fill="#8f93a3"
+      ></path>
+      <path d="M890 432Q910 398 956 410Q950 444 906 446Z" fill="#6f7384"></path>
+      <path d="M940 384Q968 398 1004 390L1002 412Q966 418 938 402Z" fill="#5f9a7a"></path>
+      <path d="M1006 362L1036 372L1006 380Z" fill="#e39a5f"></path>
+    </g>
+    <circle cx="988" cy="362" r="9" fill="#fff"></circle>
+    <circle cx="990" cy="362" r="5" fill="#c74b35"></circle>
+    <g data-when="plugGiven">
+      <path
+        d="M946 400Q966 432 1000 404"
+        stroke="#dfe9e6"
+        stroke-width="6"
+        stroke-dasharray="7 4"
+        fill="none"
+      ></path>
+      <path d="M960 420H988L982 438H966Z" fill="#c9d6d6" stroke="#5d6b6b" stroke-width="3"></path>
+    </g>
+  </g>
+
+  <Fragment slot="lit">
+    <!-- The third-floor window that is never dark -->
+    <path d="M1306 382h44v56h-44z" fill="#ffdc7a"></path>
+    <path d="M1318 438v-26q10-14 20 0v26z" fill="#4a2f2a"></path>
+    <g class="night-only">
+      <path d="M60 150H232V464H60Z" fill="#ffd27a" opacity="0.5"></path>
+    </g>
+  </Fragment>
+</Room>

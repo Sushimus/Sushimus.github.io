@@ -1,0 +1,22 @@
+---
+/** Pixel art: drawn in code at a real 320x180, scaled up without smoothing. See pixel-room.ts. */
+---
+
+<canvas
+  class="pixel-room"
+  width="320"
+  height="180"
+  role="img"
+  aria-label="Pixel art style: Brew and Marble in a lamplit apartment at night"
+></canvas>
+
+<script>
+  import { startPixelRoom } from "./pixel-room";
+  startPixelRoom(document.querySelector<HTMLCanvasElement>(".pixel-room")!);
+</script>
+
+<style>
+  .pixel-room {
+    image-rendering: pixelated;
+  }
+</style>

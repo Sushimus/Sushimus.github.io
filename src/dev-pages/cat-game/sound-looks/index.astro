@@ -1,0 +1,551 @@
+---
+/**
+ * Dev-only comparison of ways to show the comic book sounds (/cat-game/sounds). The same four
+ * moments play over the living room, and the buttons switch the look. Nothing here is in the game.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Actors from "../Actors.astro";
+import LivingRoom from "../LivingRoom.astro";
+
+const looks = {
+  now: "Now",
+  scraps: "1. Paper scraps",
+  letters: "2. Cut-out letters",
+  burst: "3. Paper bursts",
+  small: "4. Small and quiet",
+  wall: "5. Big on the wall",
+};
+---
+
+<BaseLayout title="Cat game: sound looks" hidden>
+  <main class="viewer">
+    <nav aria-label="Looks">
+      {Object.entries(looks).map(([id, label]) => (
+        <button class="button" type="button" data-look={id}>
+          {label}
+        </button>
+      ))}
+    </nav>
+    <div class="stage">
+      <section>
+        <LivingRoom />
+        <div class="sounds behind"></div>
+        <Actors />
+        <div class="sounds front"></div>
+      </section>
+    </div>
+    <p class="caption"></p>
+  </main>
+</BaseLayout>
+
+<script>
+  type Kind = "paw" | "nose" | "noise";
+  interface Look {
+    /** Between words, and between rounds. */
+    beat: number;
+    rest: number;
+    life: number;
+    /** How far neighbouring words land from each other. */
+    spread: number;
+    behind?: boolean;
+  }
+  const looks: Record<string, Look> = {
+    now: { beat: 340, rest: 620, life: 1350, spread: 105 },
+    scraps: { beat: 430, rest: 700, life: 1700, spread: 95 },
+    letters: { beat: 800, rest: 500, life: 1500, spread: 60 },
+    burst: { beat: 480, rest: 420, life: 470, spread: 22 },
+    small: { beat: 330, rest: 500, life: 850, spread: 75 },
+    wall: { beat: 520, rest: 380, life: 540, spread: 0 },
+  };
+  const moments: { who: string; kind: Kind; words: string; text: string; x: number; y: number }[] = [
+    { who: "Marble", kind: "paw", words: "PAP PAP PAP", text: "Got it.", x: 1300, y: 390 },
+    {
+      who: "Brew",
+      kind: "nose",
+      words: "SNIFF SNIFF",
+      text: "Crumbs in sofa. Sofa eats too!",
+      x: 770,
+      y: 540,
+    },
+    {
+      who: "Marble",
+      kind: "noise",
+      words: "HMMMM",
+      text: "It still hums. I am watching it.",
+      x: 1420,
+      y: 330,
+    },
+    { who: "Marble", kind: "paw", words: "WHAP CRASH", text: "It moved. Now it does not.", x: 1130, y: 380 },
+  ];
+
+  const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+  const caption = find<HTMLElement>(".caption");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-look]")];
+  let look = "scraps";
+  let moment = 0;
+  let timers: number[] = [];
+  let count = 0;
+
+  find<SVGElement>('svg[data-room="living"]').style.display = "";
+  document.querySelectorAll<SVGElement>(".actors [data-icon], .actors .spot").forEach((el) => el.remove());
+  // Marble stands at the cat tree, looking right.
+  const marble = find<SVGGElement>('[data-cat="Marble"]');
+  marble.toggleAttribute("data-turned", true);
+  marble.querySelector<SVGGElement>(".move")!.style.transform = "translate(80px, 0)";
+
+  /** A word, as one scrap or as a scrap for every letter. */
+  function fill(el: HTMLElement, word: string) {
+    if (look !== "letters") {
+      el.append(Object.assign(document.createElement("i"), { textContent: word }));
+      return;
+    }
+    [...word].forEach((letter, i) => {
+      const scrap = Object.assign(document.createElement("i"), { textContent: letter });
+      scrap.dataset.cut = String((i * 3 + word.length) % 5);
+      scrap.style.setProperty("--i", String(i));
+      scrap.style.setProperty("--lean", `${((i * 37) % 19) - 9}deg`);
+      el.append(scrap);
+    });
+  }
+
+  function pop(word: string, { kind, x, y }: (typeof moments)[number]) {
+    const { spread, life, behind } = looks[look];
+    const lane = [0, -1, 1][count++ % 3];
+    const el = document.createElement("span");
+    el.dataset.kind = kind;
+    fill(el, look === "small" ? word.toLowerCase() : word);
+    el.style.left = `${((x + lane * spread) / 1600) * 100}%`;
+    el.style.top = `${((y + (lane ? 0 : -spread / 2) + Math.random() * spread * 0.4) / 900) * 100}%`;
+    el.style.setProperty("--tilt", `${lane * 6 + Math.random() * 8 - 4}deg`);
+    el.style.setProperty("--side", String(lane || 0.4));
+    el.style.setProperty("--life", `${life}ms`);
+    find(behind || look === "wall" ? ".behind" : ".front").append(el);
+    window.setTimeout(() => el.remove(), life);
+  }
+
+  function play() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    document.querySelectorAll(".sounds span").forEach((el) => el.remove());
+    document.body.dataset.look = look;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === look)));
+    const now = moments[moment % moments.length];
+    const words = now.words.split(" ");
+    caption.replaceChildren(Object.assign(document.createElement("b"), { textContent: `${now.who}: ` }));
+    words.forEach((word) => {
+      const em = document.createElement("em");
+      fill(em, look === "small" ? word.toLowerCase() : word);
+      caption.append(em, " ");
+    });
+    caption.append(now.text);
+    document.querySelectorAll<SVGElement>(".cat").forEach((cat) => {
+      const mine = cat.dataset.cat === now.who;
+      cat.dataset.pose = !mine ? "idle" : now.kind === "paw" ? "bat" : now.kind === "nose" ? "sniff" : "idle";
+    });
+    const { beat, rest } = looks[look];
+    let at = 0;
+    for (let i = 0; at < 4600; i++) {
+      timers.push(window.setTimeout(() => pop(words[i % words.length], now), at));
+      at += (i + 1) % words.length ? beat : beat + rest;
+    }
+    timers.push(
+      window.setTimeout(() => {
+        moment++;
+        play();
+      }, 5400),
+    );
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      look = b.dataset.look!;
+      moment = 0;
+      play();
+    }),
+  );
+  play();
+</script>
+
+<style>
+  :global(astro-dev-toolbar) {
+    display: none;
+  }
+  .viewer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #17131a;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+  }
+  nav .button[aria-pressed="true"] {
+    background: #ffd35c;
+    color: #2a1c18;
+    text-shadow: none;
+  }
+  .stage {
+    flex: 1;
+    min-height: 0;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    container-type: size;
+  }
+  section {
+    position: relative;
+    overflow: hidden;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+  }
+  section :global(svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .sounds {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+  }
+  .caption {
+    margin: 14px;
+    padding: 10px 18px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    rotate: -0.5deg;
+  }
+</style>
+
+<style is:global>
+  .sounds span {
+    position: absolute;
+    translate: -50% -50%;
+    rotate: var(--tilt);
+    line-height: 1;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+  .sounds i,
+  .caption i {
+    display: inline-block;
+    font-style: normal;
+  }
+  .caption em {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* ---- Now ---- */
+  [data-look="now"] .sounds span {
+    color: #ff8a3c;
+    font:
+      6.4cqh/1 Impact,
+      "Arial Black",
+      sans-serif;
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 0.2em #2a1c18;
+    paint-order: stroke fill;
+    animation: sl-float var(--life) steps(14) forwards;
+  }
+  [data-look="now"] .sounds [data-kind="nose"] {
+    color: #ffd35c;
+  }
+  [data-look="now"] .caption em {
+    color: #a9392a;
+    font:
+      italic 1em Impact,
+      "Arial Black",
+      sans-serif;
+  }
+  @keyframes sl-float {
+    from {
+      transform: scale(0.2);
+    }
+    14% {
+      transform: scale(1.3);
+    }
+    24%,
+    60% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(calc(var(--side) * 40%), -190%) scale(0.85);
+      opacity: 0;
+    }
+  }
+
+  /* ---- 1. Paper scraps: torn strips slapped on, which then drop off ---- */
+  [data-look="scraps"] .sounds span {
+    filter: drop-shadow(3px 5px 3px rgba(28, 18, 16, 0.5));
+    animation: sl-slap var(--life) steps(16) forwards;
+  }
+  [data-look="scraps"] .sounds i {
+    padding: 0.32em 0.6em 0.26em;
+    background: #f7f1e3;
+    color: #a9392a;
+    font-size: 4.6cqh;
+    letter-spacing: 0.06em;
+    clip-path: polygon(
+      0 9%,
+      14% 3%,
+      31% 7%,
+      52% 0,
+      74% 6%,
+      100% 2%,
+      97% 28%,
+      100% 55%,
+      96% 80%,
+      99% 97%,
+      78% 93%,
+      55% 100%,
+      33% 94%,
+      12% 99%,
+      2% 95%,
+      4% 66%,
+      0 40%
+    );
+  }
+  [data-look="scraps"] .sounds [data-kind="nose"] i {
+    color: #2f6b62;
+  }
+  [data-look="scraps"] .sounds [data-kind="noise"] i {
+    background: #4a3040;
+    color: #f7f1e3;
+  }
+  [data-look="scraps"] .caption em {
+    color: #a9392a;
+    letter-spacing: 0.04em;
+  }
+  @keyframes sl-slap {
+    from {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+    8%,
+    62% {
+      transform: none;
+      opacity: 1;
+    }
+    70% {
+      transform: rotate(calc(var(--side) * 14deg));
+      transform-origin: 0 0;
+      opacity: 1;
+    }
+    to {
+      transform: translate(calc(var(--side) * 30%), 420%) rotate(calc(var(--side) * 70deg));
+      opacity: 0;
+    }
+  }
+
+  /* ---- 2. Cut-out letters: a ransom note, one letter at a time ---- */
+  [data-look="letters"] .sounds span {
+    display: flex;
+    gap: 0.4cqh;
+    filter: drop-shadow(3px 4px 2px rgba(28, 18, 16, 0.5));
+  }
+  [data-look="letters"] .sounds i {
+    font-size: 5.6cqh;
+    animation:
+      sl-stick 0.16s calc(var(--i) * 70ms) steps(3) backwards,
+      sl-peel 0.4s calc(var(--life) - 480ms + var(--i) * 25ms) steps(5) forwards;
+  }
+  [data-look="letters"] i {
+    padding: 0.16em 0.22em 0.1em;
+    rotate: var(--lean);
+    clip-path: polygon(4% 0, 97% 5%, 100% 94%, 52% 100%, 0 96%);
+    background: #f7f1e3;
+    color: #2a1c18;
+    line-height: 1;
+  }
+  [data-look="letters"] [data-cut="1"] {
+    background: #c74b35;
+    color: #fff8e4;
+    font-family: Georgia, serif;
+  }
+  [data-look="letters"] [data-cut="2"] {
+    background: #e8c15f;
+    font-family: Arial, sans-serif;
+  }
+  [data-look="letters"] [data-cut="3"] {
+    background: #2f6b62;
+    color: #fff8e4;
+  }
+  [data-look="letters"] [data-cut="4"] {
+    background: #ece4d0;
+    font-family: "Courier New", monospace;
+  }
+  [data-look="letters"] .caption i {
+    padding: 0.12em 0.2em 0.06em;
+    rotate: calc(var(--lean) * 0.6);
+  }
+  @keyframes sl-stick {
+    from {
+      transform: translateY(-60%) scale(1.5);
+      opacity: 0;
+    }
+  }
+  @keyframes sl-peel {
+    to {
+      transform: translateY(160%) rotate(60deg);
+      opacity: 0;
+    }
+  }
+
+  /* ---- 3. Paper bursts: one shape, stamped exactly where the paw lands ---- */
+  [data-look="burst"] .sounds span {
+    filter: drop-shadow(4px 6px 3px rgba(28, 18, 16, 0.5));
+    animation: sl-stamp var(--life) steps(7) forwards;
+  }
+  [data-look="burst"] .sounds i {
+    display: grid;
+    place-items: center;
+    width: 27cqh;
+    height: 21cqh;
+    background: radial-gradient(#fff8e4 0 47%, #c74b35 48%);
+    color: #a9392a;
+    font-size: 4.8cqh;
+    clip-path: polygon(
+      50% 0,
+      59% 20%,
+      76% 5%,
+      77% 26%,
+      98% 22%,
+      87% 42%,
+      100% 56%,
+      84% 63%,
+      92% 86%,
+      70% 78%,
+      60% 100%,
+      48% 81%,
+      31% 97%,
+      28% 76%,
+      6% 84%,
+      15% 61%,
+      0 47%,
+      16% 38%,
+      5% 15%,
+      28% 23%,
+      34% 4%,
+      43% 19%
+    );
+  }
+  [data-look="burst"] .sounds :is([data-kind="nose"], [data-kind="noise"]) i {
+    width: 25cqh;
+    height: 13cqh;
+    background: #f7f1e3;
+    color: #2f6b62;
+    border-radius: 50%;
+    clip-path: none;
+  }
+  [data-look="burst"] .caption em {
+    color: #a9392a;
+  }
+  @keyframes sl-stamp {
+    from {
+      transform: scale(0.35);
+    }
+    25% {
+      transform: scale(1.14);
+    }
+    45%,
+    85% {
+      transform: none;
+      opacity: 1;
+    }
+    to {
+      transform: scale(0.92);
+      opacity: 0;
+    }
+  }
+
+  /* ---- 4. Small and quiet: a murmur with three little strokes ---- */
+  [data-look="small"] .sounds span {
+    color: #fffaf0;
+    font-size: 4cqh;
+    text-shadow:
+      0 0 3px #2a1c18,
+      0 0 3px #2a1c18,
+      0 0 5px #2a1c18;
+    animation: sl-murmur var(--life) steps(8) forwards;
+  }
+  [data-look="small"] .sounds span::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 5.4cqh;
+    height: 2.2cqh;
+    translate: -50% -15%;
+    background:
+      linear-gradient(#fffaf0 0 0) 50% 0 / 0.45cqh 100% no-repeat,
+      linear-gradient(56deg, transparent 44%, #fffaf0 45% 56%, transparent 57%) 100% 100% / 1.9cqh 1.9cqh
+        no-repeat,
+      linear-gradient(-56deg, transparent 44%, #fffaf0 45% 56%, transparent 57%) 0 100% / 1.9cqh 1.9cqh
+        no-repeat;
+    filter: drop-shadow(0 0 2px #2a1c18);
+  }
+  [data-look="small"] .caption em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  @keyframes sl-murmur {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    20%,
+    70% {
+      opacity: 1;
+      transform: none;
+    }
+    45% {
+      transform: rotate(4deg);
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* ---- 5. Big on the wall: giant paper letters behind the cats ---- */
+  [data-look="wall"] .sounds span {
+    top: 33% !important;
+    left: 50% !important;
+    color: #f7f1e3;
+    font-size: 46cqh;
+    letter-spacing: -0.02em;
+    filter: drop-shadow(8px 11px 6px rgba(28, 18, 16, 0.55));
+    animation: sl-loom var(--life) steps(6) forwards;
+  }
+  [data-look="wall"] .sounds [data-kind="nose"] {
+    color: #ffd35c;
+    font-size: 34cqh;
+  }
+  [data-look="wall"] .sounds [data-kind="noise"] {
+    color: #a9d3d0;
+    font-size: 30cqh;
+  }
+  [data-look="wall"] .caption em {
+    letter-spacing: 0.08em;
+  }
+  @keyframes sl-loom {
+    from {
+      transform: scale(0.82);
+    }
+    30% {
+      transform: scale(1.05);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>

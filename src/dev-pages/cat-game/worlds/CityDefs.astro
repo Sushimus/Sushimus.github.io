@@ -1,0 +1,51 @@
+---
+/** Smell City's newsprint, cobbles and rain. Each scene needs its own copy, because hidden SVGs can't lend theirs. */
+import PaperFilters from "../PaperFilters.astro";
+const { id } = Astro.props;
+---
+
+<PaperFilters id={id} />
+
+<pattern id={`${id}-news`} width="120" height="64" patternUnits="userSpaceOnUse">
+  <rect width="120" height="64" fill="#cfcabe"></rect>
+  <path
+    d="M6 9H54M6 17H50M6 25H54M6 33H46M6 41H54M6 49H52M6 57H34M66 9H114M66 17H110M66 25H96M66 41H114M66 49H108M66 57H114"
+    stroke="#8f8b83"
+    stroke-width="3"
+  ></path>
+</pattern>
+<pattern id={`${id}-ink`} width="120" height="64" patternUnits="userSpaceOnUse">
+  <rect width="120" height="64" fill="#48474b"></rect>
+  <path
+    d="M6 9H54M6 17H50M6 25H54M6 33H46M6 41H54M6 49H52M6 57H34M66 9H114M66 17H110M66 25H96M66 41H114M66 49H108M66 57H114"
+    stroke="#5d5b5f"
+    stroke-width="3"
+  ></path>
+</pattern>
+<pattern id={`${id}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
+  <circle cx="3" cy="3" r="2.6" fill="#38373b"></circle>
+  <circle cx="9" cy="9" r="2.6" fill="#38373b"></circle>
+</pattern>
+<pattern id={`${id}-cobbles`} width="64" height="32" patternUnits="userSpaceOnUse">
+  <rect width="64" height="32" fill="#2b2a2e"></rect>
+  <path
+    d="M3 3H29V13H3ZM35 3H61V13H35ZM-13 19H13V29H-13ZM19 19H45V29H19ZM51 19H77V29H51Z"
+    fill="#39383d"
+  ></path>
+</pattern>
+<pattern id={`${id}-rain`} width="150" height="200" patternUnits="userSpaceOnUse">
+  <path
+    d="M20 0L8 46M76 40L62 94M130 10L120 50M44 110L30 164M104 120L94 160M146 130L134 178"
+    stroke="#f4f1e8"
+    stroke-width="3"
+    opacity="0.5"
+  ></path>
+</pattern>
+<linearGradient id={`${id}-sky`} x2="0" y2="1">
+  <stop offset="0" stop-color="#38373b"></stop>
+  <stop offset="1" stop-color="#8d8a86"></stop>
+</linearGradient>
+<linearGradient id={`${id}-beam`} x1="1" x2="0">
+  <stop offset="0" stop-color="#fffef5" stop-opacity="0.8"></stop>
+  <stop offset="1" stop-color="#fffef5" stop-opacity="0"></stop>
+</linearGradient>

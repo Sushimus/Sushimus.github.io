@@ -1,0 +1,49 @@
+---
+/** What the smaller Realm scenes share: velvet sky, land, and a golden arch back to the kingdom. */
+import RealmDefs from "./RealmDefs.astro";
+
+interface Props {
+  /** The room's name in rules.ts, also used for its pattern ids. */
+  name: string;
+  sky?: string;
+  land: string;
+  /** The grotto is reached by ship instead. */
+  arch?: boolean;
+}
+const { name: id, sky, land, arch = true } = Astro.props;
+const cut = `url(#${id}-cut)`;
+const foil = `url(#${id}-foil)`;
+---
+
+<svg viewBox="0 0 1600 900" data-room={id} aria-hidden="true" style="display:none">
+  <defs>
+    <RealmDefs id={id} />
+  </defs>
+  <rect width="1600" height="900" fill={sky ?? `url(#${id}-sky)`}></rect>
+  <rect width="1600" height="600" fill={`url(#${id}-stars)`} opacity="0.5"></rect>
+  <slot name="behind" />
+  <g filter={cut}>
+    <path d="M-20 650Q400 634 800 652T1620 644V920H-20Z" fill={land}></path>
+  </g>
+  {arch && (
+    <>
+      <g filter={cut}>
+        <path d="M40 654V230Q50 152 155 148Q260 152 270 230V654Z" fill={foil} />
+        <path d="M76 654V270Q84 194 156 192Q230 194 236 270V654Z" fill="#f0a184" />
+        <path d="M76 654V500L120 440L160 510L196 460L236 520V654Z" fill={`url(#${id}-plaid)`} />
+      </g>
+      <g filter={cut}>
+        <circle cx="156" cy="300" r="28" fill="#ffe27a" />
+        <path d="M118 144L108 84L136 112L156 66L176 112L204 84L194 144Z" fill={foil} />
+      </g>
+    </>
+  )}
+  <slot />
+  <rect
+    width="1600"
+    height="900"
+    filter={`url(#${id}-paper)`}
+    opacity="0.5"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>

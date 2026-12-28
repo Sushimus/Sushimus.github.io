@@ -1,0 +1,128 @@
+---
+/** The bedroom, as a land with a sleeping giant for a mountain range. */
+import RealmScene from "./RealmScene.astro";
+const id = "giant";
+const cut = `url(#${id}-cut)`;
+const foil = `url(#${id}-foil)`;
+/** The forest of jumpers: x, height, colour. */
+const trees = [
+  [330, 250, "#a3203f"],
+  [396, 320, "#2f8f8a"],
+  [470, 270, "#e9b949"],
+] as const;
+---
+
+<RealmScene name={id} land="#6b4f8f">
+  <g class="prop" data-prop="forest of jumpers">
+    {trees.map(([x, height, colour]) => (
+      <>
+        <g filter={cut}>
+          <path d={`M${x - 8} 656V${660 - height}H${x + 8}V656Z`} fill="#8a4b2a" />
+          <path
+            d={`M${x - 26} ${640 - height}H${x + 26}L${x + 62} ${700 - height}L${x + 40} ${722 - height}L${x + 32} ${706 - height}V${820 - height}H${x - 32}V${706 - height}L${x - 40} ${722 - height}L${x - 62} ${700 - height}Z`}
+            fill={colour}
+          />
+        </g>
+        <path
+          d={`M${x - 30} ${752 - height}l10 12l10-12l10 12l10-12l10 12l10-12`}
+          stroke="#fff4e6"
+          stroke-width="6"
+          fill="none"
+        />
+      </>
+    ))}
+  </g>
+
+  <!-- The giant: hills of blanket, a sleeping face, a nightcap -->
+  <g filter={cut}>
+    <path d="M560 660V300Q570 264 610 266V660Z" fill={foil}></path>
+    <path d="M600 560Q604 470 700 458H860V600H600Z" fill="#fff4e6"></path>
+  </g>
+  <g class="snoring" data-speaker="The Giant">
+    <g filter={cut}>
+      <path
+        d="M660 520Q654 410 760 400Q862 408 862 520Q850 590 760 592Q672 588 660 520Z"
+        fill="#f0b48e"
+      ></path>
+      <path
+        d="M664 462Q660 390 740 370Q700 300 610 330L598 352Q650 360 664 462Q760 400 860 456Q850 380 740 370Z"
+        fill="#274b8f"
+      ></path>
+      <circle cx="604" cy="344" r="24" fill="#fff4e6"></circle>
+      <path d="M744 494Q762 470 780 494Q786 520 762 522Q738 520 744 494Z" fill="#e39a76"></path>
+    </g>
+    <path
+      d="M694 486Q712 500 730 486M794 486Q812 500 830 486"
+      stroke="#7a3f28"
+      stroke-width="7"
+      fill="none"
+    ></path>
+    <ellipse class="mouth" cx="762" cy="552" rx="20" ry="15" fill="#7a2038"></ellipse>
+  </g>
+  <g class="prop" data-prop="giant">
+    <g filter={cut}>
+      <path
+        d="M700 664Q720 580 820 566Q900 420 1010 470Q1090 400 1150 500Q1220 540 1206 664Z"
+        fill={`url(#${id}-plaid)`}
+      ></path>
+      <path d="M700 664Q720 590 830 570L850 596Q756 616 736 664Z" fill="#fff4e6"></path>
+    </g>
+  </g>
+  <path
+    class="drifts"
+    d="M820 540C880 480 850 420 920 380S960 260 1040 230"
+    stroke="#fff4e6"
+    stroke-width="10"
+    stroke-dasharray="30 18"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+  <g class="paper-text gold drifts">
+    <text x="930" y="330" font-size="50">
+      Z
+    </text>
+    <text x="1010" y="250" font-size="72">
+      Z
+    </text>
+    <text x="1110" y="170" font-size="98">
+      Z
+    </text>
+  </g>
+
+  <!-- A little moon on a stand -->
+  <g class="prop" data-prop="little moon">
+    <g filter={cut}>
+      <path
+        d="M1290 520H1470V548H1290ZM1312 548H1340V656H1312ZM1420 548H1448V656H1420Z"
+        fill="#8a4b2a"
+      ></path>
+      <path d="M1368 520V460H1392V520Z" fill={foil}></path>
+      <circle cx="1380" cy="396" r="68" fill="#fff6d8"></circle>
+    </g>
+    <path
+      d="M1350 380a10 10 0 1 0 .1 0M1400 420a14 14 0 1 0 .1 0M1396 360a7 7 0 1 0 .1 0"
+      fill="#e6d4a0"
+    ></path>
+    <circle cx="1380" cy="396" r="120" fill={`url(#${id}-glow)`}></circle>
+  </g>
+  <g class="prop" data-prop="slipper boats" filter={cut} fill="#3f8f5f">
+    <path d="M696 752Q700 710 760 712Q800 716 806 756Q800 784 740 784Q700 780 696 752ZM816 760Q820 718 870 720Q914 724 918 762Q910 790 856 790Q820 786 816 760Z"></path>
+    <path
+      d="M704 748Q730 726 766 734L760 760H710ZM824 756Q850 734 880 742L874 768H828Z"
+      fill="#24184a"
+    ></path>
+  </g>
+</RealmScene>
+
+<style>
+  .snoring .mouth {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: snore 2.6s steps(6) infinite alternate;
+  }
+  @keyframes snore {
+    from {
+      transform: scale(0.5);
+    }
+  }
+</style>

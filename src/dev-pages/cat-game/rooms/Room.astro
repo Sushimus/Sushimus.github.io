@@ -1,0 +1,82 @@
+---
+/** What every room shares: paper texture, wallpaper, floor, and night with one warm light in it. */
+import PaperFilters from "../PaperFilters.astro";
+
+interface Props {
+  /** The room's name in rules.ts, also used for its filter ids. */
+  name: string;
+  wall: string;
+  /** The wallpaper pattern's colour. */
+  accent: string;
+  pattern: "stripes" | "tiles" | "dots" | "none";
+  floor: string;
+  boards: string;
+  /** Where the lamp glows at night: x and y. */
+  glow: [number, number];
+}
+const { name, wall, accent, pattern, floor, boards, glow } = Astro.props;
+---
+
+<svg viewBox="0 0 1600 900" data-room={name} aria-hidden="true" style="display:none">
+  <defs>
+    <PaperFilters id={name} />
+    <pattern id={`${name}-wall`} width="80" height="80" patternUnits="userSpaceOnUse">
+      {pattern === "stripes" && <path d="M0 0H26V80H0ZM52 0H56V80H52Z" fill={accent} />}
+      {pattern === "tiles" && (
+        <path d="M0 0H80M0 40H80M0 0V40M40 40V80" stroke={accent} stroke-width="5" fill="none" />
+      )}
+      {pattern === "dots" && (
+        <path
+          d="M20 8l4 8l8 4l-8 4l-4 8l-4-8l-8-4l8-4zM60 48l4 8l8 4l-8 4l-4 8l-4-8l-8-4l8-4z"
+          fill={accent}
+        />
+      )}
+    </pattern>
+    <pattern id={`${name}-rib`} width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 0V14" stroke="#1c1210" stroke-width="4" opacity="0.22"></path>
+    </pattern>
+    <pattern id={`${name}-news`} width="60" height="32" patternUnits="userSpaceOnUse">
+      <rect width="60" height="32" fill="#f3ead6"></rect>
+      <path d="M4 5H52M4 13H46M4 21H54M4 29H40" stroke="#8d8577" stroke-width="3"></path>
+    </pattern>
+    <radialGradient id={`${name}-night`} gradientUnits="userSpaceOnUse" cx={glow[0]} cy={glow[1]} r="900">
+      <stop offset="0" stop-color="#ffe2b0"></stop>
+      <stop offset="0.35" stop-color="#b48bb0"></stop>
+      <stop offset="1" stop-color="#4a4f92"></stop>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="700" fill={wall}></rect>
+  {pattern !== "none" && <rect width="1600" height="700" fill={`url(#${name}-wall)`} />}
+  <slot name="behind" />
+  <g filter={`url(#${name}-cut)`}>
+    <path d="M-20 654H1620V920H-20Z" fill={floor}></path>
+  </g>
+  <path
+    d="M-20 716H1620M-20 786H1620M-20 852H1620M240 658V716M820 658V716M1370 658V716M520 716V786M1130 716V786M160 786V852M900 786V852M1440 786V852"
+    stroke={boards}
+    stroke-width="5"
+  ></path>
+  <slot />
+  <rect
+    class="night-only"
+    width="1600"
+    height="900"
+    fill={`url(#${name}-night)`}
+    style="mix-blend-mode:multiply"
+  ></rect>
+  <slot name="lit" />
+  <rect
+    width="1600"
+    height="900"
+    filter={`url(#${name}-paper)`}
+    opacity="0.45"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style is:global>
+  :root:not([data-time="night"]) [data-room] .night-only {
+    display: none;
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+/** The hall, as the street where The Bag lives. */
+import CityScene from "./CityScene.astro";
+const id = "hallstreet";
+const cut = `url(#${id}-cut)`;
+---
+
+<CityScene name={id}>
+  <Fragment slot="behind">
+    <g filter={cut}>
+      <path d="M290 660V210H620V660Z" fill="#6a686b"></path>
+      <path d="M610 660V96H980V660Z" fill={`url(#${id}-ink)`}></path>
+      <path d="M1000 660V150H1262V660Z" fill={`url(#${id}-news)`}></path>
+      <path d="M1262 660V110H1310V660ZM1550 660V70H1640V660Z" fill="#48474b"></path>
+      <path d="M1310 660V170H1550V660Z" fill="#141316"></path>
+    </g>
+  </Fragment>
+
+  <!-- Street clock -->
+  <g class="prop" data-prop="street clock">
+    <g filter={cut}>
+      <path d="M404 300H424V640H404ZM374 632H454V658H374Z" fill="#1b1a1d"></path>
+      <circle cx="414" cy="238" r="66" fill="#232226"></circle>
+      <circle cx="414" cy="238" r="52" fill="#f4f0e4"></circle>
+    </g>
+    <path d="M414 238V200M414 238L442 250" stroke="#232226" stroke-width="8" stroke-linecap="round"></path>
+  </g>
+
+  <!-- The Closet Club -->
+  <g filter={cut}>
+    <path d="M636 176H954V656H636Z" fill="#232226"></path>
+    <path d="M660 250H930V656H660Z" fill="#131216"></path>
+  </g>
+  <text class="paper-text" x="795" y="226" font-size="34">
+    CLOSET CLUB
+  </text>
+  <g data-when="zero" style="display:none">
+    <g data-speaker="The Bag">
+      <g filter={cut}>
+        <path d="M720 652V430Q726 330 795 326Q866 330 872 430V652Z" fill="#5d5b5f"></path>
+        <path d="M744 640V470H848V640Z" fill="#a9a59c"></path>
+      </g>
+      <path d="M770 400v.1M822 400v.1" stroke="#fffef5" stroke-width="22" stroke-linecap="round"></path>
+      <path d="M772 402v.1M820 402v.1" stroke="#141316" stroke-width="9" stroke-linecap="round"></path>
+    </g>
+  </g>
+  <g data-until="zero">
+    <g class="prop" data-prop="club door" data-speaker="The Bag">
+      <g filter={cut}>
+        <path d="M664 254H926V656H664Z" fill="#48474b"></path>
+        <path d="M726 330H864V376H726Z" fill="#131216"></path>
+      </g>
+      <path d="M768 353v.1M822 353v.1" stroke="#fffef5" stroke-width="20" stroke-linecap="round"></path>
+      <path d="M768 355v.1M822 355v.1" stroke="#141316" stroke-width="8" stroke-linecap="round"></path>
+      <path d="M690 420H900M690 600H900M690 420V600M900 420V600" stroke="#38373b" stroke-width="8"></path>
+      <circle cx="884" cy="470" r="13" fill="#bcb8ad"></circle>
+    </g>
+  </g>
+  <g filter={cut}>
+    <path d="M660 700H930L946 752H644Z" fill="#a9a59c"></path>
+  </g>
+  <text class="paper-text ink" x="795" y="740" font-size="34">
+    WELCOME
+  </text>
+  <path
+    class="drifts"
+    d="M800 690C740 640 860 600 790 540"
+    stroke="#f08a3c"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+
+  <!-- Hotel Snore -->
+  <g class="prop" data-prop="sleeping hotel">
+    <g filter={cut}>
+      <path d="M1030 180H1232V232H1030Z" fill="#232226"></path>
+      <path d="M1086 520H1176V656H1086Z" fill="#232226"></path>
+      <path
+        d="M1036 270H1086V330H1036ZM1106 270H1156V330H1106ZM1176 270H1226V330H1176ZM1036 380H1086V440H1036ZM1176 380H1226V440H1176Z"
+        fill="#38373b"
+      ></path>
+      <path d="M1106 380H1156V440H1106Z" fill="#fffef5"></path>
+    </g>
+    <text class="paper-text" x="1131" y="219" font-size="23">
+      HOTEL SNORE
+    </text>
+  </g>
+  <text class="paper-text drifts" x="1180" y="130" font-size="52">
+    Z z z
+  </text>
+
+  <!-- Alley -->
+  <g filter={cut}>
+    <path d="M1330 560H1410V660H1330Z" fill="#77746f"></path>
+    <path d="M1322 544H1418V566H1322Z" fill="#a9a59c"></path>
+  </g>
+  <path d="M1470 520v.1M1500 520v.1" stroke="#f2cf45" stroke-width="15" stroke-linecap="round"></path>
+  <path
+    class="drifts"
+    d="M1430 660C1380 560 1500 500 1440 400S1480 300 1450 230"
+    stroke="#c98a45"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+</CityScene>

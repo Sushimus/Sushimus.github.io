@@ -1,0 +1,181 @@
+---
+/** The hall: five ways out, and the closet where the Vacuum lives. */
+import Door from "./Door.astro";
+import Room from "./Room.astro";
+const cut = "url(#hall-cut)";
+---
+
+<Room
+  name="hall"
+  wall="#2f6b62"
+  accent="#28594f"
+  pattern="stripes"
+  floor="#8a5a3c"
+  boards="#6c432c"
+  glow={[1430, 330]}
+>
+  <g filter={cut}>
+    <path d="M-20 612H1620V656H-20Z" fill="#f3ead6"></path>
+  </g>
+
+  <Door room="hall" x={46} colour="#c74b35" dark="#a9392a" beyond="#e2b04f" />
+  <Door room="hall" x={316} colour="#8fb7c4" dark="#7aa3b1" beyond="#dff0f2" />
+  <Door room="hall" x={1016} colour="#8d86a6" dark="#756e90" beyond="#2a2546" />
+  <g fill="#f3ead6" filter={cut}>
+    <path d="M1074 262l6 14l15 2l-11 10l3 15l-13-8l-13 8l3-15l-11-10l15-2z"></path>
+  </g>
+
+  <!-- Kitchen: an open archway -->
+  <g filter={cut}>
+    <path d="M1294 656V250Q1300 150 1430 148Q1560 150 1566 250V656Z" fill="#f3ead6"></path>
+    <path d="M1318 656V262Q1324 176 1430 174Q1536 176 1542 262V656Z" fill="#f0c987"></path>
+    <path d="M1318 656V470H1470V656Z" fill="#6c8f4e"></path>
+    <path d="M1310 456H1480V474H1310Z" fill="#fbf6ea"></path>
+    <path d="M1360 456V410Q1392 390 1424 410V456Z" fill="#7d8b8a"></path>
+  </g>
+
+  <!-- The closet -->
+  <g filter={cut}>
+    <path d="M636 140H944V656H636Z" fill="#4a2f2a"></path>
+    <path d="M656 160H924V656H656Z" fill="#120c14"></path>
+  </g>
+  <g class="inside">
+    <path d="M724 650V470Q724 380 790 380Q856 380 856 470V650Z" fill="#5b5470" filter={cut}></path>
+    <path d="M742 640V500Q790 470 838 500V640Z" fill="#cfd4dc" opacity="0.5"></path>
+    <ellipse cx="790" cy="560" rx="28" ry="36" fill="none" stroke="#c74b35" stroke-width="13"></ellipse>
+    <path d="M790 380C790 250 690 330 700 210" stroke="#3a3446" stroke-width="24" fill="none"></path>
+    <path d="M754 424l28 12M826 424l-28 12" stroke="#120c14" stroke-width="8"></path>
+    <circle cx="768" cy="444" r="12" fill="#ff5a3c"></circle>
+    <circle cx="812" cy="444" r="12" fill="#ff5a3c"></circle>
+  </g>
+  <g class="closet-left">
+    <g class="prop" data-prop="closet">
+      <g filter={cut}>
+        <path d="M656 160H789V656H656Z" fill="#7a4a6b"></path>
+      </g>
+      <path d="M676 184H770V330H676ZM676 356H770V636H676Z" fill="#63395a"></path>
+      <path
+        d="M684 200H762M684 216H762M684 232H762M684 248H762M684 264H762M684 280H762M684 296H762M684 312H762"
+        stroke="#4a2745"
+        stroke-width="6"
+      ></path>
+      <circle cx="772" cy="420" r="11" fill="#e8c15f" filter={cut}></circle>
+    </g>
+  </g>
+  <g class="closet-right">
+    <g class="prop" data-prop="closet">
+      <g filter={cut}>
+        <path d="M791 160H924V656H791Z" fill="#7a4a6b"></path>
+      </g>
+      <path d="M810 184H904V330H810ZM810 356H904V636H810Z" fill="#63395a"></path>
+      <path
+        d="M818 200H896M818 216H896M818 232H896M818 248H896M818 264H896M818 280H896M818 296H896M818 312H896"
+        stroke="#4a2745"
+        stroke-width="6"
+      ></path>
+      <circle cx="808" cy="420" r="11" fill="#e8c15f" filter={cut}></circle>
+    </g>
+  </g>
+
+  <!-- Clock -->
+  <g class="prop" data-prop="clock">
+    <g filter={cut}>
+      <circle cx="790" cy="86" r="50" fill="#e39a5f"></circle>
+      <circle cx="790" cy="86" r="38" fill="#fbf6ea"></circle>
+    </g>
+    <path d="M790 60V86L808 98" stroke="#1c1210" stroke-width="6" fill="none"></path>
+  </g>
+
+  <!-- Umbrellas and shoes -->
+  <g class="prop" data-prop="umbrellas">
+    <g filter={cut}>
+      <path d="M566 590L548 480L574 474L590 590Z" fill="#c74b35"></path>
+      <path d="M588 590L592 478L616 484L610 590Z" fill="#5d83a6"></path>
+      <path d="M552 574H622L612 660H562Z" fill="#a9713b"></path>
+    </g>
+    <path d="M560 478q-4-24 14-22M604 480q2-24 18-18" stroke="#4a2f2a" stroke-width="7" fill="none"></path>
+    <path d="M552 574H622L612 660H562Z" fill="url(#hall-rib)"></path>
+  </g>
+  <g class="prop" data-prop="shoes" filter={cut}>
+    <path d="M944 660V606H968L974 632L1006 642V660Z" fill="#5d83a6"></path>
+    <path d="M940 660H1008V668H940Z" fill="#fbf6ea"></path>
+  </g>
+
+  <!-- The runner, and the floorboard that creaks -->
+  <g filter={cut}>
+    <path d="M100 760H1500L1530 836H70Z" fill="#c74b35"></path>
+  </g>
+  <path
+    d="M128 774H1476L1492 822H112Z"
+    fill="none"
+    stroke="#e8c15f"
+    stroke-width="7"
+    stroke-dasharray="26 14"
+  ></path>
+  <g class="prop" data-prop="floorboard" filter={cut}>
+    <path d="M654 698L926 690L934 742L660 750Z" fill="#a9713b"></path>
+  </g>
+  <path
+    d="M676 712v.1M910 706v.1M680 736v.1M914 728v.1"
+    stroke="#4a2f2a"
+    stroke-width="10"
+    stroke-linecap="round"
+  ></path>
+
+  <!-- What the cats have brought -->
+  <g data-when="quiet" filter={cut}>
+    <path d="M700 676Q790 694 880 672Q866 712 884 748Q790 732 698 750Q716 712 700 676Z" fill="#e8c15f"></path>
+  </g>
+  <g data-when="light" filter={cut}>
+    <path d="M960 700L1040 716L1036 740L956 724Z" fill="#c74b35"></path>
+    <path d="M960 692L932 680L926 730L954 730Z" fill="#e8c15f"></path>
+  </g>
+  <g data-when="bribe" filter={cut} fill="#e39a5f">
+    <circle cx="640" cy="700" r="10"></circle>
+    <circle cx="616" cy="718" r="9"></circle>
+    <circle cx="586" cy="706" r="10"></circle>
+    <circle cx="560" cy="726" r="9"></circle>
+    <circle cx="524" cy="712" r="10"></circle>
+    <circle cx="496" cy="730" r="9"></circle>
+  </g>
+
+  <Fragment slot="lit">
+    <path
+      class="beam"
+      data-when="light"
+      d="M936 706L650 170H924Z"
+      fill="#fff2b8"
+      opacity="0.4"
+      style="mix-blend-mode:screen"
+    ></path>
+  </Fragment>
+</Room>
+
+<style>
+  .closet-left,
+  .closet-right {
+    transition: transform 0.8s steps(7);
+  }
+  .closet-left {
+    transform-origin: 656px 0;
+  }
+  .closet-right {
+    transform-origin: 924px 0;
+  }
+  :global(.closet-open) .closet-left,
+  :global(.closet-open) .closet-right {
+    transform: scaleX(0.18);
+  }
+  :global(.closet-open) .inside {
+    transform-origin: 790px 650px;
+    animation: rumble 0.24s steps(3) infinite alternate;
+  }
+  @keyframes rumble {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: rotate(2deg) scale(1.04);
+    }
+  }
+</style>

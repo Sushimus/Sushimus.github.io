@@ -1,0 +1,134 @@
+---
+/** The bathroom, as a foggy harbour. Too dark to work in until the lighthouse turns. */
+import CityScene from "./CityScene.astro";
+import Folk from "./Folk.astro";
+const id = "harbour";
+const cut = `url(#${id}-cut)`;
+---
+
+<CityScene name={id}>
+  <Fragment slot="behind">
+    <g filter={cut} fill="#6a686b">
+      <path d="M300 660V430H380V380H440V470H560V400H620V500H760V440H820V660ZM1140 660V300H1200V260H1260V340H1330V660Z"></path>
+    </g>
+  </Fragment>
+  <!-- Water -->
+  <g filter={cut}>
+    <path d="M820 654H1620V760Q1200 720 820 760Z" fill="#131216"></path>
+  </g>
+  <path
+    class="drifts"
+    d="M880 690H960M1010 712H1110M1180 684H1280M1330 716H1420M1480 690H1560"
+    stroke="#77746f"
+    stroke-width="6"
+  ></path>
+
+  <!-- Crane -->
+  <g class="prop" data-prop="crane">
+    <g filter={cut}>
+      <path d="M484 660V150H520V660ZM600 660V150H636V660Z" fill="#38373b"></path>
+      <path d="M440 120H800V160H440Z" fill="#77746f"></path>
+      <path d="M512 160H610V250H512Z" fill="#a9a59c"></path>
+    </g>
+    <path
+      d="M520 280L600 380M600 280L520 380M520 400L600 500M600 400L520 500"
+      stroke="#38373b"
+      stroke-width="8"
+    ></path>
+    <path d="M530 180H590V214H530Z" fill="#f4f0e4"></path>
+    <g data-item="cable">
+      <path d="M760 160V330" stroke="#1b1a1d" stroke-width="7"></path>
+      <path
+        d="M724 392a36 30 0 1 1 72 0a36 30 0 1 1-72 0M738 392a22 17 0 1 1 44 0a22 17 0 1 1-44 0"
+        stroke="#d6d1c5"
+        stroke-width="10"
+        fill="none"
+      ></path>
+    </g>
+    <path d="M760 330V356Q784 360 776 340" stroke="#1b1a1d" stroke-width="8" fill="none"></path>
+  </g>
+
+  <!-- Soap -->
+  <g class="prop" data-prop="soap crates">
+    <g filter={cut}>
+      <path d="M322 636H430V712H322ZM438 636H546V712H438ZM380 562H490V632H380Z" fill="#a9a59c"></path>
+    </g>
+    <text class="paper-text ink" x="376" y="686" font-size="30">
+      SOAP
+    </text>
+    <text class="paper-text ink" x="492" y="686" font-size="30">
+      SOAP
+    </text>
+    <text class="paper-text ink" x="435" y="608" font-size="30">
+      SOAP
+    </text>
+  </g>
+  <path
+    class="drifts"
+    d="M440 550C400 500 480 470 430 420"
+    stroke="#f3a6cf"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+
+  <!-- Coat on its hook -->
+  <g class="prop hangs" data-prop="coat">
+    <path d="M960 660V360M960 372H1000" stroke="#1b1a1d" stroke-width="10" fill="none"></path>
+    <g filter={cut}>
+      <path d="M930 396L960 380L990 396L1014 440L996 452L1000 596H920L924 452L906 440Z" fill="#48474b"></path>
+    </g>
+    <path
+      d="M960 392V590M948 430v.1M948 470v.1M948 510v.1"
+      stroke="#d6d1c5"
+      stroke-width="7"
+      stroke-linecap="round"
+    ></path>
+    <path d="M926 610v14M960 616v16M992 608v14" stroke="#eeeae0" stroke-width="5"></path>
+  </g>
+  <path
+    class="drifts"
+    d="M960 356C920 320 1000 290 956 240"
+    stroke="#8a9be0"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+
+  <!-- The harbour master in his booth -->
+  <g filter={cut}>
+    <path d="M1030 350L1176 290L1322 350V376H1030Z" fill="#232226"></path>
+    <path d="M1046 370H1306V566H1046Z" fill="#77746f"></path>
+  </g>
+  <Folk who="octopus" speaker="Admiral" at={[1176, 566]} size={1.05} {id} grey>
+    <g filter={cut}>
+      <path d="M-48 -136L-56 -170Q0 -194 56 -170L48 -136Q0 -154 -48 -136Z" fill="#232226"></path>
+    </g>
+    <circle cy="-162" r="9" fill="#eeeae0"></circle>
+  </Folk>
+  <g filter={cut}>
+    <path d="M1034 552H1318V664H1034Z" fill={`url(#${id}-ink)`}></path>
+  </g>
+  <text class="paper-text" x="1176" y="620" font-size="27">
+    HARBOUR MASTER
+  </text>
+
+  <!-- Rowing boat and fog -->
+  <g class="prop" data-prop="rowing boat" filter={cut}>
+    <path d="M1330 600H1570L1530 684H1372Z" fill="#a9a59c"></path>
+    <path d="M1390 604L1500 560L1506 570L1400 622Z" fill="#d6d1c5"></path>
+  </g>
+  <g class="drifts" fill="#d6d1c5" opacity="0.5">
+    <path d="M1330 420Q1340 370 1400 380Q1430 330 1490 360Q1560 350 1590 420ZM1300 300Q1320 250 1380 262Q1420 214 1480 250Q1560 240 1580 300Z"></path>
+  </g>
+
+  <!-- Dark until the lighthouse turns this way -->
+  <rect data-until="beam" width="1600" height="900" fill="#0b0a0d" opacity="0.62"></rect>
+  <path
+    data-when="beam"
+    d="M1640 40L380 80V470L1640 90Z"
+    fill="#fffef5"
+    opacity="0.3"
+    style="display:none"
+  ></path>
+</CityScene>

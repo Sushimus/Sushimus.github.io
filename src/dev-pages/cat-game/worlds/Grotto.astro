@@ -1,0 +1,126 @@
+---
+/** The bathroom, as a pirate's grotto behind a waterfall. */
+import Folk from "./Folk.astro";
+import RealmScene from "./RealmScene.astro";
+import { crest } from "./things";
+const id = "grotto";
+const cut = `url(#${id}-cut)`;
+const foil = `url(#${id}-foil)`;
+---
+
+<RealmScene name={id} sky="#1b4a5f" land="#23708a" arch={false}>
+  <Fragment slot="behind">
+    <!-- Cave walls -->
+    <g filter={cut}>
+      <path
+        d="M-20 -20H1620V150L1560 90L1500 190L1420 80L1300 130L1200 70L1100 150L980 60L900 120L690 60L600 110L460 60L360 160L280 80L180 170L100 90L-20 200Z"
+        fill="#3b2450"
+      ></path>
+      <path
+        d="M340 660V420L420 300L450 660ZM690 660L720 380L900 340L1010 420L1030 660ZM1420 660L1470 470L1620 380V660Z"
+        fill="#5b3a86"
+      ></path>
+    </g>
+  </Fragment>
+  <!-- Waterfall -->
+  <g class="prop" data-prop="waterfall">
+    <g filter={cut}>
+      <path d="M480 90H664Q650 380 690 664H450Q494 380 480 90Z" fill="#6fb4d6"></path>
+      <path d="M480 90H570Q560 380 566 664H450Q494 380 480 90Z" fill="#f0a184"></path>
+    </g>
+    <path
+      class="falls"
+      d="M510 100C516 300 500 500 486 660M546 100C550 300 536 500 530 660M600 100C596 300 606 500 612 660M640 100C632 300 640 500 656 660"
+      stroke="#f4feff"
+      stroke-width="8"
+      stroke-dasharray="70 24"
+      fill="none"
+    ></path>
+  </g>
+
+  <!-- Doris at her loom -->
+  <g filter={cut}>
+    <path d="M700 110H722V330H700ZM888 110H910V330H888ZM690 110H920V130H690Z" fill={foil}></path>
+  </g>
+  <path
+    d="M722 170H888M722 210H888M722 250H888M722 290H888M760 130V330M805 130V330M850 130V330"
+    stroke="#fff4e6"
+    stroke-width="4"
+  ></path>
+  <Folk who="spider" speaker="Doris" at={[805, 260]} {id}>
+    <path d="M-22 -68Q0 -90 22 -68L18 -80Q0 -96 -18 -80Z" fill="#d9415d"></path>
+  </Folk>
+
+  <!-- Treasure -->
+  <g class="prop" data-prop="treasure">
+    <g filter={cut}>
+      <circle cx="800" cy="606" r="20" fill={foil}></circle>
+      <circle cx="846" cy="590" r="24" fill={foil}></circle>
+      <circle cx="900" cy="586" r="24" fill={foil}></circle>
+      <circle cx="950" cy="604" r="20" fill={foil}></circle>
+      <path d="M776 606H994V666H776Z" fill="#8a4b2a"></path>
+      <path d="M776 622H994V636H776ZM870 610H900V654H870Z" fill={foil}></path>
+    </g>
+    <g filter={cut}>
+      <path
+        d="M914 590Q900 552 936 548Q934 516 962 518Q990 522 984 552Q986 592 950 594Z"
+        fill="#ffd35c"
+      ></path>
+      <path d="M982 536L1006 542L982 552Z" fill="#ff9d2e"></path>
+      <path d="M936 526Q962 496 990 526Z" fill="#1b0f22"></path>
+    </g>
+    <path d="M966 534v.1" stroke="#1b0f22" stroke-width="8" stroke-linecap="round"></path>
+    <path d="M962 516v.1" stroke="#fff4e6" stroke-width="8" stroke-linecap="round"></path>
+  </g>
+
+  <!-- The Pirate King -->
+  <Folk who="octopus" speaker="Pirate King" at={[1226, 566]} size={1.15} {id}>
+    <path
+      d="M-52 -112H-2V-72H-52ZM-80 -128L-46 -106M-2 -100L78 -122"
+      stroke="#1b0f22"
+      stroke-width="7"
+      fill="#1b0f22"
+    ></path>
+    <g filter={cut}>
+      <path d="M-104 -130Q-86 -218 0 -222Q90 -216 104 -130Q0 -168 -104 -130Z" fill="#1b0f22"></path>
+      <path d="M-104 -130Q0 -168 104 -130L98 -118Q0 -152 -98 -118Z" fill={foil}></path>
+      <circle cy="-190" r="17" fill="#fff4e6"></circle>
+    </g>
+    <path d="M-6 -192v.1M7 -192v.1" stroke="#1b0f22" stroke-width="7" stroke-linecap="round"></path>
+  </Folk>
+  <g filter={cut}>
+    <path d="M1060 560H1400Q1390 650 1330 664H1130Q1070 650 1060 560Z" fill="#fff4e6"></path>
+    <path d="M1050 548H1410V572H1050Z" fill={foil}></path>
+  </g>
+  <g class="drifts" fill="#d8f4ff" opacity="0.75" stroke="#fff" stroke-width="4">
+    <circle cx="1430" cy="400" r="34"></circle>
+    <circle cx="1500" cy="330" r="46"></circle>
+    <circle cx="1440" cy="240" r="26"></circle>
+    <circle cx="1530" cy="220" r="32"></circle>
+  </g>
+
+  <!-- Our ship -->
+  <g class="prop" data-prop="royal ship">
+    <g filter={cut}>
+      <path d="M150 700V270H164V700Z" fill="#8a4b2a"></path>
+      <path d="M156 272L216 288L156 304Z" fill={foil}></path>
+      <path d="M60 330Q170 300 270 340Q240 450 272 560Q160 530 56 566Q86 440 60 330Z" fill="#fff4e6"></path>
+      <path d="M10 640L60 676H270L316 634L290 740Q180 770 50 740Z" fill="#c4935a"></path>
+    </g>
+    <path d="M124 480L114 420L142 444L162 408L182 444L210 420L200 480Z" fill={foil}></path>
+  </g>
+  {[718, 780].map((y, i) => (
+    <path d={crest(y)} fill={["#1b5f7c", "#154f6d"][i]} filter={cut} />
+  ))}
+</RealmScene>
+
+<style>
+  .falls {
+    animation: falls 0.7s steps(5) infinite;
+  }
+  @keyframes falls {
+    to {
+      stroke-dashoffset: -94;
+    }
+  }
+</style>

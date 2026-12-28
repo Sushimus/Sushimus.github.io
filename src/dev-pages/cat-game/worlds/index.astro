@@ -1,0 +1,312 @@
+---
+/**
+ * Dev-only mockup of the two imagined worlds (/cat-game/worlds). It tests the look, the
+ * transformation, and the main rule: what changes in one world stays changed in the others.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import LivingRoom from "../LivingRoom.astro";
+import RealmOfMarble from "./RealmOfMarble.astro";
+import SmellCity from "./SmellCity.astro";
+import WorldCats from "./WorldCats.astro";
+import { things, worlds } from "./things";
+---
+
+<BaseLayout title="Cat game: imagined worlds" hidden>
+  <main class="viewer">
+    <nav aria-label="Worlds">
+      {Object.entries(worlds).map(([id, label]) => (
+        <button class="button" type="button" data-go={id}>
+          {label}
+        </button>
+      ))}
+    </nav>
+    <div class="stage">
+      <section>
+        <div class="world" data-world="real">
+          <LivingRoom>
+            <WorldCats shadow="co-shadow" />
+          </LivingRoom>
+        </div>
+        <div class="world" data-world="city" hidden>
+          <SmellCity />
+        </div>
+        <div class="world" data-world="realm" hidden>
+          <RealmOfMarble />
+        </div>
+        <svg class="spots" viewBox="0 0 1600 900" role="group" aria-label="Things to point at">
+          {things.map(({ box: [x, y, width, height] }, i) => (
+            <rect
+              class="spot"
+              data-thing={i}
+              tabindex="0"
+              role="button"
+              {...{ x, y, width, height }}
+              rx="14"
+            />
+          ))}
+          <rect
+            class="spot follows-box"
+            data-thing="box"
+            tabindex="0"
+            role="button"
+            x="72"
+            y="712"
+            width="332"
+            height="150"
+            rx="14"
+          ></rect>
+          <ellipse
+            class="spot"
+            data-cat="city"
+            tabindex="0"
+            role="button"
+            cx="616"
+            cy="698"
+            rx="136"
+            ry="146"
+          ></ellipse>
+          <ellipse
+            class="spot"
+            data-cat="realm"
+            tabindex="0"
+            role="button"
+            cx="1047"
+            cy="751"
+            rx="174"
+            ry="98"
+          ></ellipse>
+        </svg>
+      </section>
+    </div>
+    <p class="caption" aria-live="polite">
+      Click a cat to step into their imagination.
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { box, things, worlds, type World } from "./things";
+
+  const section = document.querySelector<HTMLElement>("section")!;
+  const stage = document.querySelector<HTMLElement>(".stage")!;
+  const caption = document.querySelector<HTMLElement>(".caption")!;
+  const layers = [...section.querySelectorAll<HTMLElement>(".world")];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-go]")];
+  const spots = [...section.querySelectorAll<SVGElement>(".spots .spot")];
+  let current: World = "real";
+
+  /** What a thing is called here, and what it really is. */
+  function label(spot: SVGElement) {
+    const { cat, thing } = spot.dataset;
+    if (cat) {
+      const name = cat === "city" ? "Brew" : "Marble";
+      return cat === current
+        ? `${name}: back to the real room`
+        : `${name}: step into ${worlds[cat as World]}`;
+    }
+    const names = thing === "box" ? box : things[Number(thing)];
+    const extra = thing === "box" ? ". Click to move it, in every world." : "";
+    return (current === "real" ? names.real : `${names[current]} (${names.real.toLowerCase()})`) + extra;
+  }
+
+  function relabel() {
+    spots.forEach((s) => s.setAttribute("aria-label", label(s)));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.go === current)));
+  }
+
+  /** The new world is cut open from a cat outwards, then its scenery pops up. */
+  function go(world: World) {
+    if (world === current) return;
+    const cat = (world === "real" ? current : world) === "city" ? "38.5% 70%" : "57% 78%";
+    layers.forEach((layer) => {
+      const incoming = layer.dataset.world === world;
+      // Only the world we are leaving stays visible underneath.
+      layer.hidden = !incoming && layer.dataset.world !== current;
+      layer.classList.toggle("opening", incoming);
+      if (incoming) layer.style.setProperty("--from", cat);
+    });
+    current = world;
+    relabel();
+    caption.textContent =
+      world === "real" ? "Just a living room." : `${worlds[world]}. Point at things to see what they are.`;
+    history.replaceState(null, "", `?world=${world}`);
+  }
+  layers.forEach((layer) =>
+    layer.addEventListener("animationend", (e) => {
+      if (e.target !== layer) return;
+      layer.classList.remove("opening");
+      layers.forEach((other) => (other.hidden = other.dataset.world !== current));
+    }),
+  );
+
+  function act(spot: SVGElement) {
+    const cat = spot.dataset.cat as World | undefined;
+    if (cat) return go(cat === current ? "real" : cat);
+    if (spot.dataset.thing === "box") {
+      const moved = spots[0].ownerSVGElement!.dataset.box === "moved";
+      section.querySelectorAll("svg").forEach((svg) => (svg.dataset.box = moved ? "home" : "moved"));
+    }
+    caption.textContent = label(spot);
+  }
+
+  spots.forEach((spot) => {
+    const tell = () => (caption.textContent = label(spot));
+    spot.addEventListener("pointerenter", tell);
+    spot.addEventListener("focus", tell);
+    spot.addEventListener("click", () => act(spot));
+    spot.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      act(spot);
+    });
+  });
+  buttons.forEach((b) => b.addEventListener("click", () => go(b.dataset.go as World)));
+
+  relabel();
+  const wanted = new URLSearchParams(location.search).get("world");
+  if (wanted && wanted in worlds) go(wanted as World);
+  // On an upright phone the room is wider than the screen: start in the middle, near the cats.
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+</script>
+
+<style>
+  /* Astro's own floating toolbar covers the bottom of the room. */
+  :global(astro-dev-toolbar) {
+    display: none;
+  }
+
+  .viewer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #17131a;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .viewer .button[aria-pressed="true"] {
+    outline: 3px solid white;
+  }
+
+  .caption {
+    align-self: center;
+    margin: 10px;
+    padding: 10px 18px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    font-weight: bold;
+    text-align: center;
+    rotate: -0.5deg;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: auto hidden;
+    container-type: size;
+  }
+
+  section {
+    position: relative;
+    flex: none;
+    margin: auto;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  /* Upright phones: keep the room tall and let it slide sideways. */
+  @media (orientation: portrait) {
+    section {
+      width: calc(min(100cqh, 130cqw) * 16 / 9);
+    }
+  }
+
+  .world,
+  .spots {
+    position: absolute;
+    inset: 0;
+  }
+
+  .world[hidden] {
+    display: none;
+  }
+
+  section :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spot {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 6;
+    stroke-dasharray: 18 11;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .spot:hover,
+  .spot:focus-visible {
+    stroke: #fff8e4;
+  }
+
+  /* The transformation */
+  .opening {
+    z-index: 1;
+    animation: open 1.2s steps(14) backwards;
+  }
+  .spots {
+    z-index: 2;
+  }
+  @keyframes open {
+    from {
+      clip-path: circle(0 at var(--from));
+    }
+    to {
+      clip-path: circle(120% at var(--from));
+    }
+  }
+  .world :global(.pop) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pop 0.55s calc(0.35s + var(--order) * 0.09s) steps(7) backwards;
+  }
+  @keyframes pop {
+    from {
+      transform: scaleY(0);
+    }
+    70% {
+      transform: scaleY(1.08);
+    }
+  }
+
+  /* One box, three worlds */
+  section :global(.follows-box) {
+    transition: transform 1.6s steps(11);
+  }
+  section :global([data-box="moved"] .follows-box) {
+    transform: translateX(900px);
+  }
+
+  /* Still scenery; the change of world becomes a plain, instant swap */
+  @media (prefers-reduced-motion: reduce) {
+    section :global(*) {
+      animation: none !important;
+      transition: none !important;
+    }
+    section .opening {
+      animation: open 1ms !important;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+/** The small pictures inside the cats' bubbles. game.ts shows the one that is being carried. */
+const { cat } = Astro.props;
+---
+
+{cat === "Brew" ? (
+  <>
+    <path
+      data-icon="page"
+      d="M-20 -16L12 -20L22 -10L15 -2L20 10L0 12L-8 20L-18 14Z"
+      fill="#fff"
+      stroke="#c74b35"
+      stroke-width="4"
+    />
+    <g data-icon="toast">
+      <path d="M-24 -4C-34 -26 34 -26 24 -4V22H-24Z" fill="#c98a45" />
+      <path d="M-15 0C-20 -14 20 -14 15 0V14H-15Z" fill="#f3d48c" />
+    </g>
+    <path
+      data-icon="green"
+      d="M0 26C-4 6 -28 4 -28 -16C-12 -16 -4 -8 0 4C2 -14 12 -26 28 -26C30 -8 14 4 4 8Z"
+      fill="#5f9a4e"
+    />
+  </>
+) : (
+  <>
+    <path
+      data-icon="string"
+      d="M-22 8a22 18 0 1 1 40 8M-14 10a14 11 0 1 1 28 0M-6 10a6 5 0 1 1 12 0M18 16q10 6 6 14"
+      fill="none"
+      stroke="#a9713b"
+      stroke-width="6"
+    />
+    <g data-icon="batteries">
+      <path d="M-22 -14H-4V24H-22ZM4 -14H22V24H4Z" fill="#2f6b62" />
+      <path d="M-17 -22H-9V-14H-17ZM9 -22H17V-14H9ZM-22 4H-4V12H-22ZM4 4H22V12H4Z" fill="#e8c15f" />
+    </g>
+    <g data-icon="torch">
+      <path d="M-28 -6H8V10H-28Z" fill="#c74b35" />
+      <path d="M8 -12L26 -18V22L8 16Z" fill="#e8c15f" />
+    </g>
+    <path
+      data-icon="cushion"
+      d="M-26 -18Q0 -10 26 -18Q18 2 26 22Q0 14 -26 22Q-18 2 -26 -18Z"
+      fill="#e8c15f"
+      stroke="#b9832a"
+      stroke-width="4"
+    />
+    <path
+      data-icon="sock"
+      d="M-12 -26H12V4L28 14Q30 28 14 26L-12 14Z"
+      fill="#5f9a4e"
+      stroke="#3c6b34"
+      stroke-width="4"
+    />
+    <g data-icon="plug">
+      <path d="M-24 -24Q-6 -30 0 -12" fill="none" stroke="#7d8b8a" stroke-width="5" stroke-dasharray="6 3" />
+      <path d="M-20 -8H20L14 18H-14Z" fill="#9fb0b0" stroke="#5d6b6b" stroke-width="4" />
+    </g>
+    <g data-icon="cereal">
+      <path d="M-20 -26H20V26H-20Z" fill="#e8c15f" />
+      <path d="M-20 -26H20V-12H-20Z" fill="#c74b35" />
+      <circle cy="8" r="10" fill="#fbf6ea" />
+    </g>
+    <path
+      data-icon="cable"
+      d="M-24 0a24 18 0 1 1 48 0a24 18 0 1 1-48 0M-13 0a13 9 0 1 1 26 0a13 9 0 1 1-26 0M20 12L30 26"
+      fill="none"
+      stroke="#48474b"
+      stroke-width="7"
+    />
+    <path data-icon="glass" d="M-18 -26H18L12 26H-12Z" fill="#dfeef2" stroke="#7f98a3" stroke-width="4" />
+    <g data-icon="rain">
+      <path d="M-18 -26H18L12 26H-12Z" fill="#dfeef2" stroke="#7f98a3" stroke-width="4" />
+      <path d="M-15 -8Q0 -16 15 -8L11 23H-11Z" fill="#4f93b8" />
+    </g>
+    <g data-icon="oil">
+      <path d="M-24 -10H12V24H-24ZM12 0L30 -20L24 -26L4 -10Z" fill="#77746f" />
+      <path d="M-14 8Q-4 -2 6 8Q-4 18 -14 8Z" fill="#f2cf45" />
+    </g>
+    <path data-icon="ruby" d="M0 -28L26 -6L0 28L-26 -6Z" fill="#e0244a" stroke="#8e1f33" stroke-width="4" />
+    <g data-icon="bag">
+      <path d="M-20 -10H20V28H-20Z" fill="#d889b8" />
+      <path d="M-10 -10Q0 -34 10 -10" fill="none" stroke="#8d3f7d" stroke-width="5" />
+    </g>
+    <g data-icon="snore">
+      <path d="M-26 -4Q0 -18 26 -4Q32 30 0 30Q-32 30 -26 -4ZM-10 -10L-16 -26H16L10 -10Z" fill="#d889b8" />
+      <path d="M-9 4H9L-9 20H9" fill="none" stroke="#fff" stroke-width="5" />
+    </g>
+    <g data-icon="tape">
+      <circle r="21" fill="none" stroke="#e8c15f" stroke-width="13" />
+      <path d="M12 18L32 26L28 34L4 26Z" fill="#e3cfa0" />
+    </g>
+    <g data-icon="book">
+      <path d="M-26 -22H26V24H-26Z" fill="#35608f" />
+      <path d="M-26 -22H-16V24H-26Z" fill="#25466b" />
+      <path d="M-4 -10H18" stroke="#e8c15f" stroke-width="6" />
+    </g>
+  </>
+)}

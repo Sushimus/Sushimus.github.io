@@ -1,0 +1,34 @@
+---
+/** A door in its frame, standing ajar. `room` is the name of the room it stands in. */
+interface Props {
+  room: string;
+  x: number;
+  colour: string;
+  dark: string;
+  /** What is seen through the gap. */
+  beyond: string;
+  width?: number;
+  prop?: string;
+}
+const { room, x, colour, dark, beyond, width: w = 200, prop } = Astro.props;
+const cut = `url(#${room}-cut)`;
+const leaf = w * 0.68;
+---
+
+<g>
+  <g filter={cut}>
+    <path d={`M${x - 14} 160H${x + w + 14}V656H${x - 14}Z`} fill="#f3ead6"></path>
+    <path d={`M${x + 4} 180H${x + w - 4}V656H${x + 4}Z`} fill={beyond}></path>
+  </g>
+  <g class="prop" data-prop={prop}>
+    <g filter={cut}>
+      <path d={`M${x + 4} 180L${x + leaf} 196V672L${x + 4} 656Z`} fill={colour}></path>
+    </g>
+    <g filter={cut} fill={dark}>
+      <path
+        d={`M${x + 24} 214L${x + leaf - 20} 224V380L${x + 24} 376ZM${x + 24} 412L${x + leaf - 20} 418V622L${x + 24} 612Z`}
+      ></path>
+    </g>
+    <circle cx={x + leaf - 14} cy="404" r="11" fill="#e8c15f" filter={cut}></circle>
+  </g>
+</g>

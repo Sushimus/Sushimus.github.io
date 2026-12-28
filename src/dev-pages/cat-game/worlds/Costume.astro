@@ -1,0 +1,70 @@
+---
+/** What each cat wears in each imagined world, drawn over its photo. */
+interface Props {
+  cat: "Brew" | "Marble";
+  world: "city" | "realm";
+  /** The gold gradient to use, such as "url(#rm-foil)". */
+  foil?: string;
+}
+const { cat, world, foil } = Astro.props;
+---
+
+{world === "city" && cat === "Brew" && (
+  <g data-costume="city" transform="translate(708 548) rotate(-7)">
+    <path
+      d="M-44 -4C-46 -58 -28 -70 -6 -60C16 -72 42 -62 44 -4Z"
+      fill="#4b4a4c"
+      stroke="#f4f0e4"
+      stroke-width="5"
+    ></path>
+    <path d="M-45 -22H45V-2H-45Z" fill="#141316"></path>
+    <path
+      d="M-76 2Q0 -18 76 2Q40 18 0 16Q-40 18 -76 2Z"
+      fill="#4b4a4c"
+      stroke="#f4f0e4"
+      stroke-width="5"
+    ></path>
+  </g>
+)}
+{world === "city" && cat === "Marble" && (
+  <g data-costume="city" transform="translate(896 656) rotate(-14) scale(0.72)">
+    <path
+      d="M-44 -4C-46 -58 -28 -70 -6 -60C16 -72 42 -62 44 -4Z"
+      fill="#cfcabe"
+      stroke="#fff"
+      stroke-width="6"
+    ></path>
+    <path d="M-45 -22H45V-2H-45Z" fill="#38373b"></path>
+    <path d="M-76 2Q0 -18 76 2Q40 18 0 16Q-40 18 -76 2Z" fill="#cfcabe" stroke="#fff" stroke-width="6"></path>
+  </g>
+)}
+{world === "realm" && cat === "Brew" && (
+  <g data-costume="realm" transform="translate(710 546) rotate(-7)">
+    <path
+      d="M40 -20C70 -90 110 -90 122 -70C96 -66 80 -40 48 -8Z"
+      fill="#d9415d"
+      stroke="#d8cdb6"
+      stroke-width="3"
+    ></path>
+    <path
+      d="M-54 2C-70 -50 10 -66 54 -30C64 -16 58 0 50 4Z"
+      fill="#274b8f"
+      stroke="#fffaf0"
+      stroke-width="5"
+    ></path>
+    <path d="M-54 -4H52V12H-54Z" fill={foil}></path>
+  </g>
+)}
+{world === "realm" && cat === "Marble" && (
+  <g data-costume="realm" transform="translate(896 658) rotate(-14)">
+    <path
+      d="M-38 2L-46 -48L-20 -24L0 -60L20 -24L46 -48L38 2Z"
+      fill={foil}
+      stroke="#fffaf0"
+      stroke-width="5"
+    ></path>
+    <circle cx="0" cy="-12" r="8" fill="#e0244a"></circle>
+    <circle cx="-23" cy="-10" r="5" fill="#2f8f8a"></circle>
+    <circle cx="23" cy="-10" r="5" fill="#2f8f8a"></circle>
+  </g>
+)}

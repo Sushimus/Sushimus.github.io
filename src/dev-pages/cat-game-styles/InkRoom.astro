@@ -1,0 +1,348 @@
+---
+/**
+ * Wobbly ink: crooked black pen lines that "boil", with flat colour printed slightly out of line,
+ * like an early web cartoon. The scene is drawn once and used twice: colours only, then lines only.
+ */
+---
+
+<svg viewBox="0 0 1600 900" role="img" aria-label="Wobbly ink style: Brew and Marble in a crooked apartment">
+  <defs>
+    <filter id="ink-boil" x="0" y="0" width="1600" height="900" filterUnits="userSpaceOnUse">
+      <feTurbulence type="turbulence" baseFrequency="0.018" numOctaves="2" seed="1" result="n">
+        <animate
+          attributeName="seed"
+          values="1;2;3;4"
+          calcMode="discrete"
+          dur="0.8s"
+          repeatCount="indefinite"
+        ></animate>
+      </feTurbulence>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="9"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      ></feDisplacementMap>
+    </filter>
+
+    <g id="ink-scene" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+      <!-- Wall marks, floor line -->
+      <path class="n" d="M-20 652C300 636 620 660 900 644C1200 634 1400 656 1620 642"></path>
+      <path
+        class="n t"
+        d="M60 720L330 712M520 868L800 876M1130 742L1330 736M1290 868L1540 858M24 800L90 797"
+      ></path>
+
+      <!-- Door -->
+      <path style="--c:#e8604c" d="M66 648L84 172L262 158L274 644Z"></path>
+      <path class="n" d="M110 214L230 204L234 360L104 366ZM102 410L238 404L242 600L96 606Z"></path>
+      <circle cx="246" cy="402" r="11" style="--c:#ffd23f"></circle>
+
+      <!-- Bookshelf + treat jar -->
+      <path style="--c:#a86b3c" d="M328 650L346 196L566 210L560 650Z"></path>
+      <path
+        style="--c:#3b2a3a"
+        d="M362 226L546 236L544 322L358 316ZM356 346L543 350L541 440L352 436ZM350 466L540 468L538 552L346 550Z"
+      ></path>
+      <path style="--c:#ffd23f" d="M370 314L372 250L394 250L394 314Z"></path>
+      <path style="--c:#4fb3bf" d="M398 314L400 238L418 239L420 315Z"></path>
+      <path style="--c:#fff" d="M426 316L440 246L464 250L450 317Z"></path>
+      <path style="--c:#e8604c" d="M472 318V256H498V319Z"></path>
+      <path style="--c:#4fb3bf" d="M368 434L370 372L390 372L390 434Z"></path>
+      <path style="--c:#e8604c" d="M394 434V364H424V436Z"></path>
+      <path
+        style="--c:#7bc26b"
+        d="M480 438C462 410 470 396 484 402C480 376 504 372 504 398C520 390 528 410 508 438Z"
+      ></path>
+      <path style="--c:#ffd23f" d="M364 548V524H452V549ZM370 522V500H440V524Z"></path>
+      <path style="--c:#fff" d="M480 549V500H524V550Z"></path>
+      <path style="--c:#fff" d="M408 202L404 132L486 128L484 206Z"></path>
+      <path style="--c:#a86b3c" d="M412 200L410 168L482 164L481 204Z"></path>
+      <path style="--c:#e8604c" d="M396 132L398 108L492 104L494 128Z"></path>
+
+      <!-- Window -->
+      <path style="--c:#fff" d="M628 420L642 96L1022 112L1030 426Z"></path>
+      <path
+        style="--c:#8fd6e0"
+        d="M660 390L670 128L816 134L814 392ZM842 394L844 136L994 142L1000 398Z"
+      ></path>
+      <circle cx="918" cy="206" r="34" style="--c:#ffd23f"></circle>
+      <path class="n" d="M918 154V142M970 206H982M954 170L964 160M882 170L872 160M866 206H856"></path>
+      <path
+        style="--c:#fff"
+        d="M700 240C684 206 720 196 730 210C740 186 776 192 774 216C798 214 798 242 776 242Z"
+      ></path>
+      <path
+        style="--c:#7bc26b"
+        d="M661 390L662 330C690 300 710 336 740 318C770 306 790 330 814 326V392ZM842 394V344C870 330 880 352 910 330C940 320 960 346 998 336L1000 398Z"
+      ></path>
+      <path class="n" d="M612 90L1050 104"></path>
+      <path
+        style="--c:#b58bd1"
+        d="M622 92C640 190 620 300 606 424C640 432 660 424 672 418C664 320 700 200 712 98Z"
+      ></path>
+      <path
+        style="--c:#b58bd1"
+        d="M1042 104C1030 200 1040 320 1056 430C1026 438 1006 430 994 424C1000 320 966 210 958 102Z"
+      ></path>
+
+      <!-- Portrait of a very serious fish -->
+      <path style="--c:#ffd23f" d="M1090 236L1084 118L1196 126L1194 240Z"></path>
+      <path style="--c:#fff" d="M1106 222L1102 138L1180 142L1178 226Z"></path>
+      <path
+        style="--c:#4fb3bf"
+        d="M1116 184C1130 160 1150 162 1158 180L1172 166V202L1158 188C1148 206 1128 206 1116 184Z"
+      ></path>
+      <circle class="k" cx="1130" cy="180" r="3"></circle>
+
+      <!-- Fridge -->
+      <path
+        style="--c:#c6e6de"
+        d="M1406 652L1396 246C1400 226 1420 226 1440 228L1570 222C1592 222 1598 240 1596 260L1592 656Z"
+      ></path>
+      <path class="n" d="M1400 392L1594 384M1424 300L1426 358M1428 418L1430 500"></path>
+      <path style="--c:#fff" d="M1470 432L1536 424L1542 498L1476 506Z"></path>
+      <path class="n t" d="M1484 484C1490 450 1502 452 1506 474C1512 446 1524 448 1530 476"></path>
+      <path style="--c:#ffd23f" d="M1452 226L1444 128L1520 120L1528 222Z"></path>
+      <path class="n" d="M1466 150L1506 146M1470 176C1480 200 1500 198 1506 172"></path>
+
+      <!-- Sofa -->
+      <path class="n" d="M640 652L630 690M1034 654L1046 690"></path>
+      <path
+        style="--c:#4fb3bf"
+        d="M632 640C612 560 622 470 648 446C700 424 980 420 1024 446C1056 480 1052 560 1036 642Z"
+      ></path>
+      <path
+        style="--c:#8fd6e0"
+        d="M650 594C642 566 650 550 690 550L826 554C840 560 838 590 832 602ZM842 602C838 568 846 552 880 552L1006 550C1030 554 1028 590 1020 602Z"
+      ></path>
+      <path
+        style="--c:#4fb3bf"
+        d="M606 652C590 590 590 522 612 512C640 500 662 520 658 566L656 652ZM1016 652C1012 600 1008 530 1026 516C1054 502 1078 524 1076 566L1070 652Z"
+      ></path>
+      <path style="--c:#e8604c" d="M690 550C680 500 690 476 704 478L772 470C786 480 780 530 776 548Z"></path>
+      <path class="n t" d="M880 470C890 480 900 470 896 460M930 474C940 484 950 474 946 464"></path>
+
+      <!-- Lamp -->
+      <path class="n" d="M1122 392C1130 480 1112 560 1122 652M1080 656L1164 652"></path>
+      <path style="--c:#ffd23f" d="M1092 310L1154 304L1186 388L1062 396Z"></path>
+
+      <!-- Cat tree -->
+      <path
+        style="--c:#ecd9b0"
+        d="M1238 690L1244 346L1270 346L1268 690ZM1330 690L1326 470L1352 468L1358 690Z"
+      ></path>
+      <path
+        class="n t"
+        d="M1242 380L1268 374M1242 404L1268 398M1241 430L1268 424M1241 456L1268 450M1240 482L1268 476M1240 508L1268 502M1240 534L1268 528M1240 560L1268 554M1239 586L1268 580M1239 612L1268 606M1328 500L1352 494M1328 526L1353 520M1328 552L1354 546M1329 578L1354 572M1329 604L1355 598"
+      ></path>
+      <path
+        style="--c:#b58bd1"
+        d="M1186 306C1200 350 1300 354 1322 304C1290 292 1220 292 1186 306ZM1286 474L1284 452L1396 446L1398 470ZM1190 706L1192 682L1400 678L1402 704Z"
+      ></path>
+      <path class="n" d="M1300 344C1306 370 1294 384 1300 404"></path>
+      <circle cx="1301" cy="416" r="12" style="--c:#e8604c"></circle>
+
+      <!-- Rug -->
+      <path
+        style="--c:#b58bd1"
+        d="M392 790C420 710 680 700 860 704C1060 700 1226 730 1230 786C1220 856 1010 872 820 866C600 874 400 860 392 790Z"
+      ></path>
+      <path
+        class="n t"
+        d="M470 788C520 738 700 736 850 738C1010 734 1140 756 1150 786C1130 830 980 838 820 834C640 842 490 830 470 788Z"
+      ></path>
+
+      <!-- Box -->
+      <path style="--c:#d99b5c" d="M112 722L70 764L104 786ZM366 712L414 748L372 774Z"></path>
+      <path style="--c:#e3ae72" d="M106 720L370 710L376 852L114 864Z"></path>
+      <path style="--c:#5a3a2a" d="M106 720L370 710L346 744L134 750Z"></path>
+      <path
+        class="n t"
+        d="M158 820C172 796 194 800 202 814L218 802V832L202 822C190 838 170 838 158 820Z"
+      ></path>
+
+      <!-- Brew: long, worried and extremely tubular -->
+      <g transform="translate(430 560)">
+        <path
+          style="--c:#a5835f"
+          d="M52 170C10 160 -16 110 -8 60C-6 34 26 30 24 58C20 100 40 128 76 138Z"
+        ></path>
+        <path class="n s" d="M-8 74L22 78M-4 102L28 98M12 134L42 118"></path>
+        <path
+          style="--c:#8a6b4c"
+          d="M128 206L122 286L148 288L156 206ZM226 206L232 284L258 284L254 204Z"
+        ></path>
+        <path
+          style="--c:#a5835f"
+          d="M44 176C40 130 80 124 150 128C220 124 296 116 304 160C310 214 280 224 220 220C140 224 50 230 44 176Z"
+        ></path>
+        <path style="--c:#a5835f" d="M58 204L70 292L100 294L104 208ZM262 208L274 292L304 290L300 200Z"></path>
+        <path
+          class="n s"
+          d="M88 134C80 156 84 176 92 190M118 132C110 154 114 174 122 188M148 132C142 152 146 170 152 184M178 130C172 150 176 168 182 180M208 128C204 146 206 160 212 172"
+        ></path>
+        <path class="n s" d="M66 240L98 238M70 262L100 260M270 240L298 236M274 262L300 258"></path>
+        <path style="--c:#fff" d="M256 160C256 196 270 220 292 216C314 196 312 170 304 150Z"></path>
+        <path
+          style="--c:#fff"
+          d="M64 298C62 280 74 278 90 278C112 280 116 292 112 300ZM268 298C264 280 278 276 294 276C316 278 320 290 316 298Z"
+        ></path>
+        <path
+          style="--c:#a5835f"
+          d="M216 40L204 -28L256 6C280 0 306 -2 322 0L370 -38L370 34C392 80 376 142 300 146C224 148 196 96 216 40Z"
+        ></path>
+        <path style="--c:#f0a6a0" d="M222 14L217 -8L238 6ZM344 2L358 -14L358 16Z"></path>
+        <path
+          class="n s"
+          d="M292 6V34M274 8L278 30M310 6L306 30M212 76L234 80M212 96L234 94M376 70L356 76M376 92L354 90"
+        ></path>
+        <path
+          style="--c:#fff"
+          d="M296 86C312 90 334 98 330 122C322 144 270 146 264 124C262 100 280 90 296 86Z"
+        ></path>
+        <circle style="--c:#fff" cx="262" cy="66" r="25"></circle>
+        <circle style="--c:#fff" cx="328" cy="64" r="28"></circle>
+        <g class="ink-look">
+          <circle class="k" cx="264" cy="68" r="6"></circle>
+          <circle class="k" cx="326" cy="66" r="6"></circle>
+        </g>
+        <path style="--c:#e8604c" d="M286 96L308 95L298 106Z"></path>
+        <path
+          class="n t"
+          d="M298 106C296 120 282 122 278 116M298 106C300 120 314 120 318 114M256 110L212 106M256 120L214 128M340 108L388 100M340 118L388 124"
+        ></path>
+      </g>
+
+      <!-- Marble: a small round judge -->
+      <g transform="translate(960 560)">
+        <path
+          style="--c:#2b2430"
+          d="M176 262C230 286 276 254 258 206C250 180 224 194 232 214C238 238 214 242 184 230Z"
+        ></path>
+        <path style="--c:#fff" d="M259 212C252 180 224 192 232 216Z"></path>
+        <path
+          style="--c:#fff"
+          d="M70 130C30 170 20 270 44 290C90 304 170 302 198 288C214 250 200 160 164 128Z"
+        ></path>
+        <path style="--c:#2b2430" d="M150 130C142 170 160 196 202 202C196 170 184 146 164 128Z"></path>
+        <path
+          style="--c:#f08a3c"
+          d="M206 226C176 212 156 240 164 270C174 288 190 290 198 286C206 270 208 246 206 226Z"
+        ></path>
+        <path style="--c:#2b2430" d="M34 210C56 204 66 226 58 248C48 256 38 254 32 250Z"></path>
+        <path class="n" d="M94 220L92 296M118 230V296M142 220L144 296"></path>
+        <path
+          style="--c:#fff"
+          d="M42 36L34 -32L88 4C108 -2 136 -2 154 4L204 -34L200 38C222 90 190 140 120 142C46 142 20 92 42 36Z"
+        ></path>
+        <path
+          style="--c:#2b2430"
+          d="M42 36L34 -32L88 4C96 0 104 0 112 0C112 26 108 44 98 58C76 66 46 64 34 62C36 52 38 44 42 36Z"
+        ></path>
+        <path
+          style="--c:#2b2430"
+          d="M130 0C134 26 142 46 154 58C176 66 198 62 208 60C208 52 204 44 200 38L204 -34L154 4C146 0 138 0 130 0Z"
+        ></path>
+        <path
+          style="--c:#f08a3c"
+          d="M32 64C54 70 76 66 92 68C96 92 72 112 44 106C32 94 30 78 32 64ZM132 2C140 2 148 2 154 4C160 18 160 34 154 48C142 36 134 20 132 2Z"
+        ></path>
+        <path style="--c:#f0a6a0" d="M50 10L46 -10L66 4ZM190 8L193 -12L174 4Z"></path>
+        <path
+          style="--c:#ffd23f"
+          d="M56 72C58 54 98 54 100 72C98 92 60 92 56 72ZM140 72C142 54 184 52 186 70C184 92 144 92 140 72Z"
+        ></path>
+        <path class="n" d="M50 62L104 68M136 68L190 60"></path>
+        <g class="ink-look">
+          <circle class="k" cx="78" cy="76" r="7"></circle>
+          <circle class="k" cx="162" cy="75" r="7"></circle>
+        </g>
+        <path
+          style="--c:#2b2430"
+          d="M106 96C112 88 130 88 136 96C138 106 126 110 121 106C114 110 104 104 106 96Z"
+        ></path>
+        <path
+          class="n t"
+          d="M121 108V116M106 122C112 114 130 114 136 122M82 104L30 98M82 112L32 120M160 104L212 98M160 112L210 120"
+        ></path>
+        <path style="--c:#2b2430" d="M112 130C118 128 126 128 130 130C130 138 114 138 112 130Z"></path>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f7efdc"></rect>
+  <path d="M0 0H1600V640C1300 652 1100 630 800 648C500 662 240 636 0 654Z" fill="#fbdc8c"></path>
+  <g fill="#f5cd6a">
+    <circle cx="300" cy="80" r="16"></circle>
+    <circle cx="580" cy="60" r="16"></circle>
+    <circle cx="580" cy="300" r="16"></circle>
+    <circle cx="1240" cy="90" r="16"></circle>
+    <circle cx="1350" cy="190" r="16"></circle>
+    <circle cx="1160" cy="280" r="16"></circle>
+    <circle cx="40" cy="110" r="16"></circle>
+    <circle cx="300" cy="420" r="16"></circle>
+    <circle cx="1360" cy="400" r="16"></circle>
+    <circle cx="1100" cy="60" r="16"></circle>
+    <circle cx="30" cy="420" r="16"></circle>
+    <circle cx="1210" cy="470" r="16"></circle>
+  </g>
+  <use href="#ink-scene" class="colours" transform="translate(7 6)"></use>
+  <g filter="url(#ink-boil)" class="lines-layer">
+    <use href="#ink-scene" class="lines"></use>
+  </g>
+</svg>
+
+<style>
+  /* The two copies of the scene differ only by these variables. */
+  .colours {
+    --line: none;
+  }
+  .lines {
+    --line: #1d1620;
+    --paper: #fff;
+  }
+  /*
+   * The line copy fills every shape with white so nearer things hide the lines behind them;
+   * "multiply" then makes that white vanish, leaving only ink over the colours.
+   */
+  .lines-layer {
+    mix-blend-mode: multiply;
+  }
+  #ink-scene :global(path),
+  #ink-scene :global(circle) {
+    stroke: var(--line);
+    fill: var(--paper, var(--c));
+  }
+  #ink-scene :global(.n) {
+    fill: none;
+  }
+  #ink-scene :global(.t) {
+    stroke-width: 3.5;
+  }
+  #ink-scene :global(.s) {
+    stroke-width: 9;
+  }
+  /* Solid black dots print with the lines, not the colours. */
+  #ink-scene :global(.k) {
+    fill: var(--line);
+  }
+  .ink-look {
+    animation: ink-look 5s steps(1) infinite;
+  }
+  @keyframes ink-look {
+    0% {
+      transform: translate(0, 0);
+    }
+    45% {
+      transform: translate(-9px, 2px);
+    }
+    60% {
+      transform: translate(8px, 0);
+    }
+    80% {
+      transform: translate(0, -6px);
+    }
+  }
+</style>

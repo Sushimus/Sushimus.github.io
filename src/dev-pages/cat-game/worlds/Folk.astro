@@ -1,0 +1,110 @@
+---
+/**
+ * The apartment's residents, as they appear in the imagined worlds. `at` is where they stand (the
+ * bottom middle); slots add their hats, shields and so on, in the same coordinates.
+ */
+interface Props {
+  who: "octopus" | "spider" | "pigeon" | "plant";
+  /** The name they speak under in the script. */
+  speaker: string;
+  at: [number, number];
+  size?: number;
+  /** The scene's id, for its paper edges. */
+  id: string;
+  grey?: boolean;
+}
+const { who, speaker, at, size = 1, id, grey } = Astro.props;
+const cut = `url(#${id}-cut)`;
+---
+
+<g transform={`translate(${at}) scale(${size})`}>
+  <g data-speaker={speaker}>
+    <g class:list={{ grey }}>
+      {who === "octopus" && (
+        <>
+          <g filter={cut}>
+            <path
+              d="M-86 0C-102 -50 -116 -20 -124 -46M-56 0L-66 -40M58 0L68 -40M84 0C100 -50 112 -20 120 -46"
+              stroke="#4f9a6a"
+              stroke-width="22"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <path d="M-74 0Q-88 -148 0 -154Q88 -148 74 0Z" fill="#5fb878" />
+          </g>
+          <path d="M-24 -90v.1M26 -90v.1" stroke="#fff" stroke-width="34" stroke-linecap="round" />
+          <path d="M-20 -88v.1M22 -88v.1" stroke="#1c1210" stroke-width="16" stroke-linecap="round" />
+          <path
+            d="M-42 -114L-6 -106M44 -114L8 -106M-22 -50Q0 -60 24 -50"
+            stroke="#2f6b45"
+            stroke-width="7"
+            fill="none"
+          />
+        </>
+      )}
+      {who === "spider" && (
+        <>
+          <path
+            d="M-18 -44L-52 -64L-60 -42M-18 -30L-56 -24L-64 -4M18 -44L52 -64L60 -42M18 -30L56 -24L64 -4M-14 -54L-32 -82M14 -54L32 -82M-12 -18L-26 12M12 -18L26 12"
+            stroke="#2a2130"
+            stroke-width="7"
+            fill="none"
+          />
+          <g filter={cut}>
+            <ellipse cy="-24" rx="28" ry="25" fill="#4b3b5c" />
+            <circle cy="-52" r="20" fill="#5f4c74" />
+          </g>
+          <path d="M-10 -56v.1M10 -56v.1" stroke="#fff" stroke-width="13" stroke-linecap="round" />
+          <path d="M-10 -55v.1M10 -55v.1" stroke="#1c1210" stroke-width="6" stroke-linecap="round" />
+        </>
+      )}
+      {who === "pigeon" && (
+        <>
+          <path d="M-14 -28V0M16 -28V0" stroke="#e39a5f" stroke-width="8" />
+          <g filter={cut}>
+            <path d="M-62 -50L-94 -18L-42 -24Z" fill="#5f6170" />
+            <path
+              d="M-62 -28Q-72 -82 -10 -86Q-2 -134 32 -136Q66 -132 62 -94Q60 -22 -6 -18Q-42 -16 -62 -28Z"
+              fill="#8f93a3"
+            />
+            <path d="M-56 -42Q-36 -76 10 -64Q4 -30 -40 -28Z" fill="#6f7384" />
+            <path d="M-6 -90Q22 -76 58 -84L56 -62Q20 -56 -8 -72Z" fill="#5f9a7a" />
+            <path d="M60 -112L90 -102L60 -94Z" fill="#e39a5f" />
+          </g>
+          <circle cx="42" cy="-112" r="9" fill="#fff" />
+          <circle cx="44" cy="-112" r="5" fill="#c74b35" />
+        </>
+      )}
+      {who === "plant" && (
+        <>
+          <g filter={cut}>
+            <path
+              d="M-2 -60C-54 -84 -74 -124 -70 -164C-26 -148 -6 -116 2 -84C2 -124 30 -172 74 -180C82 -132 54 -84 10 -60Z"
+              fill="#4d8a50"
+            />
+            <path
+              d="M-4 -62C-40 -58 -66 -70 -80 -92C-48 -104 -18 -92 0 -70C20 -96 56 -106 84 -94C70 -66 38 -56 6 -60Z"
+              fill="#6aa85a"
+            />
+            <path d="M-50 -64H54L42 0H-38Z" fill="#c9713f" />
+          </g>
+          <path d="M-16 -38v.1M20 -38v.1" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+          <path d="M-16 -36v.1M20 -36v.1" stroke="#1c1210" stroke-width="7" stroke-linecap="round" />
+          <path
+            d="M-28 -52L-6 -46M34 -52L12 -46M-8 -14Q2 -22 12 -14"
+            stroke="#5a2c14"
+            stroke-width="5"
+            fill="none"
+          />
+        </>
+      )}
+    </g>
+    <slot />
+  </g>
+</g>
+
+<style>
+  .grey {
+    filter: grayscale(1) contrast(1.05);
+  }
+</style>

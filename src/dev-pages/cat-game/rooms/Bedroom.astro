@@ -1,0 +1,186 @@
+---
+/** The bedroom: the human, asleep, with one arm over the drawer. */
+import Door from "./Door.astro";
+import Room from "./Room.astro";
+const cut = "url(#bedroom-cut)";
+---
+
+<Room
+  name="bedroom"
+  wall="#6f6796"
+  accent="#7e76a6"
+  pattern="dots"
+  floor="#9a6b52"
+  boards="#7b5240"
+  glow={[1366, 380]}
+>
+  <Door room="bedroom" x={50} colour="#8d86a6" dark="#756e90" beyond="#2f6b62" />
+
+  <!-- Wardrobe -->
+  <g class="prop" data-prop="wardrobe">
+    <g filter={cut}>
+      <path d="M296 126H536V662H296Z" fill="#a9713b"></path>
+    </g>
+    <g filter={cut} fill="#c4935a">
+      <path d="M314 146H410V640H314ZM422 146H518V640H422Z"></path>
+    </g>
+    <path d="M314 146H410V640H314ZM422 146H518V640H422Z" fill="url(#bedroom-rib)" opacity="0.6"></path>
+    <circle cx="398" cy="400" r="9" fill="#e8c15f"></circle>
+    <circle cx="434" cy="400" r="9" fill="#e8c15f"></circle>
+    <path d="M412 540L404 640H420Z" fill="#c74b35"></path>
+  </g>
+
+  <!-- Poster: the whole world -->
+  <g class="prop hangs" data-prop="poster">
+    <g filter={cut}>
+      <path d="M702 102L888 98L892 270L706 274Z" fill="#23264d"></path>
+      <circle cx="798" cy="184" r="62" fill="#5d83a6"></circle>
+    </g>
+    <path d="M758 168q20-26 44-14t10 30t-34 14zM812 206q24-14 34 0t-20 24z" fill="#6c8f4e"></path>
+  </g>
+  <!-- Curtained window -->
+  <g filter={cut}>
+    <path d="M1004 90H1250V300H1004Z" fill="#fbf6ea"></path>
+  </g>
+  <path d="M1022 106H1232V284H1022Z" fill="#f0c987"></path>
+  <g class="night-only">
+    <path d="M1022 106H1232V284H1022Z" fill="#23264d"></path>
+    <path
+      d="M1090 150l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4zM1170 210l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4z"
+      fill="#f4e6b4"
+    ></path>
+  </g>
+  <g filter={cut}>
+    <path d="M990 76H1100Q1090 220 1050 316H990ZM1264 76H1154Q1164 220 1204 316H1264Z" fill="#e39a5f"></path>
+  </g>
+
+  <!-- Bed -->
+  <g filter={cut}>
+    <path d="M1170 330H1236V660H1170Z" fill="#4a2f2a"></path>
+    <path d="M590 440H640V660H590Z" fill="#4a2f2a"></path>
+    <path d="M620 520H1200V640H620Z" fill="#fbf6ea"></path>
+    <path d="M1010 430Q1090 400 1176 430V524H1010Z" fill="#fbf6ea"></path>
+  </g>
+
+  <!-- The human: hair, a nose, and one arm -->
+  <g data-until="rolled">
+    <g data-speaker="Human" filter={cut}>
+      <path d="M1040 474Q1030 402 1096 396Q1160 398 1158 470Q1130 500 1080 498Z" fill="#8a4b2a"></path>
+    </g>
+    <g filter={cut}>
+      <path
+        d="M1150 470Q1250 440 1330 446L1396 452Q1412 468 1394 480L1330 482Q1250 490 1160 514Z"
+        fill="#e6b08a"
+      ></path>
+    </g>
+  </g>
+  <g data-when="rolled">
+    <g data-speaker="Human" filter={cut}>
+      <path d="M1024 478Q1020 404 1086 398Q1150 402 1144 474Q1110 500 1060 500Z" fill="#8a4b2a"></path>
+      <path d="M1040 440Q1012 446 1016 464Q1030 480 1050 470Z" fill="#e6b08a"></path>
+    </g>
+  </g>
+  <g class="breath" filter={cut}>
+    <path d="M620 640V500Q700 404 820 440Q900 392 1000 450Q1060 480 1090 520V640Z" fill="#5d83a6"></path>
+    <path
+      d="M656 640V520H720V640ZM780 640V470H844V640ZM904 640V450H968V640ZM1028 640V490H1072V640Z"
+      fill="#7ca0c0"
+    ></path>
+  </g>
+  <g filter={cut}>
+    <path d="M622 520Q596 500 604 476Q624 462 640 484L660 516Z" fill="#e6b08a"></path>
+  </g>
+  <g class="snore" fill="#fbf6ea" font-family="Georgia, serif" font-weight="bold">
+    <text x="944" y="372" font-size="44">
+      z
+    </text>
+    <text x="980" y="340" font-size="58">
+      z
+    </text>
+  </g>
+
+  <!-- Nightstand and lamp -->
+  <g class="prop" data-prop="bedside lamp">
+    <g filter={cut}>
+      <path d="M1356 442V396H1376V442ZM1336 432H1396V446H1336Z" fill="#4a2f2a"></path>
+      <path d="M1334 326H1398L1420 398H1312Z" fill="#e8c15f"></path>
+    </g>
+  </g>
+  <g class="prop" data-prop="nightstand">
+    <g filter={cut}>
+      <path d="M1284 456H1464V660H1284Z" fill="#a9713b"></path>
+      <path d="M1272 442H1476V462H1272Z" fill="#c4935a"></path>
+    </g>
+    <g data-until="torchDead" filter={cut}>
+      <path d="M1300 478H1448V550H1300Z" fill="#c4935a"></path>
+    </g>
+    <g data-when="torchDead">
+      <path d="M1300 478H1448V550H1300Z" fill="#2a1c18"></path>
+      <g filter={cut}>
+        <path d="M1290 520H1458V600H1290Z" fill="#c4935a"></path>
+      </g>
+    </g>
+    <g data-until="torchDead">
+      <circle cx="1374" cy="514" r="10" fill="#e8c15f"></circle>
+    </g>
+    <g filter={cut}>
+      <path d="M1300 612H1448V650H1300Z" fill="url(#bedroom-news)"></path>
+    </g>
+  </g>
+
+  <!-- Rug, slippers, and the torch -->
+  <g filter={cut}>
+    <ellipse cx="900" cy="776" rx="380" ry="66" fill="#c74b35"></ellipse>
+  </g>
+  <ellipse
+    cx="900"
+    cy="776"
+    rx="330"
+    ry="50"
+    fill="none"
+    stroke="#e8c15f"
+    stroke-width="8"
+    stroke-dasharray="24 14"
+  ></ellipse>
+  <g class="prop" data-prop="slippers" filter={cut}>
+    <path d="M706 770Q700 736 742 734L780 740Q790 764 770 776Z" fill="#5fb878"></path>
+    <path d="M786 754Q782 722 824 720L862 726Q872 750 852 762Z" fill="#5fb878"></path>
+    <path d="M728 746l18-12l6 18zM808 732l18-12l6 18z" fill="#fbf6ea"></path>
+  </g>
+  <g class="prop" data-prop="torch" data-when="torchDead" data-item="torch">
+    <g filter={cut}>
+      <path d="M1140 792L1236 776L1242 806L1146 822Z" fill="#c74b35"></path>
+      <path d="M1234 768L1274 750L1286 818L1244 814Z" fill="#e8c15f"></path>
+    </g>
+    <path d="M1180 790l16-3" stroke="#fbf6ea" stroke-width="9"></path>
+    <path data-when="torchWorks" d="M1284 754L1420 720V850L1290 814Z" fill="#fff2b8" opacity="0.7"></path>
+  </g>
+</Room>
+
+<style>
+  .breath {
+    transform-origin: 0 640px;
+    animation: breath 3s steps(6) infinite alternate;
+  }
+  @keyframes breath {
+    to {
+      transform: scaleY(1.05);
+    }
+  }
+  .snore {
+    animation: snore 3s steps(8) infinite;
+  }
+  @keyframes snore {
+    from {
+      transform: translate(-20px, 40px);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(20px, -30px);
+      opacity: 0;
+    }
+  }
+</style>

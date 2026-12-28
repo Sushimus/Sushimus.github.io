@@ -1,0 +1,188 @@
+---
+/** The kitchen: the toaster, and the balcony door that needs both cats. */
+import Door from "./Door.astro";
+import Room from "./Room.astro";
+const cut = "url(#kitchen-cut)";
+---
+
+<Room
+  name="kitchen"
+  wall="#f0c987"
+  accent="#e6b76c"
+  pattern="tiles"
+  floor="#c98f6a"
+  boards="#a9713f"
+  glow={[560, 200]}
+>
+  <Door room="kitchen" x={56} colour="#e8c15f" dark="#cfa544" beyond="#2f6b62" />
+
+  <!-- Cupboards -->
+  <g class="prop" data-prop="cupboards">
+    <g filter={cut}>
+      <path d="M320 110H780V300H320Z" fill="#6c8f4e"></path>
+    </g>
+    <g filter={cut} fill="#5b7c41">
+      <path d="M338 128H462V282H338ZM488 128H612V282H488ZM638 128H762V282H638Z"></path>
+    </g>
+    <g fill="#e8c15f">
+      <circle cx="448" cy="262" r="9"></circle>
+      <circle cx="502" cy="262" r="9"></circle>
+      <circle cx="748" cy="262" r="9"></circle>
+    </g>
+  </g>
+  <!-- Pans on hooks -->
+  <path d="M830 150H1220" stroke="#4a2f2a" stroke-width="10"></path>
+  <g filter={cut}>
+    <path d="M870 152V200" stroke="#7d8b8a" stroke-width="10"></path>
+    <circle cx="870" cy="232" r="38" fill="#7d8b8a"></circle>
+    <path d="M980 152V190" stroke="#c74b35" stroke-width="10"></path>
+    <path d="M942 190H1018V246H942Z" fill="#c74b35"></path>
+    <path d="M1090 152V214" stroke="#a9713b" stroke-width="9"></path>
+    <ellipse cx="1090" cy="238" rx="17" ry="28" fill="#a9713b"></ellipse>
+    <path d="M1170 152V210" stroke="#7d8b8a" stroke-width="9"></path>
+    <path d="M1148 210H1192L1184 262H1156Z" fill="#dfe9e6"></path>
+  </g>
+
+  <!-- Counter, with the oven in it -->
+  <g filter={cut}>
+    <path d="M320 480H1120V662H320Z" fill="#6c8f4e"></path>
+    <path d="M306 462H1134V488H306Z" fill="#fbf6ea"></path>
+  </g>
+  <g filter={cut} fill="#5b7c41">
+    <path d="M340 508H520V644H340ZM544 508H724V644H544ZM748 508H908V644H748Z"></path>
+  </g>
+  <g fill="#e8c15f">
+    <circle cx="500" cy="530" r="9"></circle>
+    <circle cx="564" cy="530" r="9"></circle>
+    <circle cx="768" cy="530" r="9"></circle>
+  </g>
+  <g class="prop" data-prop="oven">
+    <g filter={cut}>
+      <path d="M930 490H1116V662H930Z" fill="#dfe9e6"></path>
+      <path d="M950 548H1096V640H950Z" fill="#2a2546"></path>
+    </g>
+    <path d="M964 604L1010 562M990 616L1050 562" stroke="#5d83a6" stroke-width="8"></path>
+    <path
+      d="M960 514v.1M1000 514v.1M1046 514v.1M1086 514v.1"
+      stroke="#c74b35"
+      stroke-width="18"
+      stroke-linecap="round"
+    ></path>
+  </g>
+
+  <!-- Toaster -->
+  <g class="prop" data-prop="toaster">
+    <g data-until="toast" filter={cut}>
+      <path d="M366 392V368Q392 352 412 368V392ZM414 392V368Q436 352 456 368V392Z" fill="#c98a45"></path>
+    </g>
+    <g filter={cut}>
+      <path d="M348 466V404Q350 384 372 384H448Q470 384 472 404V466Z" fill="#9fb0b0"></path>
+    </g>
+    <path d="M372 398H450" stroke="#4a2f2a" stroke-width="8"></path>
+    <path data-until="toast" d="M472 404H490" stroke="#1c1210" stroke-width="10"></path>
+    <path data-when="toast" d="M472 446H490" stroke="#1c1210" stroke-width="10"></path>
+    <path data-when="toast" d="M376 397H446" stroke="#ff9d2e" stroke-width="7"></path>
+    <path
+      class="steam"
+      data-when="toast"
+      d="M386 370q-14-20 0-38t0-38M430 370q14-20 0-38t0-38"
+      stroke="#f08a3c"
+      stroke-width="9"
+      stroke-linecap="round"
+      fill="none"
+    ></path>
+  </g>
+
+  <!-- Sink and window -->
+  <g class="prop" data-prop="sink">
+    <g filter={cut}>
+      <path d="M570 462V446H760V462Z" fill="#9fb0b0"></path>
+      <path d="M596 446Q600 410 640 410Q678 410 684 446Z" fill="#c74b35"></path>
+      <path d="M650 446Q650 400 700 404L744 430L740 446Z" fill="#dfe9e6"></path>
+    </g>
+    <path
+      d="M724 446V372Q724 346 698 346Q676 346 676 372"
+      stroke="#7d8b8a"
+      stroke-width="13"
+      fill="none"
+    ></path>
+    <path d="M676 384v12" stroke="#5d83a6" stroke-width="8" stroke-linecap="round"></path>
+  </g>
+  <g class="prop" data-prop="kettle">
+    <g filter={cut}>
+      <path d="M824 464L834 392Q862 372 890 392L900 464Z" fill="#c74b35"></path>
+      <path d="M826 420L802 396L812 388L832 404Z" fill="#c74b35"></path>
+    </g>
+    <path d="M838 390Q862 346 888 390" stroke="#4a2f2a" stroke-width="10" fill="none"></path>
+  </g>
+
+  <!-- Bin -->
+  <g class="prop" data-prop="bin">
+    <g filter={cut}>
+      <path d="M1148 530H1236L1226 662H1158Z" fill="#8d86a6"></path>
+      <path d="M1138 506H1246V532H1138Z" fill="#756e90"></path>
+    </g>
+    <path d="M1148 530H1236L1226 662H1158Z" fill="url(#kitchen-rib)"></path>
+  </g>
+
+  <!-- Balcony door -->
+  <g filter={cut}>
+    <path d="M1276 128H1564V660H1276Z" fill="#fbf6ea"></path>
+  </g>
+  <path d="M1300 152H1540V640H1300Z" fill="#a9cbd8"></path>
+  <g class="night-only">
+    <path d="M1300 152H1540V640H1300Z" fill="#34457f"></path>
+  </g>
+  <g filter={cut}>
+    <path d="M1300 640V420H1350V370H1410V440H1460V390H1540V640Z" fill="#7d7f8d"></path>
+    <path
+      d="M1300 560H1540V574H1300ZM1326 560V640H1336V560ZM1386 560V640H1396V560ZM1446 560V640H1456V560ZM1506 560V640H1516V560Z"
+      fill="#4a2f2a"
+    ></path>
+  </g>
+  <g class="balcony-leaf">
+    <g class="prop" data-prop="balcony door">
+      <path d="M1300 152H1540V640H1300Z" fill="none" stroke="#c74b35" stroke-width="24"></path>
+      <path d="M1420 152V640M1300 396H1540" stroke="#c74b35" stroke-width="14"></path>
+      <path d="M1316 220L1390 168M1440 470L1520 410" stroke="#fff" stroke-width="9" opacity="0.6"></path>
+      <path d="M1524 372H1552V424H1524Z" fill="#e8c15f" filter={cut}></path>
+    </g>
+  </g>
+
+  <!-- Food bowls on a mat -->
+  <g filter={cut}>
+    <path d="M548 806L806 800L830 862L530 866Z" fill="#5d83a6"></path>
+  </g>
+  <g class="prop" data-prop="food bowls">
+    <g filter={cut}>
+      <path d="M566 810H664L650 850H580ZM690 806H788L774 846H704Z" fill="#c74b35"></path>
+    </g>
+    <ellipse cx="615" cy="812" rx="46" ry="10" fill="#4a2f2a"></ellipse>
+    <ellipse cx="739" cy="808" rx="46" ry="10" fill="#4a2f2a"></ellipse>
+    <path
+      d="M588 812h14M626 814h14M712 808h12M752 809h14"
+      stroke="#c98a45"
+      stroke-width="8"
+      stroke-linecap="round"
+    ></path>
+  </g>
+</Room>
+
+<style>
+  .steam {
+    animation: steam 1.2s steps(4) infinite alternate;
+  }
+  @keyframes steam {
+    from {
+      transform: translateY(6px);
+      opacity: 0.5;
+    }
+  }
+  .balcony-leaf {
+    transform-origin: 1300px 0;
+    transition: transform 1s steps(8);
+  }
+  :global(.has-balcony) .balcony-leaf {
+    transform: scaleX(0.2);
+  }
+</style>

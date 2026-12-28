@@ -1,0 +1,522 @@
+---
+/**
+ * The living room: the real Brew and Marble as photo cut-outs in a room of cut paper and fabric.
+ * Things that move are grouped with data-prop. The cats and clickable areas are in Actors.astro.
+ */
+---
+
+<svg class="collage" viewBox="0 0 1600 900" data-room="living" aria-hidden="true">
+  <defs>
+    <filter id="co-cut" x="-10%" y="-10%" width="125%" height="125%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.035"
+        numOctaves="3"
+        seed="8"
+        result="n"
+      ></feTurbulence>
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="n"
+        scale="7"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="cut"
+      ></feDisplacementMap>
+      <feDropShadow
+        in="cut"
+        dx="5"
+        dy="8"
+        stdDeviation="5"
+        flood-color="#1c1210"
+        flood-opacity="0.5"
+      ></feDropShadow>
+    </filter>
+    <filter id="co-shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="8" dy="11" stdDeviation="7" flood-color="#1c1210" flood-opacity="0.55"></feDropShadow>
+    </filter>
+    <filter id="co-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.02 0.03"
+        numOctaves="5"
+        seed="12"
+        result="n"
+      ></feTurbulence>
+      <feDiffuseLighting in="n" surfaceScale="2.4" lighting-color="#fff">
+        <feDistantLight azimuth="50" elevation="58"></feDistantLight>
+      </feDiffuseLighting>
+    </filter>
+    <pattern id="co-wall" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#d9b25f"></rect>
+      <path d="M0 60A60 60 0 0 1 120 60Z" fill="#b8662f"></path>
+      <path d="M18 60A42 42 0 0 1 102 60Z" fill="#efe0bb"></path>
+      <path d="M36 60A24 24 0 0 1 84 60Z" fill="#7c3f2a"></path>
+      <path d="M0 120A60 60 0 0 1 120 120Z" fill="#7c3f2a"></path>
+      <path d="M18 120A42 42 0 0 1 102 120Z" fill="#efe0bb"></path>
+      <path d="M36 120A24 24 0 0 1 84 120Z" fill="#b8662f"></path>
+    </pattern>
+    <pattern id="co-plaid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <rect width="56" height="56" fill="#2f6b62"></rect>
+      <path d="M0 14H56M14 0V56" stroke="#194a47" stroke-width="16" opacity="0.7"></path>
+      <path d="M0 40H56M40 0V56" stroke="#e8c15f" stroke-width="3"></path>
+      <path d="M0 46H56M46 0V56" stroke="#c74b35" stroke-width="2"></path>
+    </pattern>
+    <pattern id="co-news" width="150" height="60" patternUnits="userSpaceOnUse">
+      <rect width="150" height="60" fill="#ece4d0"></rect>
+      <path
+        d="M8 10H66M8 20H66M8 30H60M8 40H66M8 50H48M84 10H142M84 20H138M84 30H142M84 40H142M84 50H126"
+        stroke="#5a544c"
+        stroke-width="3"
+        stroke-dasharray="13 3 7 3 18 3"
+        opacity="0.6"
+      ></path>
+    </pattern>
+    <pattern id="co-dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="6" cy="6" r="3.2" fill="#1f3b57" opacity="0.5"></circle>
+    </pattern>
+    <pattern id="co-wood" width="400" height="74" patternUnits="userSpaceOnUse">
+      <rect width="400" height="74" fill="#6d4a3c"></rect>
+      <path
+        d="M0 14C100 6 180 24 400 12M0 34C120 44 260 26 400 38M0 56C80 50 220 64 400 54"
+        stroke="#4d3029"
+        stroke-width="3"
+        fill="none"
+        opacity="0.7"
+      ></path>
+      <path d="M0 72H400M260 0V74" stroke="#2f1c1a" stroke-width="4"></path>
+    </pattern>
+    <pattern id="co-rib" width="12" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0H12M6 0V16" stroke="#8f6237" stroke-width="2" opacity="0.5"></path>
+    </pattern>
+    <radialGradient id="co-night" gradientUnits="userSpaceOnUse" cx="1118" cy="370" r="1050">
+      <stop offset="0" stop-color="#ffe9bd"></stop>
+      <stop offset="0.16" stop-color="#e9bd8e"></stop>
+      <stop offset="0.45" stop-color="#8d7391"></stop>
+      <stop offset="1" stop-color="#3f4173"></stop>
+    </radialGradient>
+    <radialGradient id="co-glow">
+      <stop offset="0" stop-color="#ffd88a" stop-opacity="0.8"></stop>
+      <stop offset="1" stop-color="#ffd88a" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="660" fill="url(#co-wall)"></rect>
+  <rect width="1600" height="660" fill="#f1dcae" opacity="0.38"></rect>
+  <g filter="url(#co-cut)">
+    <rect x="-30" y="644" width="1660" height="290" fill="url(#co-wood)"></rect>
+  </g>
+  <g filter="url(#co-cut)">
+    <path d="M-20 626H1620V656H-20Z" fill="#f3ead6"></path>
+  </g>
+
+  <!-- Door: a dark hallway and its resident, behind a door that can swing open -->
+  <g filter="url(#co-cut)">
+    <path d="M58 164L284 158L280 652H64Z" fill="#f3ead6"></path>
+    <path d="M80 184L262 180L260 650H84Z" fill="#1d1420"></path>
+  </g>
+  <g class="vacuum" data-until="hallIntro">
+    <path d="M178 650V560Q178 500 214 500Q250 500 250 560V650Z" fill="#4a4458"></path>
+    <path d="M214 500C214 400 150 420 150 330" stroke="#3a3446" stroke-width="16" fill="none"></path>
+    <circle class="vacuum-light" cx="214" cy="548" r="13" fill="#ff5a3c"></circle>
+    <path d="M190 600H238" stroke="#2a2436" stroke-width="9"></path>
+  </g>
+  <g class="door-leaf">
+    <g class="prop" data-prop="door">
+      <g filter="url(#co-cut)">
+        <path d="M80 184L262 180L260 650H84Z" fill="#c74b35"></path>
+      </g>
+      <g filter="url(#co-cut)" fill="#a9392a">
+        <path d="M106 214L236 210V368H108ZM108 402L236 400L234 610H110Z"></path>
+      </g>
+      <g filter="url(#co-cut)">
+        <circle cx="244" cy="396" r="15" fill="#e8c15f"></circle>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bookshelf: sideways magazine strips -->
+  <g filter="url(#co-cut)">
+    <path d="M328 194L566 200L562 652L332 650Z" fill="#4a2f2a"></path>
+  </g>
+  <g filter="url(#co-cut)">
+    <path d="M352 318V226H376V318Z" fill="#c74b35"></path>
+    <path d="M380 318L384 240H404L400 318Z" fill="#e8c15f"></path>
+    <path d="M406 318V218H432V318Z" fill="url(#co-news)"></path>
+    <path d="M436 318V244H456V318Z" fill="#2f6b62"></path>
+    <path d="M460 318L474 230L496 234L482 318Z" fill="#efe0bb"></path>
+    <path d="M504 318V236H532V318Z" fill="#5d83a6"></path>
+    <path d="M352 436V350H380V436Z" fill="#5d83a6"></path>
+    <path d="M384 436V364H402V436Z" fill="#efe0bb"></path>
+    <path d="M406 436V346H434V436Z" fill="#c74b35"></path>
+    <path d="M352 552V470H374V552Z" fill="url(#co-news)"></path>
+    <path d="M378 552V460H404V552Z" fill="#e8c15f"></path>
+    <path d="M408 552V476H428V552Z" fill="#c74b35"></path>
+    <path d="M432 552V464H462V552Z" fill="#2f6b62"></path>
+    <path d="M466 552L484 474L504 480L486 552Z" fill="#5d83a6"></path>
+    <path d="M358 638V580H440V638ZM454 638V580H536V638Z" fill="#b98a52"></path>
+  </g>
+  <g fill="#f3ead6">
+    <path d="M334 318H560V328H334ZM334 436H560V446H334ZM334 552H560V562H334Z"></path>
+  </g>
+  <g class="prop" data-prop="plant" data-speaker="Fernando">
+    <g filter="url(#co-cut)">
+      <path d="M466 436L460 402H520L514 436Z" fill="#e39a5f"></path>
+      <path
+        d="M488 404C462 392 452 372 454 352C476 360 486 376 490 392C490 372 504 348 526 344C530 368 516 392 494 404Z"
+        fill="#6c8f4e"
+      ></path>
+    </g>
+  </g>
+  <g class="prop" data-prop="treat jar">
+    <g filter="url(#co-cut)">
+      <path d="M404 200L400 134H484L480 200Z" fill="#dfe9e6"></path>
+      <path d="M406 198L404 164H480L476 198Z" fill="#a9713b"></path>
+      <path d="M394 136V112H490V136Z" fill="#c74b35"></path>
+      <path d="M420 166H464V188H420Z" fill="#f3ead6"></path>
+    </g>
+    <path d="M428 177q9-9 18 0q-9 9-18 0m18 0l8-6v12z" fill="#4a2f2a"></path>
+  </g>
+
+  <!-- Window -->
+  <g filter="url(#co-cut)">
+    <path d="M636 98L1024 92L1028 424L632 428Z" fill="#f3ead6"></path>
+  </g>
+  <path d="M662 122H1000V400H662Z" fill="#a9cbd8"></path>
+  <path d="M662 122H1000V270H662Z" fill="url(#co-dots)"></path>
+  <g filter="url(#co-cut)">
+    <circle cx="916" cy="200" r="42" fill="#e8c15f"></circle>
+    <path
+      d="M684 214C680 184 712 170 730 184C744 158 786 166 788 194C812 194 814 222 794 224H698Z"
+      fill="#fbf6ea"
+    ></path>
+  </g>
+  <svg x="662" y="122" width="338" height="278" viewBox="662 122 338 278">
+    <g filter="url(#co-cut)">
+      <path d="M660 420V300H706V268H750V324H790V250H834V420Z" fill="#7d7f8d"></path>
+      <path d="M850 420V292H894V320H930V272H976V340H1010V420Z" fill="url(#co-news)"></path>
+      <path d="M650 420V360C710 330 760 372 820 350C880 330 930 372 1010 346V420Z" fill="#6c8f4e"></path>
+    </g>
+  </svg>
+  <g class="night-only">
+    <path d="M662 122H1000V400H662Z" fill="#34457f"></path>
+    <path d="M662 122H1000V270H662Z" fill="url(#co-dots)"></path>
+    <path
+      d="M662 400V306H708V276H752V328H792V258H834V340H850V300H894V326H930V280H976V346H1000V400Z"
+      fill="#23264d"
+      filter="url(#co-cut)"
+    ></path>
+  </g>
+  <path d="M824 122H838V400H824ZM662 254H1000V266H662Z" fill="#f3ead6"></path>
+  <g filter="url(#co-cut)">
+    <path d="M612 84L722 86C726 200 700 310 660 422L604 426Z" fill="#c74b35"></path>
+    <path d="M1048 82L940 84C936 200 966 310 1002 422L1056 424Z" fill="#c74b35"></path>
+  </g>
+  <g fill="#f3ead6" opacity="0.85">
+    <circle cx="640" cy="130" r="7"></circle>
+    <circle cx="684" cy="164" r="7"></circle>
+    <circle cx="642" cy="214" r="7"></circle>
+    <circle cx="678" cy="256" r="7"></circle>
+    <circle cx="636" cy="304" r="7"></circle>
+    <circle cx="654" cy="360" r="7"></circle>
+    <circle cx="1022" cy="130" r="7"></circle>
+    <circle cx="976" cy="164" r="7"></circle>
+    <circle cx="1020" cy="214" r="7"></circle>
+    <circle cx="984" cy="256" r="7"></circle>
+    <circle cx="1026" cy="304" r="7"></circle>
+    <circle cx="1010" cy="360" r="7"></circle>
+  </g>
+  <g filter="url(#co-cut)">
+    <path d="M596 72H1064V92H596Z" fill="#4a2f2a"></path>
+  </g>
+
+  <!-- Taped-up fish picture, with something poking out from behind it -->
+  <path
+    class="peek"
+    d="M1160 232L1192 204L1212 222L1206 262L1184 272Z"
+    fill="#fffaf0"
+    filter="url(#co-shadow)"
+  ></path>
+  <g class="prop hangs" data-prop="fish picture">
+    <g filter="url(#co-shadow)" transform="rotate(4 1140 180)">
+      <rect x="1086" y="122" width="106" height="122" fill="#fbf6ea"></rect>
+      <rect x="1096" y="132" width="86" height="80" fill="#5d83a6"></rect>
+      <path d="M1108 172Q1134 144 1156 170L1174 154V190L1156 176Q1134 200 1108 172Z" fill="#e39a5f"></path>
+      <circle cx="1124" cy="168" r="4" fill="#1c1210"></circle>
+    </g>
+    <path d="M1112 112L1168 118L1166 138L1110 132Z" fill="#efe0a8" opacity="0.8"></path>
+  </g>
+
+  <!-- Fridge -->
+  <g filter="url(#co-cut)">
+    <path d="M1406 238L1590 232L1596 662L1410 658Z" fill="#cfdcd8"></path>
+  </g>
+  <path d="M1408 384L1594 380" stroke="#7d8b8a" stroke-width="7"></path>
+  <g filter="url(#co-cut)">
+    <path d="M1424 296H1438V362H1424ZM1424 404H1438V490H1424Z" fill="#7d8b8a"></path>
+    <path d="M1470 420L1544 412L1550 500L1478 506Z" fill="url(#co-news)"></path>
+    <circle cx="1510" cy="416" r="9" fill="#c74b35"></circle>
+    <path d="M1488 300l10-20l10 20z" fill="#e8c15f"></path>
+  </g>
+  <g filter="url(#co-cut)" class="prop" data-prop="cereal" data-until="cerealDown">
+    <path d="M1450 236L1444 130H1528L1524 234Z" fill="#e8c15f"></path>
+    <path d="M1444 130H1528V158H1446Z" fill="#c74b35"></path>
+    <circle cx="1486" cy="196" r="24" fill="#fbf6ea"></circle>
+    <circle cx="1486" cy="196" r="10" fill="#e39a5f"></circle>
+  </g>
+
+  <g class="prop" data-prop="sofa">
+    <!-- Sofa: tartan fabric with stitches -->
+    <g filter="url(#co-cut)">
+      <path d="M640 640H664V690H640ZM1018 640H1042V690H1018Z" fill="#4a2f2a"></path>
+    </g>
+    <g filter="url(#co-cut)">
+      <path d="M632 610V464Q640 432 690 434H990Q1044 432 1048 466V610Z" fill="url(#co-plaid)"></path>
+    </g>
+    <g filter="url(#co-cut)">
+      <path d="M644 552H836V618H640ZM844 552H1038L1040 618H846Z" fill="url(#co-plaid)"></path>
+    </g>
+    <g filter="url(#co-cut)">
+      <path
+        d="M604 508H664V662H608ZM1016 508H1076L1072 662H1014ZM636 612H1044V662H636Z"
+        fill="url(#co-plaid)"
+      ></path>
+    </g>
+    <path
+      d="M646 446H1032M614 520H654V650M1026 650V520H1066"
+      stroke="#f3ead6"
+      stroke-width="4"
+      stroke-dasharray="14 10"
+      fill="none"
+    ></path>
+    <g filter="url(#co-cut)" data-item="cushion" class="prop" data-prop="cushion">
+      <path d="M692 486L776 470L790 554L704 566Z" fill="#e8c15f"></path>
+    </g>
+    <g filter="url(#co-cut)">
+      <path d="M922 432L1010 436L1004 590L916 584Z" fill="#efe0bb"></path>
+    </g>
+    <path
+      d="M924 462L1008 466M922 500L1006 504M920 540L1004 544"
+      stroke="#c74b35"
+      stroke-width="10"
+      stroke-dasharray="20 8"
+    ></path>
+  </g>
+  <g class="prop" data-prop="lamp">
+    <!-- Lamp -->
+    <g filter="url(#co-cut)">
+      <path d="M1112 380H1126V652H1112ZM1078 646H1162V662H1078Z" fill="#4a2f2a"></path>
+      <path d="M1086 304H1152L1180 388H1058Z" fill="#e39a5f"></path>
+    </g>
+    <path d="M1080 330L1160 330M1070 360L1172 360" stroke="#fbf6ea" stroke-width="6"></path>
+  </g>
+  <!-- Cat tree -->
+  <g filter="url(#co-cut)">
+    <path d="M1236 330H1268V690H1236ZM1322 466H1354V690H1322Z" fill="#cda063"></path>
+    <path
+      d="M1184 302H1320L1300 348H1206ZM1284 450H1396V476H1284ZM1188 678H1402V706H1188Z"
+      fill="#8d86a6"
+    ></path>
+  </g>
+  <path d="M1236 350H1268V676H1236ZM1322 480H1354V676H1322Z" fill="url(#co-rib)"></path>
+  <g class="prop hangs" data-prop="dangly ball">
+    <path d="M1300 346V398" stroke="#1c1210" stroke-width="3"></path>
+    <g filter="url(#co-cut)">
+      <circle cx="1300" cy="406" r="14" fill="#c74b35"></circle>
+    </g>
+  </g>
+
+  <!-- Rug -->
+  <g filter="url(#co-cut)">
+    <ellipse cx="800" cy="788" rx="430" ry="82" fill="#f3ead6"></ellipse>
+  </g>
+  <ellipse cx="800" cy="788" rx="390" ry="70" fill="#5d83a6"></ellipse>
+  <ellipse
+    cx="800"
+    cy="788"
+    rx="326"
+    ry="54"
+    fill="none"
+    stroke="#f3ead6"
+    stroke-width="9"
+    stroke-dasharray="26 15"
+  ></ellipse>
+  <ellipse cx="800" cy="788" rx="236" ry="36" fill="#c74b35"></ellipse>
+
+  <!-- The torn corner, and the piece that falls from behind the picture -->
+  <g class="prop" data-prop="torn corner" data-until="truthIntro" filter="url(#co-shadow)">
+    <path d="M776 806L822 800L838 812L828 822L834 834L812 836L800 844L780 838Z" fill="#fffaf0"></path>
+    <path d="M788 816H818M788 826H810" stroke="#8d8577" stroke-width="3"></path>
+  </g>
+  <g class="piece" data-until="truthIntro" filter="url(#co-shadow)">
+    <path
+      d="M884 762L960 756L966 780L956 796L970 818L962 836L936 830L910 842L886 832L892 806L880 786Z"
+      fill="#fffaf0"
+    ></path>
+    <path d="M932 774L904 812H946M932 774V828" stroke="#c74b35" stroke-width="9" fill="none"></path>
+  </g>
+
+  <!-- Box: Marble's throne -->
+  <g class="follows-box">
+    <g class="prop" data-prop="cardboard box">
+      <g filter="url(#co-cut)">
+        <path d="M110 716L72 758L108 780ZM366 716L404 756L368 780Z" fill="#a9713b"></path>
+        <path d="M108 716H368L372 862H112Z" fill="#c4935a"></path>
+      </g>
+      <path d="M110 718H366L340 748H138Z" fill="#4a2f2a"></path>
+      <path d="M224 748H258V860H224Z" fill="#e3cfa0" opacity="0.85"></path>
+      <path d="M112 750H370V860H114Z" fill="url(#co-rib)" opacity="0.6"></path>
+    </g>
+  </g>
+
+  <!-- Part Four: the whole page, in three soggy pieces that get mended -->
+  <g data-when="truthIntro" style="display:none">
+    <g class="prop" data-prop="the page">
+      <g filter="url(#co-shadow)" fill="#fffaf0">
+        <path d="M712 760L782 754L778 790L786 816L780 846L704 840L710 800Z"></path>
+        <path d="M792 752L864 756L858 792L868 820L860 848L790 846L796 812L788 786Z"></path>
+        <path d="M876 756L946 762L950 806L944 842L870 848L878 818L868 790Z"></path>
+      </g>
+      <path
+        d="M752 774L722 814H768M752 774V834M914 774L884 814H930M914 774V834M828 776Q850 778 848 804Q846 832 826 832Q806 830 808 804Q808 778 828 776Z"
+        stroke="#c74b35"
+        stroke-width="9"
+        fill="none"
+      ></path>
+      <g data-until="dry" fill="#9fc3cf" opacity="0.6">
+        <ellipse cx="742" cy="832" rx="26" ry="9"></ellipse>
+        <ellipse cx="838" cy="768" rx="20" ry="7"></ellipse>
+        <ellipse cx="920" cy="834" rx="22" ry="8"></ellipse>
+      </g>
+      <path
+        data-until="flat"
+        d="M716 790L740 780L752 800L776 792M800 830L820 818L840 836M884 772L904 786L930 776"
+        stroke="#bdb19a"
+        stroke-width="4"
+        fill="none"
+      ></path>
+      <path
+        data-when="stuck"
+        d="M764 776L808 770L810 786L766 792ZM848 812L892 818L890 834L846 828ZM850 768L890 764L892 780L852 784Z"
+        fill="#e8d38a"
+        opacity="0.85"
+      ></path>
+      <path
+        data-when="bites"
+        d="M712 760q-2 7 5 9q-6 5 0 10M946 822q-8 2-6 9q-8 0-8 9"
+        stroke="#7a4a2a"
+        stroke-width="5"
+        fill="none"
+      ></path>
+    </g>
+  </g>
+  <g data-when="bookDown" data-item="book" style="display:none">
+    <g filter="url(#co-cut)">
+      <path d="M256 772L392 756L414 822L276 842Z" fill="#35608f"></path>
+      <path d="M276 842L414 822L416 834L280 856Z" fill="#fbf6ea"></path>
+    </g>
+    <path d="M300 790L366 782" stroke="#e8c15f" stroke-width="7"></path>
+  </g>
+  <path
+    data-when="dry"
+    d="M1070 390L690 770L960 856L1170 390Z"
+    fill="#fff2b8"
+    opacity="0.3"
+    style="display:none;mix-blend-mode:screen"
+  ></path>
+
+  <!-- After Gary's visit -->
+  <g data-when="cerealDown" data-item="cereal" style="display:none">
+    <g filter="url(#co-cut)">
+      <path d="M1440 752L1546 740L1556 822L1450 836Z" fill="#e8c15f"></path>
+      <path d="M1440 752L1466 749L1476 833L1450 836Z" fill="#c74b35"></path>
+      <circle cx="1514" cy="788" r="21" fill="#fbf6ea"></circle>
+    </g>
+    <path
+      d="M1420 800v.1M1396 822v.1M1408 780v.1M1372 806v.1M1384 840v.1M1350 826v.1M1430 838v.1"
+      stroke="#e39a5f"
+      stroke-width="17"
+      stroke-linecap="round"
+    ></path>
+  </g>
+
+  <!-- Night: everything but the cats goes blue away from the lamp -->
+  <g class="night-only">
+    <rect width="1600" height="900" fill="url(#co-night)" style="mix-blend-mode:multiply"></rect>
+    <circle cx="1118" cy="350" r="250" fill="url(#co-glow)" style="mix-blend-mode:screen"></circle>
+    <g class="prop" data-prop="lamp">
+      <path d="M1086 304H1152L1180 388H1058Z" fill="#ffd27a" filter="url(#co-cut)"></path>
+      <path d="M1080 330L1160 330M1070 360L1172 360" stroke="#fff6dc" stroke-width="6"></path>
+    </g>
+    <circle cx="896" cy="196" r="34" fill="#fbf3d6" filter="url(#co-cut)"></circle>
+    <g fill="#f4e6b4">
+      <path d="M742 150l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4zM792 206l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3zM862 146l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"></path>
+      <path d="M720 292h9v13h-9zM735 312h9v13h-9zM802 274h9v13h-9zM862 316h9v13h-9zM942 296h9v13h-9z"></path>
+    </g>
+  </g>
+
+  <slot />
+
+  <rect
+    width="1600"
+    height="900"
+    pointer-events="none"
+    filter="url(#co-paper)"
+    opacity="0.5"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style>
+  :global(:root:not([data-time="night"])) .night-only {
+    display: none;
+  }
+  /* Scene changes, switched by data-* on the room */
+  .follows-box {
+    transition: transform 1.6s steps(11);
+  }
+  [data-box="moved"] .follows-box {
+    transform: translateX(900px);
+  }
+  [data-piece="found"] .peek,
+  .piece {
+    display: none;
+  }
+  [data-piece="found"] .piece {
+    display: inline;
+  }
+  [data-piece="found"].falling .piece {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: co-flutter 2.4s steps(20);
+  }
+  @keyframes co-flutter {
+    0% {
+      transform: translate(250px, -570px) rotate(0deg);
+    }
+    25% {
+      transform: translate(90px, -440px) rotate(-35deg);
+    }
+    50% {
+      transform: translate(200px, -290px) rotate(30deg);
+    }
+    75% {
+      transform: translate(-60px, -140px) rotate(-28deg);
+    }
+  }
+  .door-leaf {
+    transform-origin: 80px 0;
+    transition: transform 2s steps(10);
+  }
+  [data-door="open"] .door-leaf {
+    transform: scaleX(0.24);
+  }
+  .vacuum-light {
+    animation: co-pulse 1.4s steps(4) infinite alternate;
+  }
+  @keyframes co-pulse {
+    to {
+      opacity: 0.25;
+    }
+  }
+</style>

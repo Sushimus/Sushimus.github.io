@@ -1,0 +1,37 @@
+---
+/** Brew and Marble, standing where they stand in the living room. In a world, they dress up. */
+import brew from "../brew-cutout.webp";
+import marble from "../marble-cutout.webp";
+import Costume from "./Costume.astro";
+const { shadow, world, foil } = Astro.props;
+---
+
+<g filter={`url(#${shadow})`}>
+  <g class="rock" style="transform-origin:616px 864px">
+    <image href={brew.src} x="462" y="532" width="308" height="332" />
+    {world && <Costume cat="Brew" {world} {foil} />}
+  </g>
+</g>
+<g filter={`url(#${shadow})`}>
+  <g class="rock later" style="transform-origin:1047px 862px">
+    <image href={marble.src} x="850" y="640" width="394" height="222" />
+    {world && <Costume cat="Marble" {world} {foil} />}
+  </g>
+</g>
+
+<style>
+  .rock {
+    animation: rock 2.4s steps(3, jump-none) infinite alternate;
+  }
+  .later {
+    animation-delay: -1.1s;
+  }
+  @keyframes rock {
+    from {
+      transform: rotate(-1.4deg);
+    }
+    to {
+      transform: rotate(1.6deg);
+    }
+  }
+</style>

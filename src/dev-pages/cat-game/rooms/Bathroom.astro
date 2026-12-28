@@ -1,0 +1,196 @@
+---
+/** The bathroom: Doris in her web, the Admiral in the bath, and a towel worth a nap. */
+import Door from "./Door.astro";
+import Room from "./Room.astro";
+const cut = "url(#bathroom-cut)";
+---
+
+<Room
+  name="bathroom"
+  wall="#bcdfe0"
+  accent="#a3cfd2"
+  pattern="tiles"
+  floor="#7f8fa6"
+  boards="#66758c"
+  glow={[420, 120]}
+>
+  <Door room="bathroom" x={50} colour="#8fb7c4" dark="#7aa3b1" beyond="#2f6b62" />
+
+  <!-- Window -->
+  <g filter={cut}>
+    <circle cx="1290" cy="190" r="96" fill="#fbf6ea"></circle>
+  </g>
+  <circle cx="1290" cy="190" r="76" fill="#cfe6ee"></circle>
+  <g class="night-only">
+    <circle cx="1290" cy="190" r="76" fill="#34457f"></circle>
+    <circle cx="1312" cy="172" r="24" fill="#fbf3d6"></circle>
+  </g>
+  <path d="M1290 114V266M1214 190H1366" stroke="#fbf6ea" stroke-width="12"></path>
+
+  <!-- Mirror and sink -->
+  <g class="prop" data-prop="mirror">
+    <g filter={cut}>
+      <rect x="336" y="134" width="170" height="202" rx="80" fill="#e8c15f"></rect>
+      <rect x="352" y="150" width="138" height="170" rx="66" fill="#e4f1f2"></rect>
+    </g>
+    <path d="M380 270L450 190M404 288L462 222" stroke="#fff" stroke-width="10"></path>
+  </g>
+  <g class="prop" data-prop="bathroom sink">
+    <g filter={cut}>
+      <path d="M398 510H456V660H398Z" fill="#f3ead6"></path>
+      <path d="M322 440H532Q526 520 468 524H386Q328 520 322 440Z" fill="#fbf6ea"></path>
+    </g>
+    <path d="M428 440V408Q428 392 446 392H462V404" stroke="#9fb0b0" stroke-width="14" fill="none"></path>
+  </g>
+  <g filter={cut}>
+    <path d="M528 414H612V428H528Z" fill="#a9713b"></path>
+  </g>
+
+  <!-- Toothbrush: stuck in the web until Doris has her string -->
+  <g class="prop" data-prop="toothbrush" data-item="batteries">
+    <g filter={cut}>
+      <path d="M556 414V338H580V414Z" fill="#c74b35"></path>
+      <path d="M562 338V304H574V338Z" fill="#fbf6ea"></path>
+    </g>
+    <path d="M562 302H586V322H574" fill="#5d83a6"></path>
+    <circle cx="568" cy="366" r="6" fill="#fbf6ea"></circle>
+  </g>
+  <g data-until="stringGiven" stroke="#ffffff" stroke-width="3" fill="none">
+    <path d="M620 250L556 306L590 402M556 306L540 380M586 322L640 270"></path>
+  </g>
+
+  <!-- Doris and her web -->
+  <g stroke="#ffffff" stroke-width="4" fill="none">
+    <path d="M620 40V280M530 90L712 230M530 230L712 90M516 160H726"></path>
+    <path d="M620 110L584 132L574 160L584 188L620 206L658 188L668 160L658 132ZM620 74L560 112L542 160L560 208L620 246L682 208L700 160L682 112Z"></path>
+  </g>
+  <path
+    data-when="stringGiven"
+    d="M620 246C600 300 660 330 618 372C590 400 640 420 610 440"
+    stroke="#a9713b"
+    stroke-width="8"
+    fill="none"
+  ></path>
+  <g data-speaker="Doris">
+    <path
+      d="M604 150L570 130L562 152M604 164L566 170L558 190M640 150L674 130L682 152M640 164L678 170L686 190M608 140L590 112M636 140L654 112M610 176L596 206M634 176L648 206"
+      stroke="#2a2130"
+      stroke-width="7"
+      fill="none"
+    ></path>
+    <g filter={cut}>
+      <ellipse cx="622" cy="170" rx="28" ry="25" fill="#4b3b5c"></ellipse>
+      <circle cx="622" cy="142" r="20" fill="#5f4c74"></circle>
+    </g>
+    <path d="M612 138v.1M632 138v.1" stroke="#fff" stroke-width="13" stroke-linecap="round"></path>
+    <path d="M612 139v.1M632 139v.1" stroke="#1c1210" stroke-width="6" stroke-linecap="round"></path>
+    <path d="M600 126Q622 104 644 126L640 114Q622 98 604 114Z" fill="#c74b35"></path>
+  </g>
+
+  <!-- Radiator and towel -->
+  <g class="prop" data-prop="radiator">
+    <g filter={cut}>
+      <path d="M604 560H792V646H604Z" fill="#f3ead6"></path>
+      <path d="M792 616H812V636H792Z" fill="#c74b35"></path>
+    </g>
+    <path
+      d="M628 566V640M656 566V640M684 566V640M712 566V640M740 566V640M768 566V640"
+      stroke="#cbbfa5"
+      stroke-width="10"
+    ></path>
+  </g>
+  <g class="prop" data-prop="towel">
+    <path d="M596 392H814" stroke="#a9713b" stroke-width="12"></path>
+    <g filter={cut}>
+      <path d="M624 388H786L790 540H620Z" fill="#e39a5f"></path>
+    </g>
+    <path d="M622 500H789M622 516H789" stroke="#fbf6ea" stroke-width="7"></path>
+  </g>
+  <path
+    class="heat"
+    data-when="warm"
+    d="M650 372q-12-16 0-32t0-32M704 372q-12-16 0-32t0-32M758 372q-12-16 0-32t0-32"
+    stroke="#f08a3c"
+    stroke-width="8"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+
+  <!-- Toilet -->
+  <g class="prop" data-prop="toilet" filter={cut}>
+    <path d="M880 420H1000V520H880Z" fill="#fbf6ea"></path>
+    <path d="M866 520H1016Q1010 590 966 600L976 660H904L914 600Q872 590 866 520Z" fill="#f3ead6"></path>
+    <path d="M860 512H1022V528H860Z" fill="#a9713b"></path>
+  </g>
+
+  <!-- The bath, and the Admiral -->
+  <path d="M1500 480V330Q1500 300 1470 300H1440V322" stroke="#9fb0b0" stroke-width="16" fill="none"></path>
+  <g data-speaker="Admiral">
+    <g filter={cut}>
+      <path
+        d="M1206 520C1190 470 1176 500 1168 474M1236 520L1226 480M1350 520L1360 480M1376 520C1392 470 1404 500 1412 474"
+        stroke="#4f9a6a"
+        stroke-width="22"
+        fill="none"
+        stroke-linecap="round"
+      ></path>
+      <path d="M1218 510Q1204 372 1292 366Q1380 372 1366 510Z" fill="#5fb878"></path>
+    </g>
+    <circle cx="1268" cy="430" r="17" fill="#fff"></circle>
+    <circle cx="1318" cy="430" r="17" fill="#fff"></circle>
+    <circle cx="1272" cy="432" r="8" fill="#1c1210"></circle>
+    <circle cx="1314" cy="432" r="8" fill="#1c1210"></circle>
+    <path d="M1250 406L1286 414M1336 406L1300 414" stroke="#2f6b45" stroke-width="7"></path>
+    <path d="M1270 470Q1292 460 1316 470" stroke="#2f6b45" stroke-width="7" fill="none"></path>
+    <g data-until="sockGiven" filter={cut}>
+      <path d="M1244 384L1236 350Q1292 326 1348 350L1340 384Q1292 366 1244 384Z" fill="#274b8f"></path>
+      <circle cx="1292" cy="356" r="9" fill="#e8c15f"></circle>
+    </g>
+    <g data-when="sockGiven" filter={cut}>
+      <path d="M1256 388V310H1310V346L1356 366Q1362 398 1326 396L1256 392Z" fill="#7bbf5a"></path>
+      <path d="M1254 304H1312V322H1254Z" fill="#fbf6ea"></path>
+    </g>
+  </g>
+  <g class="prop" data-prop="bathtub">
+    <g filter={cut}>
+      <path d="M1100 640L1088 672H1116L1128 640ZM1500 640L1514 672H1540L1530 640Z" fill="#e8c15f"></path>
+      <path d="M1066 496H1562Q1556 646 1480 650H1150Q1074 646 1066 496Z" fill="#fbf6ea"></path>
+      <path d="M1056 484H1572V508H1056Z" fill="#f3ead6"></path>
+    </g>
+  </g>
+  <g class="prop" data-prop="bath plug" data-item="plug">
+    <path
+      d="M1520 420Q1540 446 1522 470"
+      stroke="#7d8b8a"
+      stroke-width="6"
+      stroke-dasharray="8 4"
+      fill="none"
+    ></path>
+    <path d="M1500 466H1546L1538 492H1508Z" fill="#c9d6d6" stroke="#5d6b6b" stroke-width="4"></path>
+  </g>
+  <g filter={cut}>
+    <ellipse cx="1290" cy="800" rx="220" ry="44" fill="#c74b35"></ellipse>
+  </g>
+  <ellipse
+    cx="1290"
+    cy="800"
+    rx="184"
+    ry="31"
+    fill="none"
+    stroke="#f3ead6"
+    stroke-width="7"
+    stroke-dasharray="20 12"
+  ></ellipse>
+</Room>
+
+<style>
+  .heat {
+    animation: heat 1.4s steps(4) infinite alternate;
+  }
+  @keyframes heat {
+    from {
+      transform: translateY(8px);
+      opacity: 0.4;
+    }
+  }
+</style>

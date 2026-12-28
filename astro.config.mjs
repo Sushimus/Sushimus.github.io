@@ -24,6 +24,22 @@ const devOnlyPages = {
         pattern: "/brew/cropper",
         entrypoint: "./src/dev-pages/brew-cropper.astro",
       });
+      injectRoute({
+        pattern: "/cat-game",
+        entrypoint: "./src/dev-pages/cat-game/index.astro",
+      });
+      injectRoute({
+        pattern: "/cat-game/worlds",
+        entrypoint: "./src/dev-pages/cat-game/worlds/index.astro",
+      });
+      injectRoute({
+        pattern: "/cat-game/sounds",
+        entrypoint: "./src/dev-pages/cat-game/sound-looks/index.astro",
+      });
+      injectRoute({
+        pattern: "/cat-game/styles",
+        entrypoint: "./src/dev-pages/cat-game-styles/index.astro",
+      });
     },
     // Runs only under `npm run dev`: the local helper that saves Brew cropper crops.
     "astro:server:setup": ({ server }) => {

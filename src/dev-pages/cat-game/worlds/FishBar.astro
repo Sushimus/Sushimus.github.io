@@ -1,0 +1,130 @@
+---
+/** The kitchen, as Smell City's one good bar. */
+import CityScene from "./CityScene.astro";
+import Folk from "./Folk.astro";
+const id = "fishbar";
+const cut = `url(#${id}-cut)`;
+---
+
+<CityScene name={id} indoors>
+  <!-- Sign, shelves and the Captain on his plaque -->
+  <path d="M600 40V90M960 40V90" stroke="#1b1a1d" stroke-width="7"></path>
+  <g filter={cut}>
+    <path d="M560 84H1000V186H560Z" fill="#232226"></path>
+    <path d="M430 230H640V246H430ZM910 230H1100V246H910Z" fill="#232226"></path>
+    <path
+      d="M446 230V170H470V230ZM484 230V150H512V230ZM526 230V178H552V230ZM580 230V200H610V230ZM926 230V196H956V230ZM970 230V160H996V230ZM1012 230V180H1040V230ZM1054 230V150H1080V230Z"
+      fill="#a9a59c"
+    ></path>
+  </g>
+  <text class="paper-text" x="780" y="156" font-size="46">
+    THE FISH BAR
+  </text>
+  <g data-speaker="Captain Cod">
+    <g filter={cut}>
+      <ellipse cx="770" cy="362" rx="116" ry="100" fill="#38373b"></ellipse>
+      <ellipse cx="770" cy="362" rx="96" ry="80" fill="#77746f"></ellipse>
+      <path d="M680 366Q748 286 830 350L880 306V424L830 384Q748 442 680 366Z" fill="#eeeae0"></path>
+      <path d="M700 326L716 270L770 252L806 290L800 326Q750 300 700 326Z" fill="#232226"></path>
+      <path d="M690 334Q750 304 812 334L806 346Q750 320 694 346Z" fill="#d6d1c5"></path>
+    </g>
+    <path d="M722 356v.1" stroke="#232226" stroke-width="16" stroke-linecap="round"></path>
+    <path
+      d="M690 384Q714 392 730 382M776 340Q792 362 776 392"
+      stroke="#4b4a4c"
+      stroke-width="6"
+      fill="none"
+    ></path>
+  </g>
+
+  <!-- The bar -->
+  <g class="prop" data-prop="counter">
+    <g filter={cut}>
+      <path d="M436 498H1104V660H436Z" fill={`url(#${id}-ink)`}></path>
+      <path d="M416 468H1124V502H416Z" fill="#bcb8ad"></path>
+    </g>
+    <path
+      d="M520 506V654M620 506V654M720 506V654M820 506V654M920 506V654M1020 506V654"
+      stroke="#38373b"
+      stroke-width="8"
+    ></path>
+    <path
+      d="M640 462v.1M664 464v.1M652 456v.1M690 463v.1"
+      stroke="#f08a3c"
+      stroke-width="9"
+      stroke-linecap="round"
+    ></path>
+  </g>
+  <path
+    class="drifts"
+    d="M660 450C630 400 690 380 640 330"
+    stroke="#f08a3c"
+    stroke-width="9"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+  <g class="prop" data-prop="glasses" filter={cut} fill="#eeeae0" opacity="0.9">
+    <path d="M444 400H474L468 468H450ZM508 396H538L532 468H514Z"></path>
+    <path d="M476 406H506L500 468H482Z" data-item="glass"></path>
+    <path d="M540 408H568L562 468H546Z"></path>
+  </g>
+  <g class="prop" data-prop="oil can" data-item="oil" data-until="gateOpen">
+    <g filter={cut}>
+      <path d="M992 404H1056V468H992ZM1056 420L1088 384L1080 378L1048 408Z" fill="#a9a59c"></path>
+      <path d="M1000 404L1012 384H1036L1048 404Z" fill="#77746f"></path>
+    </g>
+    <path d="M1006 438Q1022 420 1036 436L1046 428V448L1036 440Q1022 454 1006 438Z" fill="#232226"></path>
+  </g>
+  <g filter={cut} fill="#77746f">
+    <path d="M560 600H620V616H598V700H582V616H560ZM960 600H1020V616H998V700H982V616H960Z"></path>
+  </g>
+
+  <!-- The singer -->
+  <path d="M1300 0L1130 720H1500Z" fill="#fffef5" opacity="0.22"></path>
+  <g class="prop" data-prop="piano">
+    <g filter={cut}>
+      <path d="M1196 560H1510Q1530 600 1510 640H1196Z" fill="#1b1a1d"></path>
+      <path d="M1186 622H1524V650H1186Z" fill="#f4f0e4"></path>
+      <path d="M1210 650H1236V716H1210ZM1476 650H1502V716H1476Z" fill="#1b1a1d"></path>
+    </g>
+    <path
+      d="M1212 622V640M1236 622V640M1276 622V640M1300 622V640M1324 622V640M1364 622V640M1388 622V640M1428 622V640M1452 622V640M1476 622V640"
+      stroke="#1b1a1d"
+      stroke-width="12"
+    ></path>
+  </g>
+  <Folk who="plant" speaker="Fernando" at={[1290, 562]} size={1.35} {id} grey>
+    <path
+      data-when="watered"
+      d="M58 -58L92 -100M92 -100v.1"
+      stroke="#eeeae0"
+      stroke-width="5"
+      fill="none"
+    ></path>
+  </Folk>
+  <path d="M1404 562V400L1380 386" stroke="#a9a59c" stroke-width="8" fill="none"></path>
+  <circle cx="1374" cy="384" r="16" fill="#d6d1c5"></circle>
+  <g class="drifts" data-when="watered" fill="#f4f0e4" style="display:none">
+    <path d="M1460 300a16 12 0 1 1-.1 0ZM1472 306V240L1504 250V262L1480 254V306ZM1160 260a16 12 0 1 1-.1 0ZM1172 266V200L1204 210V222L1180 214V266Z"></path>
+  </g>
+
+  <!-- Crates -->
+  <g class="prop" data-prop="fish crates">
+    <g filter={cut}>
+      <path d="M296 760H484V850H296Z" fill="#77746f"></path>
+      <path
+        d="M316 762Q346 716 382 744L402 726V772H316ZM400 764Q430 722 456 746L476 732V768Z"
+        fill="#d6d1c5"
+      ></path>
+    </g>
+    <path d="M296 792H484M296 822H484" stroke="#38373b" stroke-width="6"></path>
+  </g>
+  <path
+    class="drifts"
+    d="M390 716C350 670 440 650 396 600"
+    stroke="#6fb4d6"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  ></path>
+</CityScene>

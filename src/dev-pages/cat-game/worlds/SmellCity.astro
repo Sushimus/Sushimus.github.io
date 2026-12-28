@@ -1,0 +1,433 @@
+---
+/**
+ * Brew's imagination: the living room as a rainy newsprint city. Everything is grey except smells.
+ * Each group stands exactly where its real counterpart stands in LivingRoom.astro.
+ */
+import CityDefs from "./CityDefs.astro";
+import Folk from "./Folk.astro";
+import WorldCats from "./WorldCats.astro";
+
+/** In the game the cats and the box are placed by the game itself, and the story changes the scenery. */
+const { game = false } = Astro.props;
+const pop = (order: number) => `--order:${order}`;
+/** Office windows, floor by floor, on the bookshelf's shelves: x, width, height, lit. */
+const floors = [
+  {
+    y: 318,
+    windows: [
+      [352, 26, 84, 1],
+      [384, 20, 72, 0],
+      [408, 26, 94, 0],
+      [440, 20, 70, 1],
+      [466, 28, 84, 0],
+      [502, 34, 80, 1],
+    ],
+  },
+  {
+    y: 436,
+    windows: [
+      [352, 28, 82, 0],
+      [386, 20, 70, 1],
+      [412, 24, 88, 0],
+    ],
+  },
+  {
+    y: 552,
+    windows: [
+      [352, 24, 78, 0],
+      [382, 24, 90, 1],
+      [412, 20, 74, 0],
+      [438, 28, 86, 1],
+      [474, 26, 78, 0],
+      [508, 26, 70, 0],
+    ],
+  },
+];
+/** Smells are the only colour in the city. */
+const smells = [
+  {
+    name: "page",
+    colour: "#f08a3c",
+    path: "M812 800C910 730 690 660 800 590S1052 550 1040 440S1050 290 1132 240",
+  },
+  { name: "treats", colour: "#ef6f9c", path: "M446 108C500 60 540 120 600 74S720 60 780 30" },
+  {
+    name: "cheese",
+    colour: "#f2cf45",
+    path: "M1446 476C1400 430 1424 380 1412 320S1424 220 1408 150S1440 60 1416 16",
+  },
+  {
+    name: "under the sofa",
+    colour: "#5fb878",
+    path: "M700 652C650 640 620 700 570 676S500 640 460 690S360 690 300 660",
+  },
+];
+---
+
+<svg
+  class="city"
+  data-room={game ? "square" : undefined}
+  data-box={game ? "moved" : undefined}
+  style={game ? "display:none" : undefined}
+  viewBox="0 0 1600 900"
+  role="img"
+  aria-label="Smell City: the living room as a rainy newspaper city"
+>
+  <defs>
+    <CityDefs id="sc" />
+  </defs>
+
+  <!-- Sky, moon and the far skyline -->
+  <rect width="1600" height="900" fill="url(#sc-sky)"></rect>
+  <rect width="1600" height="460" fill="url(#sc-dots)" opacity="0.7"></rect>
+  <circle cx="842" cy="228" r="96" fill="#eeeae0" filter="url(#sc-cut)"></circle>
+  <g filter="url(#sc-cut)">
+    <path
+      d="M0 660V120H70V80H150V130H330V70H400V40H520V90H590V320H680V280H730V340H800V300H850V352H900V268H950V320H1000V360H1050V80H1210V40H1290V140H1400V100H1600V660Z"
+      fill="#6a686b"
+    ></path>
+  </g>
+  <path
+    d="M1070 110H1090V130H1070ZM1070 150H1090V170H1070ZM1226 70H1246V92H1226ZM1226 170H1246V192H1226ZM18 150H36V170H18ZM300 160H318V180H300Z"
+    fill="#a9a59c"
+  ></path>
+
+  <!-- The window's curtains: two leaning towers either side of the moon -->
+  <g class="pop" style={pop(1)}>
+    <g filter="url(#sc-cut)">
+      <path d="M600 72L722 86C726 200 700 310 662 440L596 440Z" fill="url(#sc-ink)"></path>
+      <path d="M1060 72L940 84C936 200 966 310 1002 440L1064 440Z" fill="url(#sc-ink)"></path>
+    </g>
+    <path
+      d="M622 116h16v20h-16zM662 118h16v20h-16zM624 176h16v20h-16zM664 236h16v20h-16zM622 296h16v20h-16zM990 116h16v20h-16zM1026 176h16v20h-16zM988 236h16v20h-16zM1028 296h16v20h-16z"
+      fill="#eeeae0"
+    ></path>
+  </g>
+
+  <!-- Street -->
+  <g filter="url(#sc-cut)">
+    <path d="M-20 652H1620V920H-20Z" fill="url(#sc-cobbles)"></path>
+  </g>
+
+  <!-- Door: the way to Hall Street -->
+  <g class="pop" style={pop(3)}>
+    <g filter="url(#sc-cut)">
+      <path d="M40 654V230Q50 140 170 138Q292 140 300 230V654Z" fill="url(#sc-news)"></path>
+      <path d="M84 654V280Q90 206 172 204Q256 206 260 280V654Z" fill="#141316"></path>
+    </g>
+    <path
+      data-until="gateOpen"
+      d="M110 654V240M140 654V214M172 654V206M204 654V214M234 654V240M84 380H260M84 520H260"
+      stroke="#77746f"
+      stroke-width="8"
+    ></path>
+    <g filter="url(#sc-cut)">
+      <path d="M70 146H274V194H70Z" fill="#2b2a2e"></path>
+    </g>
+    <text x="172" y="181" font-size="32">
+      HALL ST.
+    </text>
+  </g>
+
+  <!-- Bookshelf: office tower -->
+  <g class="pop" style={pop(4)}>
+    <g filter="url(#sc-cut)">
+      <path d="M330 656V204H564V656Z" fill="url(#sc-ink)"></path>
+    </g>
+    <g filter="url(#sc-cut)">
+      {floors.map(({ y, windows }) =>
+        windows.map(([x, w, h, lit]) => (
+          <rect x={x} y={y - h} width={w} height={h} fill={lit ? "#f4f0e4" : "#232226"} />
+        )),
+      )}
+      <path d="M358 640V580H440V640ZM454 640V580H536V640Z" fill="#a9a59c"></path>
+    </g>
+    <path d="M330 318H564V330H330ZM330 436H564V448H330ZM330 552H564V564H330Z" fill="#d6d1c5"></path>
+    <path
+      d="M358 596H440M358 610H440M358 624H440M454 596H536M454 610H536M454 624H536"
+      stroke="#4b4a4c"
+      stroke-width="4"
+    ></path>
+    <g filter="url(#sc-cut)">
+      <path d="M462 436V404H518V436Z" fill="#a9a59c"></path>
+      <path
+        d="M488 404C462 392 452 372 454 352C476 360 486 376 490 392C490 372 504 348 526 344C530 368 516 392 494 404Z"
+        fill="#232226"
+      ></path>
+    </g>
+    <path d="M396 206V170M488 206V170M396 200L488 172" stroke="#232226" stroke-width="7"></path>
+    <g filter="url(#sc-cut)">
+      <path d="M364 106H520V176H364Z" fill="#eeeae0"></path>
+    </g>
+    <text class="dark" x="442" y="153" font-size="32">
+      TREATS
+    </text>
+  </g>
+
+  <!-- Fish picture: a sign on a bracket -->
+  <g class="pop" style={pop(6)}>
+    <path d="M1078 108H1210M1104 108V130M1176 108V130" stroke="#1b1a1d" stroke-width="8"></path>
+    <g filter="url(#sc-cut)" transform="rotate(4 1140 180)">
+      <path d="M1084 122H1194V246H1084Z" fill="#232226"></path>
+      <path d="M1102 168Q1132 134 1160 166L1182 148V190L1160 172Q1132 202 1102 168Z" fill="#eeeae0"></path>
+    </g>
+    <text x="1138" y="234" font-size="27" transform="rotate(4 1140 180)">
+      FISH
+    </text>
+  </g>
+
+  <!-- Sofa: the docks -->
+  <g class="pop" style={pop(5)}>
+    <path d="M746 446V410M854 446V410" stroke="#1b1a1d" stroke-width="8"></path>
+    <g filter="url(#sc-cut)">
+      <path d="M722 366H878V424H722Z" fill="#232226"></path>
+    </g>
+    <text x="800" y="407" font-size="34">
+      DOCKS
+    </text>
+    <g filter="url(#sc-cut)">
+      <path d="M632 616V446H1048V616Z" fill="#77746f"></path>
+    </g>
+    <path
+      d="M652 446V612M680 446V612M708 446V612M736 446V612M764 446V612M792 446V612M820 446V612M848 446V612M876 446V612M904 446V612M1032 446V612"
+      stroke="#5f5d5b"
+      stroke-width="7"
+    ></path>
+    <g filter="url(#sc-cut)">
+      <path d="M644 552H836V620H640ZM844 552H1038L1040 620H846Z" fill="#4b4a4c"></path>
+      <path d="M692 486L776 470L790 554L704 566Z" fill="#d6d1c5"></path>
+      <path d="M922 432L1010 436L1004 590L916 584Z" fill="url(#sc-news)"></path>
+    </g>
+    <path d="M700 492L782 548M768 476L712 560" stroke="#77746f" stroke-width="7"></path>
+    <text class="dark" x="964" y="482" font-size="22">
+      EXTRA!
+    </text>
+    <path d="M936 498H992V548H936Z" fill="#77746f"></path>
+    <g filter="url(#sc-cut)">
+      <path d="M626 612H1054V694H626Z" fill="#131216"></path>
+    </g>
+    <path
+      class="ripple"
+      d="M660 636H730M770 648H860M900 634H980M690 672H780M840 676H930M960 664H1010"
+      stroke="#77746f"
+      stroke-width="5"
+    ></path>
+    <g filter="url(#sc-cut)">
+      <path d="M604 508H664V694H608ZM1016 508H1076L1072 694H1014Z" fill="#a9a59c"></path>
+    </g>
+    <path
+      d="M606 548H664M607 588H664M608 628H663M1016 548H1074M1015 588H1073M1015 628H1072"
+      stroke="#5f5d5b"
+      stroke-width="6"
+    ></path>
+  </g>
+
+  <!-- Cat tree: water towers over the railway -->
+  <g class="pop" style={pop(7)}>
+    <g filter="url(#sc-cut)">
+      <path d="M1236 340H1268V700H1236ZM1322 466H1354V700H1322Z" fill="#232226"></path>
+      <path d="M1192 306V232L1252 186L1312 232V306Z" fill="url(#sc-news)"></path>
+      <path d="M1292 452V404L1340 372L1388 404V452Z" fill="#a9a59c"></path>
+      <path
+        d="M1184 302H1320L1300 348H1206ZM1284 450H1396V476H1284ZM1188 678H1402V706H1188Z"
+        fill="#38373b"
+      ></path>
+    </g>
+    <path d="M1252 362L1338 440M1252 500L1338 600M1338 500L1252 600" stroke="#232226" stroke-width="7"></path>
+    <path d="M1300 346V390" stroke="#141316" stroke-width="4"></path>
+    <g filter="url(#sc-cut)">
+      <path d="M1284 388H1316V424H1284Z" fill="#141316"></path>
+    </g>
+    <circle cx="1300" cy="406" r="10" fill="#fffef5"></circle>
+  </g>
+
+  <!-- Lamp: lighthouse -->
+  <g class="pop" style={pop(8)}>
+    <g filter="url(#sc-cut)">
+      <path d="M1094 388H1144L1160 664H1078Z" fill="#eeeae0"></path>
+      <path d="M1091 440H1147L1150 490H1088ZM1085 545H1153L1156 595H1082Z" fill="#38373b"></path>
+      <path d="M1080 386H1158V398H1080ZM1090 322H1148V386H1090Z" fill="#232226"></path>
+      <path d="M1074 326L1119 278L1164 326Z" fill="#38373b"></path>
+    </g>
+    <path d="M1100 334H1138V380H1100Z" fill="#fffef5"></path>
+  </g>
+  <path class="beam" data-until="beam" d="M1119 346L280 180V520L1119 366Z" fill="url(#sc-beam)"></path>
+  {game && (
+    <>
+      <!-- What the story changes -->
+      <path data-when="beam" d="M1119 340L620 470V700L1119 372Z" fill="url(#sc-beam)" />
+      <path data-when="dry" d="M1119 340L700 760L960 850L1119 372Z" fill="#fff2b8" opacity="0.35" />
+      <path
+        data-when="cableGiven"
+        d="M500 250Q640 330 790 372M500 250Q800 180 1080 124M500 250Q360 200 172 150"
+        stroke="#eeeae0"
+        stroke-width="5"
+        fill="none"
+      />
+      <Folk who="spider" speaker="Doris" at={[500, 304]} size={0.8} id="sc" grey>
+        <path
+          d="M-26 -52A26 26 0 0 1 26 -52M-28 -52v14M28 -52v14"
+          stroke="#eeeae0"
+          stroke-width="7"
+          fill="none"
+        />
+      </Folk>
+      <Folk who="pigeon" speaker="Gary" at={[964, 436]} size={0.62} id="sc" grey>
+        <path d="M0 -122L70 -126L64 -146Q34 -164 8 -144Z" fill="#232226" stroke="#eeeae0" stroke-width="4" />
+      </Folk>
+      <g class="prop" data-prop="rain barrel">
+        <g filter="url(#sc-cut)">
+          <path d="M262 712H358Q372 780 354 848H266Q248 780 262 712Z" fill="#77746f" />
+          <ellipse cx="310" cy="714" rx="49" ry="14" fill="#d6d1c5" />
+        </g>
+        <path d="M256 746H364M256 814H364" stroke="#232226" stroke-width="8" />
+      </g>
+    </>
+  )}
+
+  <!-- Fridge: bank vault -->
+  <g class="pop" style={pop(9)}>
+    <g filter="url(#sc-cut)">
+      <path d="M1446 236V130H1528V236Z" fill="#77746f"></path>
+      <path d="M1404 238L1590 232L1596 664L1408 660Z" fill="#bcb8ad"></path>
+      <path d="M1396 262L1500 206L1604 258V276H1396Z" fill="#eeeae0"></path>
+    </g>
+    <text x="1487" y="172" font-size="22">
+      SUGAR
+    </text>
+    <text x="1487" y="196" font-size="22">
+      &amp; LIES
+    </text>
+    <text class="dark" x="1512" y="324" font-size="44">
+      BANK
+    </text>
+    <path d="M1406 384L1594 380" stroke="#4b4a4c" stroke-width="8"></path>
+    <g filter="url(#sc-cut)">
+      <circle cx="1500" cy="532" r="88" fill="#77746f"></circle>
+      <circle cx="1500" cy="532" r="60" fill="#d6d1c5"></circle>
+    </g>
+    <path
+      d="M1500 486V578M1454 532H1546M1468 500L1532 564M1532 500L1468 564"
+      stroke="#38373b"
+      stroke-width="8"
+    ></path>
+    <circle cx="1500" cy="532" r="16" fill="#38373b"></circle>
+    <g filter="url(#sc-cut)">
+      <path d="M1528 402L1580 398L1584 452L1532 456Z" fill="#f4f0e4"></path>
+    </g>
+  </g>
+
+  <!-- Rug: the town square -->
+  <g filter="url(#sc-cut)">
+    <ellipse cx="800" cy="788" rx="430" ry="82" fill="#8d8a86"></ellipse>
+  </g>
+  <ellipse cx="800" cy="788" rx="390" ry="70" fill="#3f3e42"></ellipse>
+  <ellipse
+    cx="800"
+    cy="788"
+    rx="326"
+    ry="54"
+    fill="none"
+    stroke="#eeeae0"
+    stroke-width="9"
+    stroke-dasharray="26 15"
+  ></ellipse>
+  <ellipse cx="800" cy="788" rx="236" ry="36" fill="url(#sc-news)"></ellipse>
+  <g filter="url(#sc-shadow)">
+    <path d="M776 806L822 800L838 812L828 822L834 834L812 836L800 844L780 838Z" fill="#ffffff"></path>
+  </g>
+
+  <!-- Box: the police station -->
+  <g class="follows-box">
+    <g class="pop" style={pop(2)}>
+      <g filter="url(#sc-cut)">
+        <path d="M92 720L240 664L388 720Z" fill="#77746f"></path>
+        <path d="M108 716H368L372 862H112Z" fill="#a9a59c"></path>
+        <path d="M212 862V782Q240 756 270 782V862Z" fill="#232226"></path>
+        <path d="M132 780H190V828H132ZM292 780H350V828H292Z" fill="#f4f0e4"></path>
+        <path d="M118 722H362V762H118Z" fill="#232226"></path>
+      </g>
+      <path d="M151 780V828M171 780V828M311 780V828M331 780V828" stroke="#232226" stroke-width="5"></path>
+      <text x="240" y="753" font-size="32">
+        POLICE
+      </text>
+      <circle cx="198" cy="800" r="9" fill="#fffef5"></circle>
+      <circle cx="284" cy="800" r="9" fill="#fffef5"></circle>
+    </g>
+  </g>
+
+  <!-- Smells: the only colour in town -->
+  <g fill="none" stroke-linecap="round">
+    {smells.map(({ colour, path }, i) => (
+      <g class="smell" style={`--order:${i}`}>
+        <path d={path} stroke={colour} stroke-width="26" opacity="0.35" />
+        <path d={path} stroke={colour} stroke-width="12" filter="url(#sc-shadow)" />
+      </g>
+    ))}
+  </g>
+
+  {!game && (
+    <g class="photo">
+      <WorldCats shadow="sc-shadow" world="city" />
+    </g>
+  )}
+
+  <rect class="rain" x="-150" y="-200" width="1900" height="1300" fill="url(#sc-rain)"></rect>
+  <rect
+    width="1600"
+    height="900"
+    filter="url(#sc-paper)"
+    opacity="0.5"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style>
+  text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    text-anchor: middle;
+    fill: #f4f0e4;
+  }
+  .dark {
+    fill: #232226;
+  }
+  /* The cats become newspaper photographs of themselves */
+  .photo {
+    filter: grayscale(1) contrast(1.15);
+  }
+  .rain {
+    animation: rain 0.7s steps(7) infinite;
+  }
+  @keyframes rain {
+    to {
+      transform: translate(-48px, 200px);
+    }
+  }
+  .beam {
+    transform-origin: 1119px 356px;
+    animation: sweep 7s steps(24) infinite alternate;
+  }
+  @keyframes sweep {
+    from {
+      transform: rotate(-9deg);
+    }
+    to {
+      transform: rotate(12deg);
+    }
+  }
+  .ripple {
+    animation: drift 1.6s steps(4) infinite alternate;
+  }
+  .smell {
+    animation: drift 2.2s calc(var(--order) * -0.7s) steps(5) infinite alternate;
+  }
+  @keyframes drift {
+    from {
+      transform: translate(-9px, 5px);
+    }
+    to {
+      transform: translate(9px, -5px);
+    }
+  }
+</style>

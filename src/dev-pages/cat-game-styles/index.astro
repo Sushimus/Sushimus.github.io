@@ -1,0 +1,204 @@
+---
+/**
+ * Dev-only: the same mock apartment room drawn in four art styles, to pick a look for the
+ * Brew & Marble game. Nothing here is a real game yet. Open /cat-game/styles while `npm run dev`
+ * is running; add ?style=pixel, storybook, ink or collage to jump to one.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CollageRoom from "./CollageRoom.astro";
+import InkRoom from "./InkRoom.astro";
+import PixelRoom from "./PixelRoom.astro";
+import StorybookRoom from "./StorybookRoom.astro";
+
+const styles = [
+  { id: "pixel", label: "Pixel art" },
+  { id: "storybook", label: "Storybook" },
+  { id: "ink", label: "Wobbly ink" },
+  { id: "collage", label: "Photo cut-outs" },
+];
+---
+
+<BaseLayout title="Cat game: art styles" hidden>
+  <main class="viewer">
+    <nav aria-label="Art styles">
+      {styles.map((s, i) => (
+        <button class="button" type="button" data-pick={s.id}>
+          {i + 1}. {s.label}
+        </button>
+      ))}
+    </nav>
+    <div class="controls" hidden>
+      {[{ set: "time", options: { day: "Day", night: "Night" } }].map(({ set, options }) => (
+        <div role="group" aria-label={set}>
+          {Object.entries(options).map(([value, label]) => (
+            <button class="button" type="button" data-set={set} data-value={value}>
+              {label}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="stage">
+      <section data-style="pixel">
+        <PixelRoom />
+      </section>
+      <section data-style="storybook" hidden>
+        <StorybookRoom />
+      </section>
+      <section data-style="ink" hidden>
+        <InkRoom />
+      </section>
+      <section data-style="collage" hidden>
+        <CollageRoom />
+      </section>
+    </div>
+    <p class="caption" aria-live="polite" hidden>
+      Click a cat to choose it, then click something in the room.
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import { startCatRoom } from "./play";
+
+  const rooms = [...document.querySelectorAll<HTMLElement>("[data-style]")];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+  const stage = document.querySelector<HTMLElement>(".stage")!;
+
+  const controls = document.querySelector<HTMLElement>(".controls")!;
+  const caption = document.querySelector<HTMLElement>(".caption")!;
+  const switches = [...controls.querySelectorAll<HTMLButtonElement>("[data-set]")];
+
+  /** Day/night switch for the photo cut-out room. */
+  function setTime(time?: string) {
+    if (time) document.documentElement.dataset.time = time;
+    switches.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.value === document.documentElement.dataset.time)),
+    );
+  }
+  switches.forEach((b) => b.addEventListener("click", () => setTime(b.dataset.value)));
+  setTime();
+  startCatRoom(document.querySelector<SVGSVGElement>(".collage")!, caption);
+
+  function show(id: string) {
+    if (!rooms.some((r) => r.dataset.style === id)) return;
+    rooms.forEach((r) => (r.hidden = r.dataset.style !== id));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pick === id)));
+    controls.hidden = caption.hidden = id !== "collage";
+    history.replaceState(null, "", `?style=${id}`);
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.pick!)));
+  addEventListener("keydown", (e) => {
+    const button = buttons[Number(e.key) - 1];
+    if (button) show(button.dataset.pick!);
+  });
+  show(new URLSearchParams(location.search).get("style") ?? "collage");
+
+  // On a phone held upright the room is wider than the screen: start in the middle, near the cats.
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+
+  // Respect "reduce motion": freeze the SVG animations (the CSS ones are handled below).
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("svg").forEach((s) => s.pauseAnimations());
+  }
+</script>
+
+<style>
+  /* Astro's own floating toolbar covers the bottom of the room. */
+  :global(astro-dev-toolbar) {
+    display: none;
+  }
+
+  .viewer {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #17131a;
+  }
+
+  nav,
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .controls {
+    gap: 8px 24px;
+    padding-top: 0;
+    font-size: 0.85rem;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  .controls [role="group"] {
+    display: flex;
+    gap: 4px;
+  }
+
+  .viewer .button[aria-pressed="true"] {
+    outline: 3px solid white;
+  }
+
+  /* What the cats say: a strip of paper under the room */
+  .caption {
+    align-self: center;
+    margin: 8px;
+    padding: 10px 18px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    font-weight: bold;
+    text-align: center;
+    rotate: -0.5deg;
+  }
+
+  .caption[hidden] {
+    display: none;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: auto hidden;
+    container-type: size;
+  }
+
+  section {
+    flex: none;
+    margin: auto;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+  }
+
+  section[hidden] {
+    display: none;
+  }
+
+  /* Upright phones: keep the room tall and let it slide sideways. */
+  @media (orientation: portrait) {
+    section {
+      width: calc(min(100cqh, 120cqw) * 16 / 9);
+    }
+  }
+
+  section :global(svg),
+  section :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    section :global(*) {
+      animation: none !important;
+    }
+  }
+</style>

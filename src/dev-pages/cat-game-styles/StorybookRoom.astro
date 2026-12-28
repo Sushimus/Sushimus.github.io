@@ -1,0 +1,569 @@
+---
+/** Storybook: soft shapes, no outlines, paper grain, warm late-afternoon light. */
+const books = [
+  {
+    y: 214,
+    items: [22, 16, 26, 18, 14, 24, 20],
+    hues: ["#b5533c", "#e0a458", "#3f6b63", "#d8c39a", "#7a4a5a", "#567d8c", "#c97b4a"],
+  },
+  { y: 330, items: [18, 26, 16, 22], hues: ["#567d8c", "#d8c39a", "#b5533c", "#3f6b63"] },
+  { y: 446, items: [24, 18, 20, 16, 26], hues: ["#e0a458", "#7a4a5a", "#567d8c", "#c97b4a", "#3f6b63"] },
+].map((row) => {
+  let x = 350;
+  return row.items.map((w, i) => {
+    const h = 70 + ((i * 37 + row.y) % 26);
+    const book = { x, y: row.y + 100 - h, w, h, fill: row.hues[i] };
+    x += w + 3;
+    return book;
+  });
+});
+---
+
+<svg viewBox="0 0 1600 900" role="img" aria-label="Storybook style: Brew and Marble in a warm apartment">
+  <defs>
+    <linearGradient id="sb-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5f8f86"></stop>
+      <stop offset="1" stop-color="#3d6a68"></stop>
+    </linearGradient>
+    <linearGradient id="sb-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b97a4d"></stop>
+      <stop offset="1" stop-color="#8d5436"></stop>
+    </linearGradient>
+    <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3a35c"></stop>
+      <stop offset="0.6" stop-color="#fbd38d"></stop>
+      <stop offset="1" stop-color="#fdeec4"></stop>
+    </linearGradient>
+    <linearGradient id="sb-sofa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9705a"></stop>
+      <stop offset="1" stop-color="#a8473d"></stop>
+    </linearGradient>
+    <linearGradient id="sb-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3a0" stop-opacity="0.55"></stop>
+      <stop offset="1" stop-color="#ffe3a0" stop-opacity="0.12"></stop>
+    </linearGradient>
+    <linearGradient id="sb-tabby" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b7059"></stop>
+      <stop offset="1" stop-color="#ae9072"></stop>
+    </linearGradient>
+    <radialGradient id="sb-lamp">
+      <stop offset="0" stop-color="#ffe6a8" stop-opacity="0.75"></stop>
+      <stop offset="1" stop-color="#ffe6a8" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="sb-vignette" cx="0.52" cy="0.55" r="0.72">
+      <stop offset="0.55" stop-color="#3a1d28" stop-opacity="0"></stop>
+      <stop offset="1" stop-color="#3a1d28" stop-opacity="0.5"></stop>
+    </radialGradient>
+    <pattern id="sb-leaf" width="110" height="110" patternUnits="userSpaceOnUse">
+      <g fill="#ffffff" opacity="0.07">
+        <path d="M25 40C10 25 20 8 25 2C32 10 42 25 25 40Z"></path>
+        <path d="M80 95C65 80 75 63 80 57C87 65 97 80 80 95Z"></path>
+      </g>
+    </pattern>
+    <filter id="sb-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="4"></feTurbulence>
+      <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.18  0.9 0.5 0 0 -0.52"></feColorMatrix>
+    </filter>
+    <filter id="sb-soft" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="9"></feGaussianBlur>
+    </filter>
+    <clipPath id="sb-window">
+      <rect x="662" y="122" width="336" height="276" rx="14"></rect>
+    </clipPath>
+    <clipPath id="sb-brew-body">
+      <path
+        id="sb-bb"
+        d="M52 150C60 104 130 92 190 98C250 96 292 108 296 156C300 206 274 226 236 224L112 226C62 228 40 198 52 150Z"
+      ></path>
+    </clipPath>
+    <clipPath id="sb-brew-head">
+      <path d="M226 84C226 44 256 28 292 28C330 28 360 46 360 84C360 122 330 142 293 142C256 142 226 122 226 84Z"></path>
+    </clipPath>
+    <clipPath id="sb-marble-body">
+      <path d="M96 112C60 142 40 196 42 240C44 278 72 288 122 288C176 288 206 278 206 238C206 192 188 142 156 112Z"></path>
+    </clipPath>
+    <clipPath id="sb-marble-head">
+      <path d="M56 76C56 38 88 24 124 24C160 24 192 38 192 76C192 112 162 132 124 132C86 132 56 112 56 76Z"></path>
+    </clipPath>
+  </defs>
+
+  <!-- Room -->
+  <rect width="1600" height="640" fill="url(#sb-wall)"></rect>
+  <rect width="1600" height="640" fill="url(#sb-leaf)"></rect>
+  <rect y="630" width="1600" height="270" fill="url(#sb-floor)"></rect>
+  <g stroke="#7a452c" stroke-opacity="0.35" stroke-width="3">
+    <path d="M0 686H1600M0 752H1600M0 830H1600"></path>
+    <path d="M180 640V686M520 640V686M1120 640V686M1460 640V686M340 686V752M1240 686V752M90 752V830M700 752V830M1420 752V830M420 830V900M1100 830V900"></path>
+  </g>
+  <rect y="612" width="1600" height="26" fill="#e9dcc0"></rect>
+  <rect y="632" width="1600" height="6" fill="#b9a583"></rect>
+
+  <!-- Door -->
+  <rect x="62" y="164" width="216" height="474" rx="10" fill="#e9dcc0"></rect>
+  <rect x="80" y="182" width="180" height="456" rx="6" fill="#c98a54"></rect>
+  <g fill="#b37443">
+    <rect x="102" y="206" width="136" height="170" rx="10"></rect>
+    <rect x="102" y="404" width="136" height="200" rx="10"></rect>
+  </g>
+  <circle cx="240" cy="402" r="10" fill="#f4cf7c"></circle>
+  <ellipse cx="172" cy="654" rx="120" ry="14" fill="#5d3c44" opacity="0.7"></ellipse>
+
+  <!-- Bookshelf, with the treat jar out of reach on top -->
+  <rect x="330" y="196" width="232" height="444" rx="10" fill="#7a4a35"></rect>
+  <g fill="#54302a">
+    <rect x="346" y="212" width="200" height="102" rx="4"></rect>
+    <rect x="346" y="328" width="200" height="102" rx="4"></rect>
+    <rect x="346" y="444" width="200" height="102" rx="4"></rect>
+    <rect x="346" y="560" width="200" height="66" rx="4"></rect>
+  </g>
+  {books.flat().map((b) => (
+    <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="3" fill={b.fill} />
+  ))}
+  <g>
+    <path d="M462 428C456 398 470 392 490 392C512 392 524 398 518 428Z" fill="#e3b98b"></path>
+    <path
+      d="M490 392C478 372 456 372 452 356C476 352 488 370 490 392C492 366 508 346 532 352C530 372 506 376 490 392Z"
+      fill="#7fa86f"
+    ></path>
+  </g>
+  <rect x="362" y="572" width="80" height="50" rx="8" fill="#c79a62"></rect>
+  <rect x="452" y="572" width="80" height="50" rx="8" fill="#c79a62"></rect>
+  <g>
+    <rect x="410" y="130" width="70" height="66" rx="14" fill="#f8f0da" opacity="0.85"></rect>
+    <path d="M412 160H478V182Q478 196 464 196H426Q412 196 412 182Z" fill="#c9824e"></path>
+    <rect x="404" y="116" width="82" height="20" rx="8" fill="#b5533c"></rect>
+    <path d="M430 174q12-12 24 0q-12 12-24 0m24 0l9-7v14z" fill="#fff3d6"></path>
+  </g>
+
+  <!-- Window -->
+  <rect x="640" y="100" width="380" height="320" rx="22" fill="#e9dcc0"></rect>
+  <g clip-path="url(#sb-window)">
+    <rect x="660" y="120" width="340" height="280" fill="url(#sb-sky)"></rect>
+    <circle cx="905" cy="235" r="44" fill="#fff6d8"></circle>
+    <g fill="#fff3d6" opacity="0.7">
+      <ellipse cx="740" cy="180" rx="58" ry="13"></ellipse>
+      <ellipse cx="778" cy="168" rx="36" ry="13"></ellipse>
+    </g>
+    <path
+      d="M650 340V290H700V262H748V312H782V240H826V300H880V276H930V322H970V286H1010V410H650Z"
+      fill="#d9825a"
+    ></path>
+    <path d="M650 410V350C700 316 740 350 780 344C840 322 900 356 1010 334V410Z" fill="#7d8f5c"></path>
+    <g fill="#fdeec4">
+      <rect x="712" y="276" width="9" height="12"></rect>
+      <rect x="728" y="276" width="9" height="12"></rect>
+      <rect x="794" y="254" width="9" height="12"></rect>
+      <rect x="808" y="274" width="9" height="12"></rect>
+      <rect x="896" y="292" width="9" height="12"></rect>
+    </g>
+  </g>
+  <path d="M830 118V402M660 262H1000" stroke="#e9dcc0" stroke-width="12"></path>
+  <g fill="#f0c98b">
+    <path d="M628 92H724C722 200 700 300 636 408H616Z"></path>
+    <path d="M1032 92H936C938 200 960 300 1024 408H1044Z"></path>
+  </g>
+  <path
+    d="M650 96C652 210 646 310 630 406M686 96C686 200 670 290 648 384M1010 96C1008 210 1014 310 1030 406M974 96C974 200 990 290 1012 384"
+    stroke="#d9a764"
+    stroke-width="5"
+    fill="none"
+  ></path>
+  <rect x="604" y="84" width="452" height="14" rx="7" fill="#7a4a35"></rect>
+
+  <!-- Picture frames -->
+  <g>
+    <rect x="1086" y="130" width="88" height="104" rx="6" fill="#7a4a35"></rect>
+    <rect x="1096" y="140" width="68" height="84" fill="#f4e3c1"></rect>
+    <path
+      d="M1110 210C1108 180 1118 172 1118 160L1127 170H1138L1147 160C1147 172 1156 182 1153 210Z"
+      fill="#5d3c44"
+    ></path>
+  </g>
+
+  <!-- Fridge with cereal on top -->
+  <rect x="1408" y="236" width="180" height="410" rx="24" fill="#f0e2c4"></rect>
+  <rect x="1552" y="236" width="36" height="410" rx="18" fill="#d6c3a0"></rect>
+  <path d="M1408 382H1588" stroke="#c4ae88" stroke-width="6"></path>
+  <rect x="1424" y="300" width="10" height="60" rx="5" fill="#a78f6d"></rect>
+  <rect x="1424" y="404" width="10" height="84" rx="5" fill="#a78f6d"></rect>
+  <g transform="rotate(-6 1500 430)">
+    <rect x="1466" y="410" width="64" height="76" fill="#fff8e6"></rect>
+    <path d="M1478 460q10-26 20-6q12-24 22 6" stroke="#d9705a" stroke-width="5" fill="none"></path>
+    <circle cx="1498" cy="414" r="6" fill="#567d8c"></circle>
+  </g>
+  <rect x="1452" y="140" width="66" height="96" rx="5" fill="#d9705a"></rect>
+  <circle cx="1485" cy="192" r="20" fill="#fdeec4"></circle>
+  <rect x="1462" y="152" width="46" height="12" rx="4" fill="#fdeec4"></rect>
+
+  <!-- Sofa -->
+  <ellipse cx="840" cy="676" rx="262" ry="18" fill="#4b2320" opacity="0.4" filter="url(#sb-soft)"></ellipse>
+  <g fill="#5d3427">
+    <rect x="630" y="640" width="20" height="38" rx="6"></rect>
+    <rect x="1026" y="640" width="20" height="38" rx="6"></rect>
+  </g>
+  <path
+    d="M632 600V480C632 442 660 430 700 430H976C1018 430 1046 442 1046 480V600Z"
+    fill="url(#sb-sofa)"
+  ></path>
+  <path d="M838 440V560" stroke="#a8473d" stroke-width="5"></path>
+  <rect x="640" y="548" width="196" height="66" rx="22" fill="#e58a70"></rect>
+  <rect x="842" y="548" width="196" height="66" rx="22" fill="#e58a70"></rect>
+  <rect x="604" y="506" width="60" height="146" rx="28" fill="#c65a49"></rect>
+  <rect x="1014" y="506" width="60" height="146" rx="28" fill="#c65a49"></rect>
+  <rect x="640" y="606" width="398" height="46" rx="10" fill="#b34f42"></rect>
+  <rect x="690" y="474" width="92" height="86" rx="20" fill="#f0c98b" transform="rotate(-10 736 517)"></rect>
+  <path d="M930 432C980 428 1010 436 1016 470L1004 580C984 596 950 594 926 582Z" fill="#567d8c"></path>
+  <path d="M928 470H1012M927 510H1010M926 550H1006" stroke="#f0e2c4" stroke-width="7" opacity="0.8"></path>
+
+  <!-- Lamp -->
+  <circle cx="1118" cy="356" r="170" fill="url(#sb-lamp)"></circle>
+  <rect x="1113" y="370" width="10" height="280" fill="#54302a"></rect>
+  <ellipse cx="1118" cy="654" rx="42" ry="10" fill="#54302a"></ellipse>
+  <path d="M1084 308H1152L1174 382H1062Z" fill="#fbd38d"></path>
+
+  <!-- Cat tree -->
+  <ellipse cx="1290" cy="694" rx="120" ry="16" fill="#4b2320" opacity="0.45" filter="url(#sb-soft)"></ellipse>
+  <g>
+    <rect x="1238" y="330" width="26" height="350" fill="#d8b98a"></rect>
+    <rect x="1322" y="466" width="26" height="214" fill="#d8b98a"></rect>
+    <path
+      d="M1238 350h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m58 0h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26m-26 14h26"
+      stroke="#b8935f"
+      stroke-width="4"
+    ></path>
+    <path d="M1190 306H1312C1312 336 1296 346 1252 346C1206 346 1190 336 1190 306Z" fill="#8fa39b"></path>
+    <ellipse cx="1251" cy="306" rx="61" ry="13" fill="#b7c6bd"></ellipse>
+    <rect x="1284" y="452" width="104" height="22" rx="11" fill="#8fa39b"></rect>
+    <rect x="1192" y="672" width="192" height="24" rx="12" fill="#8fa39b"></rect>
+    <path d="M1302 330V392" stroke="#fdeec4" stroke-width="3"></path>
+    <circle cx="1302" cy="398" r="11" fill="#d9705a"></circle>
+  </g>
+
+  <!-- Rug and sunlight -->
+  <ellipse cx="800" cy="786" rx="430" ry="84" fill="#5d3c44"></ellipse>
+  <ellipse cx="800" cy="782" rx="404" ry="74" fill="#e9c58c"></ellipse>
+  <ellipse cx="800" cy="782" rx="340" ry="58" fill="#c65a49"></ellipse>
+  <ellipse cx="800" cy="782" rx="250" ry="40" fill="#e9c58c"></ellipse>
+  <path d="M664 420H1000L1200 900H560Z" fill="url(#sb-beam)" style="mix-blend-mode:soft-light"></path>
+
+  <!-- Cardboard box -->
+  <ellipse cx="236" cy="858" rx="150" ry="14" fill="#4b2320" opacity="0.45" filter="url(#sb-soft)"></ellipse>
+  <path d="M112 716L80 756L112 772M364 716L398 754L364 772" fill="#c79a62"></path>
+  <rect x="112" y="716" width="252" height="142" rx="4" fill="#d9ae74"></rect>
+  <path d="M112 716H364L340 746H136Z" fill="#8a5c38"></path>
+  <rect x="222" y="746" width="32" height="112" fill="#ecd2a4"></rect>
+  <path d="M136 822q14-20 28 0q-14 20-28 0m28 0l12-9v18z" fill="#a87443"></path>
+
+  <!-- Brew -->
+  <g transform="translate(452 596)">
+    <ellipse
+      cx="180"
+      cy="262"
+      rx="150"
+      ry="13"
+      fill="#3a1d28"
+      opacity="0.45"
+      filter="url(#sb-soft)"
+    ></ellipse>
+    <g class="sb-tail">
+      <path
+        id="sb-bt"
+        d="M66 152C18 142 -8 88 22 46C40 22 74 28 66 58"
+        fill="none"
+        stroke="#8b7059"
+        stroke-width="27"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M66 152C18 142 -8 88 22 46C40 22 74 28 66 58"
+        fill="none"
+        stroke="#4f3b30"
+        stroke-width="27"
+        stroke-dasharray="10 17"
+        stroke-dashoffset="-14"
+      ></path>
+      <path
+        d="M50 34C64 34 69 44 66 58"
+        fill="none"
+        stroke="#4f3b30"
+        stroke-width="27"
+        stroke-linecap="round"
+      ></path>
+    </g>
+    <g fill="#75593f">
+      <path d="M124 200H156L152 254H128Z"></path>
+      <path d="M214 200H246L240 254H216Z"></path>
+    </g>
+    <path
+      d="M52 150C60 104 130 92 190 98C250 96 292 108 296 156C300 206 274 226 236 224L112 226C62 228 40 198 52 150Z"
+      fill="url(#sb-tabby)"
+    ></path>
+    <g clip-path="url(#sb-brew-body)">
+      <path
+        d="M96 92C84 124 86 160 100 184M130 90C118 124 122 156 134 178M164 90C154 122 158 152 168 172M198 90C190 120 194 148 202 168M66 118C58 140 60 166 70 186"
+        fill="none"
+        stroke="#4f3b30"
+        stroke-width="11"
+        stroke-linecap="round"
+      ></path>
+      <path d="M240 130C262 170 276 210 262 240H310V120Z" fill="#fff8ea"></path>
+    </g>
+    <path d="M56 176C58 214 74 222 78 258H112C112 232 126 214 120 180Z" fill="#a08367"></path>
+    <path
+      d="M62 196C78 202 98 202 118 196M72 222C84 227 100 227 114 222"
+      stroke="#4f3b30"
+      stroke-width="8"
+      fill="none"
+      stroke-linecap="round"
+    ></path>
+    <path d="M244 196C246 222 250 238 252 258H284C284 236 290 216 288 192Z" fill="#a08367"></path>
+    <path
+      d="M249 214C260 218 276 218 286 213M252 234C262 238 274 238 284 234"
+      stroke="#4f3b30"
+      stroke-width="7"
+      fill="none"
+      stroke-linecap="round"
+    ></path>
+    <g fill="#fff8ea">
+      <ellipse cx="98" cy="258" rx="23" ry="11"></ellipse>
+      <ellipse cx="271" cy="258" rx="23" ry="11"></ellipse>
+      <ellipse cx="144" cy="253" rx="16" ry="8"></ellipse>
+      <ellipse cx="232" cy="253" rx="16" ry="8"></ellipse>
+    </g>
+    <g class="sb-head">
+      <path
+        d="M232 70L230 6C232 0 238 0 242 4L284 36ZM354 70L358 6C356 0 350 0 346 4L302 36Z"
+        fill="#8b7059"
+      ></path>
+      <path d="M240 50L239 20L266 38ZM347 50L349 20L322 38Z" fill="#dba394"></path>
+      <path
+        d="M226 84C226 44 256 28 292 28C330 28 360 46 360 84C360 122 330 142 293 142C256 142 226 122 226 84Z"
+        fill="#a08367"
+      ></path>
+      <g clip-path="url(#sb-brew-head)">
+        <path
+          d="M293 26V56M275 26L279 54M311 26L307 54M224 84L246 88M226 102L248 101M362 84L340 88M360 102L338 101"
+          stroke="#4f3b30"
+          stroke-width="7"
+          stroke-linecap="round"
+        ></path>
+        <path
+          d="M293 78C306 92 326 96 326 118C326 142 310 148 293 148C276 148 260 142 260 118C260 96 280 92 293 78Z"
+          fill="#fff8ea"
+        ></path>
+      </g>
+      <g class="sb-eyes">
+        <ellipse cx="264" cy="82" rx="14" ry="15" fill="#f3d27a"></ellipse>
+        <ellipse cx="322" cy="82" rx="14" ry="15" fill="#f3d27a"></ellipse>
+        <ellipse cx="266" cy="83" rx="8" ry="11" fill="#2d1c1c"></ellipse>
+        <ellipse cx="324" cy="83" rx="8" ry="11" fill="#2d1c1c"></ellipse>
+        <circle cx="269" cy="78" r="3.4" fill="#fff"></circle>
+        <circle cx="327" cy="78" r="3.4" fill="#fff"></circle>
+      </g>
+      <path
+        d="M284 100H302L293 109Z"
+        fill="#c9736a"
+        stroke="#c9736a"
+        stroke-width="4"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M293 110V116M293 116C288 124 279 123 276 119M293 116C298 124 307 123 310 119"
+        stroke="#6d4a40"
+        stroke-width="3"
+        fill="none"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M254 108L214 100M254 115L216 119M332 108L374 100M332 115L372 119"
+        stroke="#fff8ea"
+        stroke-width="2"
+        opacity="0.85"
+      ></path>
+    </g>
+  </g>
+
+  <!-- Marble -->
+  <g transform="translate(944 556)">
+    <ellipse
+      cx="128"
+      cy="286"
+      rx="128"
+      ry="13"
+      fill="#3a1d28"
+      opacity="0.45"
+      filter="url(#sb-soft)"
+    ></ellipse>
+    <g class="sb-tail sb-tail-b">
+      <path
+        d="M190 262C240 270 264 238 250 200"
+        fill="none"
+        stroke="#3a2a2c"
+        stroke-width="27"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M200 262C222 266 238 258 246 246"
+        fill="none"
+        stroke="#8a4a2c"
+        stroke-width="10"
+        stroke-linecap="round"
+      ></path>
+      <path d="M252 212L250 200" stroke="#fff8ea" stroke-width="27" stroke-linecap="round"></path>
+    </g>
+    <path
+      d="M96 112C60 142 40 196 42 240C44 278 72 288 122 288C176 288 206 278 206 238C206 192 188 142 156 112Z"
+      fill="#fff8ea"
+    ></path>
+    <g clip-path="url(#sb-marble-body)">
+      <path d="M140 100C160 150 150 190 184 200C214 206 220 150 190 110Z" fill="#33272b"></path>
+      <path
+        d="M170 210C150 236 160 268 184 276C210 280 222 230 206 204C196 196 182 198 170 210Z"
+        fill="#cc7434"
+      ></path>
+      <path d="M34 190C62 180 74 206 62 236C50 250 34 246 30 236Z" fill="#33272b"></path>
+    </g>
+    <path
+      d="M102 196C98 230 98 256 98 276M146 196C150 230 150 256 150 276"
+      stroke="#dccbb2"
+      stroke-width="4"
+      fill="none"
+      stroke-linecap="round"
+    ></path>
+    <path d="M122 214V274" stroke="#dccbb2" stroke-width="4" stroke-linecap="round"></path>
+    <ellipse cx="106" cy="280" rx="21" ry="11" fill="#fffdf6"></ellipse>
+    <ellipse cx="142" cy="280" rx="21" ry="11" fill="#fffdf6"></ellipse>
+    <g class="sb-head sb-head-b">
+      <path
+        d="M62 62L58 0C60 -6 66 -6 70 -2L114 32ZM186 62L190 0C188 -6 182 -6 178 -2L134 32Z"
+        fill="#33272b"
+      ></path>
+      <path d="M69 44L68 14L96 33ZM179 44L180 14L152 33Z" fill="#dba394"></path>
+      <path
+        d="M56 76C56 38 88 24 124 24C160 24 192 38 192 76C192 112 162 132 124 132C86 132 56 112 56 76Z"
+        fill="#fff8ea"
+      ></path>
+      <g clip-path="url(#sb-marble-head)">
+        <path d="M50 20H118C116 48 112 62 104 74C92 96 66 100 50 96Z" fill="#33272b"></path>
+        <path d="M50 78C66 70 90 78 98 88C92 106 70 112 52 104Z" fill="#cc7434"></path>
+        <path d="M200 20H132C136 46 140 62 150 76C162 92 184 92 200 90Z" fill="#33272b"></path>
+        <path d="M130 20C140 36 146 48 150 62C158 50 154 32 148 20Z" fill="#cc7434"></path>
+      </g>
+      <g class="sb-eyes sb-eyes-b">
+        <ellipse cx="94" cy="76" rx="14" ry="15" fill="#efc15c"></ellipse>
+        <ellipse cx="154" cy="76" rx="14" ry="15" fill="#efc15c"></ellipse>
+        <ellipse cx="92" cy="77" rx="8" ry="11" fill="#1f1416"></ellipse>
+        <ellipse cx="152" cy="77" rx="8" ry="11" fill="#1f1416"></ellipse>
+        <circle cx="95" cy="72" r="3.4" fill="#fff"></circle>
+        <circle cx="155" cy="72" r="3.4" fill="#fff"></circle>
+      </g>
+      <path
+        d="M113 93C120 88 134 88 138 94C142 104 132 108 124 104C116 106 110 100 113 93Z"
+        fill="#33272b"
+      ></path>
+      <path
+        d="M124 104V110M124 110C119 117 111 116 108 112M124 110C129 117 137 116 140 112"
+        stroke="#6d4a40"
+        stroke-width="3"
+        fill="none"
+        stroke-linecap="round"
+      ></path>
+      <ellipse cx="124" cy="124" rx="9" ry="5" fill="#33272b"></ellipse>
+      <path
+        d="M84 102L42 94M84 109L44 113M164 102L206 94M164 109L204 113"
+        stroke="#fffdf6"
+        stroke-width="2"
+        opacity="0.9"
+      ></path>
+    </g>
+  </g>
+
+  <!-- Drifting dust, vignette, paper grain -->
+  <g fill="#fff3c9" class="sb-dust">
+    <circle cx="700" cy="500" r="3"></circle>
+    <circle cx="780" cy="620" r="2.5"></circle>
+    <circle cx="890" cy="540" r="3"></circle>
+    <circle cx="960" cy="690" r="2.5"></circle>
+    <circle cx="840" cy="720" r="2"></circle>
+    <circle cx="740" cy="700" r="3"></circle>
+  </g>
+  <rect width="1600" height="900" fill="url(#sb-vignette)"></rect>
+  <rect
+    width="1600"
+    height="900"
+    filter="url(#sb-grain)"
+    opacity="0.38"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style>
+  .sb-tail {
+    transform-origin: 66px 152px;
+    animation: sb-sway 3.6s ease-in-out infinite alternate;
+  }
+  .sb-tail-b {
+    transform-origin: 190px 262px;
+    animation-duration: 2.7s;
+  }
+  .sb-head {
+    transform-origin: 292px 130px;
+    animation: sb-tilt 5s ease-in-out infinite alternate;
+  }
+  .sb-head-b {
+    transform-origin: 124px 126px;
+    animation-duration: 6.4s;
+    animation-direction: alternate-reverse;
+  }
+  .sb-eyes {
+    transform-origin: 292px 82px;
+    animation: sb-blink 4.7s infinite;
+  }
+  .sb-eyes-b {
+    transform-origin: 124px 76px;
+    animation-duration: 3.9s;
+  }
+  .sb-dust {
+    animation: sb-drift 9s ease-in-out infinite alternate;
+  }
+  @keyframes sb-sway {
+    from {
+      transform: rotate(-5deg);
+    }
+    to {
+      transform: rotate(8deg);
+    }
+  }
+  @keyframes sb-tilt {
+    0%,
+    40% {
+      transform: rotate(-1.5deg);
+    }
+    100% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes sb-blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.08);
+    }
+  }
+  @keyframes sb-drift {
+    from {
+      transform: translate(0, 0);
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.8;
+    }
+    to {
+      transform: translate(40px, -60px);
+      opacity: 0.2;
+    }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+/** What the smaller Smell City scenes share: grey sky, cobbles, rain, and the way back to the square. */
+import CityDefs from "./CityDefs.astro";
+
+interface Props {
+  /** The room's name in rules.ts, also used for its pattern ids. */
+  name: string;
+  indoors?: boolean;
+}
+const { name: id, indoors } = Astro.props;
+const cut = `url(#${id}-cut)`;
+---
+
+<svg viewBox="0 0 1600 900" data-room={id} aria-hidden="true" style="display:none">
+  <defs>
+    <CityDefs id={id} />
+  </defs>
+  <rect width="1600" height="900" fill={indoors ? "#5a585c" : `url(#${id}-sky)`}></rect>
+  <rect width="1600" height="660" fill={`url(#${id}-dots)`} opacity={indoors ? 0.35 : 0.7}></rect>
+  <slot name="behind" />
+  <g filter={cut}>
+    <path d="M-20 652H1620V920H-20Z" fill={indoors ? "#38373b" : `url(#${id}-cobbles)`}></path>
+  </g>
+  {indoors && (
+    <path
+      d="M-20 716H1620M-20 786H1620M-20 852H1620M240 658V716M820 658V716M1370 658V716M520 716V786M1130 716V786M160 786V852M900 786V852"
+      stroke="#232226"
+      stroke-width="5"
+    />
+  )}
+
+  <!-- The way back -->
+  <g filter={cut}>
+    <path d="M40 654V230Q50 150 155 148Q260 150 270 230V654Z" fill={`url(#${id}-news)`}></path>
+    <path d="M78 654V280Q84 206 156 204Q230 206 234 280V654Z" fill="#8d8a86"></path>
+    <path d="M78 654V470H120V400H160V500H196V440H234V654Z" fill="#4b4a4c"></path>
+    <path d="M56 156H256V200H56Z" fill="#2b2a2e"></path>
+  </g>
+  <circle cx="190" cy="290" r="24" fill="#eeeae0"></circle>
+  <path d="M92 500h12v16h-12zM132 430h12v16h-12zM206 470h12v16h-12z" fill="#f4f0e4"></path>
+  <text class="paper-text" x="156" y="190" font-size="32">
+    SQUARE
+  </text>
+
+  <slot />
+  {!indoors && <rect class="rain" x="-150" y="-200" width="1900" height="1300" fill={`url(#${id}-rain)`} />}
+  <rect
+    width="1600"
+    height="900"
+    filter={`url(#${id}-paper)`}
+    opacity="0.5"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style>
+  .rain {
+    animation: rain 0.7s steps(7) infinite;
+  }
+  @keyframes rain {
+    to {
+      transform: translate(-48px, 200px);
+    }
+  }
+</style>
+
+<style is:global>
+  /* Signs in the imagined worlds */
+  .paper-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    text-anchor: middle;
+    fill: #f4f0e4;
+  }
+  .paper-text.ink {
+    fill: #232226;
+  }
+  .paper-text.gold {
+    fill: #ffe27a;
+  }
+  /* Smells and other things that hang in the air */
+  .drifts {
+    animation: drifts 2.2s steps(5) infinite alternate;
+  }
+  @keyframes drifts {
+    from {
+      transform: translate(-9px, 5px);
+    }
+    to {
+      transform: translate(9px, -5px);
+    }
+  }
+</style>

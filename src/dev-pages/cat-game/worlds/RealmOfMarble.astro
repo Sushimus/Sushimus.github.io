@@ -1,0 +1,498 @@
+---
+/**
+ * Marble's imagination: the living room as a fairy-tale kingdom of gold foil, velvet, playing
+ * cards and gift wrap. Each group stands exactly where its real counterpart stands.
+ */
+import RealmDefs from "./RealmDefs.astro";
+import Folk from "./Folk.astro";
+import WorldCats from "./WorldCats.astro";
+import { crest } from "./things";
+
+/** In the game the cats and the box are placed by the game itself, and the story changes the scenery. */
+const { game = false } = Astro.props;
+const pop = (order: number) => `--order:${order}`;
+/** The castle's walls: a playing card per window, four rows of three. */
+const suits = ["♥", "♠", "♦", "♣"];
+const cards = Array.from({ length: 12 }, (_, i) => ({
+  x: 346 + (i % 3) * 68,
+  y: 212 + Math.floor(i / 3) * 110,
+  tilt: [-2, 1.5, 3, 2, -1.5, -3][i % 6],
+  suit: suits[i % 4],
+}));
+const waves = [0, 1, 2, 3].map((row) => ({
+  y: 704 + row * 44,
+  colour: ["#2f7f95", "#23708a", "#1b5f7c", "#154f6d"][row],
+}));
+---
+
+<svg
+  class="realm"
+  data-room={game ? "realm" : undefined}
+  data-box={game ? "moved" : undefined}
+  style={game ? "display:none" : undefined}
+  viewBox="0 0 1600 900"
+  role="img"
+  aria-label="The Realm of Marble: the living room as a fairy-tale kingdom"
+>
+  <defs>
+    <RealmDefs id="rm" />
+  </defs>
+
+  <!-- Sky: velvet and gift wrap -->
+  <rect width="1600" height="900" fill="url(#rm-sky)"></rect>
+  <rect width="1600" height="560" fill="url(#rm-stars)" opacity="0.6"></rect>
+  <g filter="url(#rm-cut)">
+    <path d="M-20 700V520Q120 430 260 520T560 500T900 520T1240 480T1620 540V700Z" fill="#6b3672"></path>
+  </g>
+  <g filter="url(#rm-cut)" fill="#ffe9dc">
+    <path d="M60 110Q70 76 104 84Q130 50 162 80Q200 74 204 112Z"></path>
+    <path d="M1240 96Q1250 60 1286 70Q1312 38 1344 66Q1384 62 1386 98Z"></path>
+  </g>
+
+  <!-- Window: the royal balcony, looking out at the moon -->
+  <g class="pop" style={pop(1)}>
+    <g filter="url(#rm-cut)">
+      <path d="M632 428V190Q650 84 832 78Q1012 84 1028 190V428Z" fill="url(#rm-foil)"></path>
+    </g>
+    <path d="M660 402V200Q676 112 832 106Q986 112 1000 200V402Z" fill="#24184a"></path>
+    <g filter="url(#rm-cut)">
+      <circle cx="900" cy="200" r="50" fill="#fff6d8"></circle>
+      <path d="M660 402V340Q730 290 800 336T1000 320V402Z" fill="#5b3a86"></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      <path d="M612 84L728 86C732 200 700 310 660 426L600 430Z" fill="#a3203f"></path>
+      <path d="M1048 82L934 84C930 200 966 310 1002 426L1060 430Z" fill="#a3203f"></path>
+      <path d="M592 66H1068V96H592Z" fill="url(#rm-foil)"></path>
+    </g>
+    <path
+      d="M646 96C650 200 636 320 622 420M688 96C692 180 676 270 650 390M1014 96C1010 200 1024 320 1040 420M974 96C970 180 986 270 1012 390"
+      stroke="#7c1230"
+      stroke-width="8"
+      fill="none"
+    ></path>
+  </g>
+
+  <!-- Land -->
+  <g filter="url(#rm-cut)">
+    <path d="M-20 640Q400 620 800 644T1620 636V760H-20Z" fill="#c98f5a"></path>
+  </g>
+
+  <!-- Door: the dragon's gate -->
+  <g class="pop" style={pop(3)}>
+    <g filter="url(#rm-cut)">
+      <path
+        d="M24 660L36 330L16 250L66 270L74 170L120 220L170 110L214 218L268 164L276 268L326 246L304 334L316 660Z"
+        fill="#3b2450"
+      ></path>
+      <path d="M84 654V320Q92 246 172 242Q254 246 260 320V654Z" fill="#8e1f33"></path>
+    </g>
+    <path d="M172 246V652" stroke="#4a0f1e" stroke-width="7"></path>
+    <path d="M86 390H258M86 540H258" stroke="url(#rm-foil)" stroke-width="16"></path>
+    <g filter="url(#rm-cut)">
+      <circle cx="150" cy="464" r="15" fill="url(#rm-foil)"></circle>
+      <circle cx="196" cy="464" r="15" fill="url(#rm-foil)"></circle>
+    </g>
+    <g class="eyes">
+      <path
+        d="M112 206Q132 184 156 210Q134 222 112 206ZM232 206Q212 184 188 210Q210 222 232 206Z"
+        fill="#ffb52e"
+      ></path>
+      <path d="M135 192V216M209 192V216" stroke="#1b0f22" stroke-width="7"></path>
+    </g>
+  </g>
+
+  <!-- Bookshelf: a castle of playing cards -->
+  <g class="pop" style={pop(4)}>
+    <g filter="url(#rm-cut)">
+      <path d="M322 204L352 106L382 204ZM514 204L544 106L574 204Z" fill="url(#rm-foil)"></path>
+      <path d="M352 108V66L394 80L352 94ZM544 108V66L586 80L544 94Z" fill="#d9415d"></path>
+      <path d="M328 656V204H568V656Z" fill="#a3203f"></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      {cards.map(({ x, y, tilt }) => (
+        <rect
+          x={x}
+          y={y}
+          width="64"
+          height="100"
+          rx="7"
+          fill="#fffaf0"
+          transform={`rotate(${tilt} ${x + 32} ${y + 50})`}
+        />
+      ))}
+    </g>
+    {cards.map(({ x, y, tilt, suit }) => (
+      <text
+        x={x + 32}
+        y={y + 66}
+        font-size="48"
+        fill={suit === "♥" || suit === "♦" ? "#c92a45" : "#2a2130"}
+        transform={`rotate(${tilt} ${x + 32} ${y + 50})`}
+      >
+        {suit}&#xFE0E;
+      </text>
+    ))}
+    <g filter="url(#rm-cut)">
+      <path d="M404 656V606Q446 556 490 606V656Z" fill="#3b2450"></path>
+      <path d="M466 436L460 402H520L514 436Z" fill="url(#rm-foil)"></path>
+      <path
+        d="M488 404C462 392 452 372 454 352C476 360 486 376 490 392C490 372 504 348 526 344C530 368 516 392 494 404Z"
+        fill="#3f8f5f"
+      ></path>
+      <circle cx="490" cy="354" r="17" fill="#d9415d"></circle>
+    </g>
+    <!-- Treat jar: the treasure chest -->
+    <g filter="url(#rm-cut)">
+      <circle cx="418" cy="146" r="14" fill="url(#rm-foil)"></circle>
+      <circle cx="446" cy="138" r="15" fill="url(#rm-foil)"></circle>
+      <circle cx="474" cy="146" r="14" fill="url(#rm-foil)"></circle>
+      <path d="M394 150H500V204H394Z" fill="#8a4b2a"></path>
+      <path d="M394 166H500V176H394ZM438 164H456V188H438Z" fill="url(#rm-foil)"></path>
+    </g>
+  </g>
+
+  <!-- Sofa: the tartan mountains, with a cave underneath -->
+  <g class="pop" style={pop(5)}>
+    <g filter="url(#rm-cut)">
+      <path d="M620 660L700 470L748 520L842 398L922 500L974 432L1064 660Z" fill="url(#rm-plaid)"></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      <path
+        d="M804 448L842 398L884 452L866 446L852 468L838 448L822 464ZM682 512L700 470L728 500L714 498L704 514L694 502ZM952 462L974 432L992 478L978 468L966 484Z"
+        fill="#fffaf0"
+      ></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      <path d="M584 690L634 520L690 610L744 480L812 622L1010 520L1096 690Z" fill="url(#rm-plaid)"></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      <path
+        d="M944 512Q962 500 984 512C976 560 1000 600 1012 676H916C930 610 950 560 944 512Z"
+        fill="#6fb4d6"
+      ></path>
+    </g>
+    <path
+      class="falls"
+      d="M956 520C960 580 942 620 938 668M966 516C968 580 966 620 966 668M976 520C974 580 988 620 992 668"
+      stroke="#f4feff"
+      stroke-width="6"
+      stroke-dasharray="54 14"
+      fill="none"
+    ></path>
+    <g filter="url(#rm-cut)">
+      <path d="M756 694Q770 604 836 612Q908 604 926 694Z" fill="#1b0f22"></path>
+    </g>
+    <path class="eyes" d="M812 642a9 9 0 1 0 .1 0M852 642a9 9 0 1 0 .1 0" fill="#ffd35c"></path>
+  </g>
+
+  <!-- Fish picture: a royal banner -->
+  <g class="pop" style={pop(6)}>
+    <path d="M1070 112H1212" stroke="url(#rm-foil)" stroke-width="14"></path>
+    <g filter="url(#rm-cut)">
+      <path d="M1086 116H1194V262L1140 226L1086 262Z" fill="#274b8f"></path>
+    </g>
+    <g filter="url(#rm-cut)">
+      <path
+        d="M1100 172Q1132 138 1160 168L1182 150V194L1160 176Q1132 206 1100 172Z"
+        fill="url(#rm-foil)"
+      ></path>
+    </g>
+    <path d="M1112 146l8-14l10 10l10-14l10 14l10-10l8 14z" fill="url(#rm-foil)"></path>
+  </g>
+
+  <!-- Lamp: the captured sun -->
+  {game && <rect data-when="sunFree" width="1600" height="700" fill="#ffd9a0" opacity="0.28" />}
+  <circle class="glow" cx="1119" cy="346" r="260" fill="url(#rm-glow)"></circle>
+  <g class="pop" style={pop(8)} data-speaker={game ? "The Sun" : undefined}>
+    <g filter="url(#rm-cut)">
+      <path d="M1112 400H1126V654H1112ZM1078 646H1162V664H1078Z" fill="url(#rm-foil)"></path>
+      <path
+        d="M1119 288L1130 312L1153 299L1152 326L1178 331L1160 351L1176 372L1150 376L1148 402L1126 389L1106 406L1097 382L1070 384L1081 360L1060 344L1085 332L1080 306L1106 313Z"
+        fill="#ff9d2e"
+      ></path>
+      <circle cx="1119" cy="347" r="33" fill="#ffe27a"></circle>
+    </g>
+    <path
+      data-until="sunFree"
+      d="M1108 342v.1M1130 342v.1M1106 358Q1119 350 1132 358"
+      stroke="#8a3b12"
+      stroke-width="7"
+      stroke-linecap="round"
+      fill="none"
+    ></path>
+    <path
+      data-when="sunFree"
+      style="display:none"
+      d="M1108 340v.1M1130 340v.1M1104 352Q1119 372 1134 352"
+      stroke="#8a3b12"
+      stroke-width="7"
+      stroke-linecap="round"
+      fill="none"
+    ></path>
+    <path
+      data-until="sunFree"
+      d="M1064 408V330Q1066 270 1119 268Q1172 270 1174 330V408ZM1092 408V280M1146 408V280M1119 268V408M1119 268V252"
+      stroke="#8a5a12"
+      stroke-width="6"
+      fill="none"
+    ></path>
+  </g>
+
+  <!-- Cat tree: the candy watchtowers -->
+  <g class="pop" style={pop(7)}>
+    <g filter="url(#rm-cut)">
+      <path d="M1234 340H1270V700H1234ZM1320 466H1356V700H1320Z" fill="url(#rm-stripe)"></path>
+      <path d="M1194 306L1252 196L1310 306ZM1294 452L1340 366L1386 452Z" fill="#2f8f8a"></path>
+      <path
+        d="M1184 302H1320L1300 348H1206ZM1284 450H1396V476H1284ZM1188 678H1402V706H1188Z"
+        fill="url(#rm-foil)"
+      ></path>
+      <path d="M1252 200V160L1292 174L1252 188Z" fill="#d9415d"></path>
+    </g>
+    <path d="M1300 346V388" stroke="#a86a12" stroke-width="5" stroke-dasharray="7 4"></path>
+    <g class="prop hangs" data-prop="ruby" data-item={game ? "ruby" : undefined}>
+      <g filter="url(#rm-cut)">
+        <path d="M1300 384L1322 402L1300 432L1278 402Z" fill="#e0244a"></path>
+      </g>
+      <path d="M1300 388L1310 402L1300 424L1290 402Z" fill="#ff8ca2"></path>
+    </g>
+  </g>
+  {game && (
+    <>
+      <!-- Everyone who lives here -->
+      <Folk who="pigeon" speaker="Sir Gary" at={[1240, 304]} size={0.78} id="rm">
+        <path d="M2 -92V-146Q34 -172 68 -146V-122H36V-92Z" fill="#c9d2e6" stroke="#6b7690" stroke-width="4" />
+        <path d="M30 -156Q0 -196 -30 -170Q-4 -170 16 -150Z" fill="#d9415d" />
+        <path data-until="sunFree" d="M34 -110H54" stroke="#1c1210" stroke-width="6" />
+      </Folk>
+      <g data-until="sealGary" filter="url(#rm-cut)">
+        <path d="M1284 278L1322 264V302H1284Z" fill="#fff4e6" />
+        <path d="M1284 286H1322V292H1284Z" fill="#d9415d" />
+      </g>
+      <g data-until="castleOpen" data-speaker="The Knave">
+        <g filter="url(#rm-cut)">
+          <rect x="396" y="520" width="100" height="136" rx="9" fill="#fffaf0" />
+          <path d="M420 552H472V596Q446 616 420 596Z" fill="#f0b48e" />
+          <path d="M412 556L420 534H472L480 556Z" fill="#274b8f" />
+          <path d="M410 656Q414 612 446 612Q478 612 482 656Z" fill="#d9415d" />
+        </g>
+        <path
+          d="M436 572v.1M458 572v.1M438 588Q447 594 456 588"
+          stroke="#2a2130"
+          stroke-width="6"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </g>
+      <g data-speaker="Baron Fernando">
+        <path d="M470 414v.1M506 414v.1" stroke="#fff" stroke-width="12" stroke-linecap="round" />
+        <path d="M471 415v.1M505 415v.1" stroke="#1c1210" stroke-width="6" stroke-linecap="round" />
+        <path
+          d="M474 428Q488 422 502 428M466 340L460 312L476 324L490 304L504 324L520 312L514 340Z"
+          fill="#ffd35c"
+          stroke="#8a5a12"
+          stroke-width="3"
+        />
+        <path
+          data-until="sealFernando"
+          d="M540 402H568V436H540Z"
+          fill="#fff4e6"
+          stroke="#d89a26"
+          stroke-width="5"
+        />
+        <path
+          data-until="sealFernando"
+          d="M554 430C544 420 548 410 558 408C562 418 560 424 554 430Z"
+          fill="#3f8f5f"
+        />
+      </g>
+      <path
+        data-until="castleOpen"
+        d="M444 332H536V438H444Z"
+        fill="#7c1230"
+        stroke="#d89a26"
+        stroke-width="6"
+      />
+      <g class="prop" data-prop="gift baskets" filter="url(#rm-cut)">
+        <path d="M344 596H384V654H344Z" fill="#d889b8" />
+        <path d="M390 604H426V654H390Z" fill="#ffd35c" />
+        <path
+          d="M352 596Q364 566 376 596M398 604Q408 578 418 604"
+          stroke="#fff4e6"
+          stroke-width="6"
+          fill="none"
+        />
+      </g>
+      <!-- Seals on the dragon's gate -->
+      <g filter="url(#rm-cut)" fill="#ffd35c">
+        <circle data-when="sealGary" cx="172" cy="330" r="24" />
+        <circle data-when="sealFernando" cx="172" cy="430" r="24" />
+        <circle data-when="sealAdmiral" cx="172" cy="590" r="24" />
+      </g>
+      <g data-when="dragonGate">
+        <path d="M92 654V324Q100 256 172 252Q246 256 252 324V654Z" fill="#160a1e" />
+        <path d="M130 654Q172 560 214 654Z" fill="#ff9d2e" opacity="0.6" />
+      </g>
+    </>
+  )}
+
+  <!-- Fridge: the ice palace -->
+  <g class="pop" style={pop(9)}>
+    <g filter="url(#rm-cut)">
+      <path d="M1444 240L1486 96L1528 240Z" fill="url(#rm-ice)"></path>
+      <path
+        d="M1398 664L1406 292L1436 214L1466 290L1500 170L1536 288L1566 208L1598 290L1604 664Z"
+        fill="url(#rm-ice)"
+      ></path>
+    </g>
+    <path
+      d="M1436 216L1440 660M1500 172L1504 660M1566 210L1562 660"
+      stroke="#ffffff"
+      stroke-width="6"
+      opacity="0.8"
+    ></path>
+    <path d="M1406 384L1600 380" stroke="#5a9fc4" stroke-width="8"></path>
+    <g filter="url(#rm-cut)">
+      <path d="M1452 664V560Q1500 492 1552 560V664Z" fill="#2e6f9e"></path>
+      <path
+        d="M1400 384l10 44l10-44l12 62l12-62l10 38l10-38zM1540 382l10 48l10-48l12 34l12-34z"
+        fill="#f4feff"
+      ></path>
+      <path d="M1474 414L1544 408L1550 486L1480 492Z" fill="#fff4e0"></path>
+      <circle cx="1514" cy="482" r="14" fill="#c92a45"></circle>
+    </g>
+    <path d="M1488 430L1532 426M1488 446L1534 442M1490 462L1524 459" stroke="#8a4b2a" stroke-width="4"></path>
+    <g filter="url(#rm-cut)">
+      <circle cx="1486" cy="92" r="18" fill="url(#rm-foil)"></circle>
+    </g>
+  </g>
+
+  <!-- Rug: the inland sea, with the rug's ring as foam -->
+  {waves.map(({ y, colour }, i) => (
+    <g class="wave" style={`--order:${i}`}>
+      <path d={crest(y)} fill={colour} filter="url(#rm-cut)" />
+    </g>
+  ))}
+  <g fill="none" stroke="#e8fbff" stroke-linecap="round">
+    <ellipse
+      cx="800"
+      cy="796"
+      rx="400"
+      ry="66"
+      stroke-width="7"
+      stroke-dasharray="50 26 18 26"
+      opacity="0.8"
+    ></ellipse>
+    <ellipse
+      cx="800"
+      cy="796"
+      rx="250"
+      ry="38"
+      stroke-width="6"
+      stroke-dasharray="34 22"
+      opacity="0.6"
+    ></ellipse>
+  </g>
+  <g filter="url(#rm-shadow)">
+    <path d="M776 806L822 800L838 812L828 822L834 834L812 836L800 844L780 838Z" fill="#fffaf0"></path>
+  </g>
+
+  <!-- Box: the royal ship -->
+  <g class="follows-box">
+    <g class="pop" style={pop(2)}>
+      <g class="bob">
+        <g filter="url(#rm-cut)">
+          <path d="M234 760V520H246V760Z" fill="#8a4b2a"></path>
+          <path d="M240 522L300 536L240 552Z" fill="url(#rm-foil)"></path>
+          <path
+            d="M128 572Q240 552 352 572Q336 640 356 716Q240 696 124 716Q146 640 128 572Z"
+            fill="#fff4e6"
+          ></path>
+        </g>
+        <path d="M206 658L198 610L222 630L240 600L258 630L282 610L274 658Z" fill="url(#rm-foil)"></path>
+        <g filter="url(#rm-cut)">
+          <path
+            d="M60 716L108 746H372L424 706L400 800Q372 868 320 872H160Q104 866 84 800Z"
+            fill="#c4935a"
+          ></path>
+          <path d="M72 748H412L406 768H78Z" fill="url(#rm-foil)"></path>
+          <path d="M224 770H258V868H224Z" fill="#e3cfa0"></path>
+        </g>
+        <g filter="url(#rm-cut)" fill="#3b2450">
+          <circle cx="146" cy="808" r="16"></circle>
+          <circle cx="196" cy="808" r="16"></circle>
+          <circle cx="288" cy="808" r="16"></circle>
+          <circle cx="338" cy="808" r="16"></circle>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  {!game && <WorldCats shadow="rm-shadow" world="realm" foil="url(#rm-foil)" />}
+
+  <!-- The cats wade: the last wave runs in front of their feet -->
+  <g class="wave" style="--order:5">
+    <path d={crest(848)} fill="#0f4260" filter="url(#rm-cut)"></path>
+  </g>
+  <rect
+    width="1600"
+    height="900"
+    filter="url(#rm-paper)"
+    opacity="0.5"
+    style="mix-blend-mode:multiply"
+  ></rect>
+</svg>
+
+<style>
+  text {
+    font-family: Georgia, "Times New Roman", serif;
+    text-anchor: middle;
+  }
+  .wave {
+    animation: swell 2.4s calc(var(--order) * -0.9s) steps(7) infinite alternate;
+  }
+  @keyframes swell {
+    from {
+      transform: translate(-26px, 4px);
+    }
+    to {
+      transform: translate(26px, -4px);
+    }
+  }
+  .bob {
+    transform-origin: 240px 870px;
+    animation: bob 2s steps(5) infinite alternate;
+  }
+  @keyframes bob {
+    from {
+      transform: rotate(-2.5deg);
+    }
+    to {
+      transform: rotate(2.5deg);
+    }
+  }
+  .falls {
+    animation: falls 0.6s steps(4) infinite;
+  }
+  @keyframes falls {
+    to {
+      stroke-dashoffset: -68;
+    }
+  }
+  .glow {
+    animation: glow 1.8s steps(5) infinite alternate;
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.6;
+    }
+  }
+  .eyes {
+    animation: blink 4s steps(1) infinite;
+  }
+  @keyframes blink {
+    94% {
+      opacity: 0;
+    }
+  }
+</style>

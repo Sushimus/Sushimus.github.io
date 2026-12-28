@@ -1,0 +1,387 @@
+---
+/**
+ * The layer above every room: the clickable areas, the two cats, and the bubbles that show what
+ * they are carrying. The rooms themselves are pictures only.
+ */
+import brew from "./brew-cutout.webp";
+import marble from "./marble-cutout.webp";
+import Icons from "./Icons.astro";
+import PaperFilters from "./PaperFilters.astro";
+import { spots } from "./script";
+import Costume from "./worlds/Costume.astro";
+import { crest } from "./worlds/things";
+
+/** Where each cat starts. `facing` is 1 for right, -1 for left; `mark` is its question mark. */
+const cats = [
+  {
+    name: "Brew" as const,
+    src: brew.src,
+    x: 462,
+    y: 532,
+    width: 308,
+    height: 332,
+    facing: 1,
+    mark: [690, 468],
+    bubble: "585 462",
+  },
+  {
+    name: "Marble" as const,
+    src: marble.src,
+    x: 850,
+    y: 640,
+    width: 394,
+    height: 222,
+    facing: -1,
+    mark: [930, 588],
+    bubble: "1012 592",
+  },
+];
+---
+
+<svg class="actors" viewBox="0 0 1600 900" role="group" aria-label="Brew and Marble's apartment">
+  <defs>
+    <PaperFilters id="ac" />
+    <linearGradient id="ac-foil" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe88f"></stop>
+      <stop offset="0.35" stop-color="#d89a26"></stop>
+      <stop offset="0.55" stop-color="#fff6c4"></stop>
+      <stop offset="1" stop-color="#c98519"></stop>
+    </linearGradient>
+  </defs>
+  <!-- Clickable areas: invisible until pointed at, then a dashed "cut here" line -->
+  {Object.entries(spots).map(([room, list]) =>
+    list.map(({ name, to, box: [x, y, width, height] }) => (
+      <rect
+        class:list={["spot", { "follows-box": name === "cardboard box", exit: to }]}
+        role="button"
+        tabindex="0"
+        aria-label={to ? `Go to: ${name}` : name}
+        data-room={room}
+        data-spot={name}
+        data-middle={x + width / 2}
+        {...{ x, y, width, height }}
+        rx="14"
+      />
+    )),
+  )}
+
+  <!-- The cats: each is one whole photo cut-out, moved like a puppet on a stick -->
+  {cats.map((cat) => {
+    const middle = cat.x + cat.width / 2;
+    const [markX, markY] = cat.mark;
+    return (
+      <g
+        class="cat"
+        role="button"
+        tabindex="0"
+        aria-label={cat.name}
+        data-cat={cat.name}
+        data-pose="idle"
+        data-middle={middle}
+        data-facing={cat.facing}
+        style={`--facing:${cat.facing};--mirror:${2 * (middle - markX)}px`}
+      >
+        <g class="move">
+          <ellipse class="ring" cx={middle} cy="846" rx={cat.width * 0.52} ry="24" />
+          <g class="turn" style={`transform-origin:${middle}px 0`}>
+            <g filter="url(#ac-shadow)">
+              <g class="rock" style={`transform-origin:${middle}px ${cat.y + cat.height}px`}>
+                <image href={cat.src} {...{ x: cat.x, y: cat.y, width: cat.width, height: cat.height }} />
+                <Costume cat={cat.name} world="city" />
+                <Costume cat={cat.name} world="realm" foil="url(#ac-foil)" />
+              </g>
+            </g>
+          </g>
+          <ellipse
+            class="hit"
+            cx={middle}
+            cy={cat.y + cat.height / 2}
+            rx={cat.width * 0.44}
+            ry={cat.height * 0.44}
+          />
+          <g class="carry" style={`transform-origin:${middle}px 0`}>
+            <g transform={`translate(${cat.bubble})`}>
+              <g filter="url(#ac-shadow)" fill="#f7f1e3">
+                <circle r="42" />
+                <circle cx="22" cy="54" r="9" />
+                <circle cx="32" cy="72" r="5" />
+              </g>
+              <Icons cat={cat.name} />
+            </g>
+          </g>
+          <g class="mark-side">
+            <g transform={`translate(${markX} ${markY})`}>
+              <g class="mark" filter="url(#ac-shadow)" fill="none" stroke-linecap="round">
+                <path
+                  d="M-17 -28C-17 -52 19 -52 19 -29C19 -12 0 -13 0 5M0 28V28.1"
+                  stroke="#f7f1e3"
+                  stroke-width="27"
+                />
+                <path
+                  d="M-17 -28C-17 -52 19 -52 19 -29C19 -12 0 -13 0 5M0 28V28.1"
+                  stroke="#c74b35"
+                  stroke-width="13"
+                />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    );
+  })}
+  <!-- In the Realm the cats wade: one wave runs in front of their feet -->
+  <path class="wave" d={crest(852)} fill="#0f4260"></path>
+</svg>
+
+<style>
+  /* Hats, crowns and newspaper grey, only in the world they belong to */
+  .actors:not([data-world="city"]) :global([data-costume="city"]),
+  .actors:not([data-world="realm"]) :global([data-costume="realm"]) {
+    display: none;
+  }
+  .actors[data-world="city"] .rock {
+    filter: grayscale(1) contrast(1.15);
+  }
+  .wave {
+    display: none;
+    pointer-events: none;
+  }
+  .actors[data-world="realm"][data-sea] .wave {
+    display: inline;
+  }
+  :global(:root[data-time="night"]) .cat {
+    filter: brightness(0.84) sepia(0.12);
+  }
+
+  /* The cursor shows what a click will do: look, or use Brew's nose or Marble's paw */
+  /* prettier-ignore */
+  .actors { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2252%22 viewBox=%220 0 52 52%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M31 31L45 45%22 stroke=%22%231c1210%22 stroke-width=%2215%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2214%22 stroke=%22%231c1210%22 stroke-width=%2211%22/%3E%3Cpath d=%22M31 31L45 45%22 stroke=%22%23f7f1e3%22 stroke-width=%2212%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2214%22 fill=%22%23bfe0e6%22 fill-opacity=%22.45%22 stroke=%22%23f7f1e3%22 stroke-width=%228%22/%3E%3Cpath d=%22M32 32L45 45%22 stroke=%22%23a9392a%22 stroke-width=%226%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2214%22 stroke=%22%234a3040%22 stroke-width=%223%22/%3E%3Cpath d=%22M12 19C12 15 15 12 19 12%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3C/g%3E%3C/svg%3E") 20 20, zoom-in; }
+  /* prettier-ignore */
+  .actors[data-held="Brew"] { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2252%22 viewBox=%220 0 52 52%22%3E%3Cg stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M7 4L18 12C23 10 29 10 34 12L45 4L46 22C49 38 39 47 26 47C13 47 3 38 6 22Z%22 fill=%22%238f7355%22 stroke=%22%231c1210%22 stroke-width=%228%22/%3E%3Cpath d=%22M7 4L18 12C23 10 29 10 34 12L45 4L46 22C49 38 39 47 26 47C13 47 3 38 6 22Z%22 fill=%22%238f7355%22 stroke=%22%23f7f1e3%22 stroke-width=%225%22/%3E%3Cpath d=%22M26 24C35 26 41 30 40 36C38 42 32 43 26 43C20 43 14 42 12 36C11 30 17 26 26 24Z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M18 19H34C35 26 30 30 26 31C22 30 17 26 18 19Z%22 fill=%22%23e58f86%22 stroke=%22%235a3a35%22 stroke-width=%222%22/%3E%3Cpath d=%22M26 31V35M26 35C24 39 20 39 18 37M26 35C28 39 32 39 34 37M21 13V17M26 12V17M31 13V17M10 26L15 27M42 26L37 27%22 stroke=%22%234a3528%22 stroke-width=%222.4%22 fill=%22none%22/%3E%3C/g%3E%3C/svg%3E") 26 26, pointer; }
+  /* prettier-ignore */
+  .actors[data-held="Marble"] { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2252%22 height=%2252%22 viewBox=%220 0 52 52%22%3E%3Cg stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 47V30C5 27 4 16 11 14C12 5 22 4 25 9C30 3 40 6 40 14C48 15 48 27 41 30V47Z%22 fill=%22%23fff%22 stroke=%22%231c1210%22 stroke-width=%227%22/%3E%3Cpath d=%22M12 47V30C5 27 4 16 11 14C12 5 22 4 25 9C30 3 40 6 40 14C48 15 48 27 41 30V47Z%22 fill=%22%23fff%22 stroke=%22%23f7f1e3%22 stroke-width=%224%22/%3E%3Cpath d=%22M12 38H41V47H12Z%22 fill=%22%23d17a37%22/%3E%3Cpath d=%22M27 38H41V47H30Z%22 fill=%22%2333272b%22/%3E%3Cpath d=%22M26 20C33 20 36 26 34 30C32 34 20 34 18 30C16 26 19 20 26 20Z%22 fill=%22%23e79a9a%22/%3E%3Cg fill=%22%23e79a9a%22%3E%3Ccircle cx=%2213%22 cy=%2221%22 r=%223.6%22/%3E%3Ccircle cx=%2220%22 cy=%2213%22 r=%223.6%22/%3E%3Ccircle cx=%2232%22 cy=%2213%22 r=%223.6%22/%3E%3Ccircle cx=%2239.5%22 cy=%2221%22 r=%223.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 26 26, pointer; }
+  .cat {
+    cursor: grab;
+  }
+  /* A paper ring under the cat in hand does the same job on phones */
+  .ring {
+    fill: none;
+    stroke: #ffd35c;
+    stroke-width: 9;
+    stroke-dasharray: 26 12;
+    opacity: 0;
+  }
+  .cat[aria-pressed="true"] .ring {
+    opacity: 1;
+  }
+  .spot {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 6;
+    stroke-dasharray: 18 11;
+  }
+  /* Only the cat itself is clickable, not the empty corners of its photo */
+  .hit {
+    fill: transparent;
+  }
+  .rock,
+  .ring,
+  .carry,
+  .mark {
+    pointer-events: none;
+  }
+  .spot:focus-visible {
+    stroke: #fff8e4;
+  }
+  @media (hover: hover) {
+    .spot:hover {
+      stroke: #fff8e4;
+    }
+  }
+  .spot,
+  .cat {
+    outline: none;
+  }
+  .cat:focus-visible .ring {
+    opacity: 1;
+    stroke: #fff8e4;
+  }
+
+  /*
+   * The whole cut-out rocks between two angles in a few jerky steps, like stop motion.
+   * A pose only changes the angles, the lift and the speed.
+   */
+  .rock {
+    --from: -1.4deg;
+    --to: 1.6deg;
+    --lift: 0px;
+    --time: 2.4s;
+    animation: co-rock var(--time) steps(3, jump-none) infinite alternate;
+  }
+  .cat[data-cat="Marble"] .rock {
+    animation-delay: -1.1s;
+  }
+  @keyframes co-rock {
+    from {
+      transform: rotate(calc(var(--facing) * var(--from)));
+    }
+    50% {
+      transform: translateY(calc(-1 * var(--lift)));
+    }
+    to {
+      transform: rotate(calc(var(--facing) * var(--to)));
+    }
+  }
+
+  /* Walk: waddle and hop; the paper flips over to face the other way */
+  .move {
+    transition: transform 0s linear;
+  }
+  .turn {
+    transition: transform 0.18s;
+  }
+  [data-turned] .turn {
+    transform: scaleX(-1);
+  }
+  [data-turned] .mark-side {
+    transform: translateX(var(--mirror));
+  }
+  [data-pose="walk"] .rock {
+    --from: -5deg;
+    --to: 5deg;
+    --lift: 12px;
+    --time: 0.3s;
+  }
+
+  /* Brew sniffs: nose down, tiny quick nods */
+  [data-pose="sniff"] .rock {
+    --from: 5deg;
+    --to: 8deg;
+    --time: 0.12s;
+  }
+
+  /* Marble swats: rears back and lunges */
+  [data-pose="bat"] .rock {
+    --from: -13deg;
+    --to: 9deg;
+    --lift: 22px;
+    --time: 0.17s;
+  }
+
+  /* Talking: small nods */
+  .cat[data-talking] .rock {
+    --from: -3deg;
+    --to: 4deg;
+    --time: 0.22s;
+  }
+
+  /* Leap: straight up and down once */
+  [data-pose="leap"] .rock {
+    animation: co-leap 0.75s steps(9) 1;
+  }
+  @keyframes co-leap {
+    45% {
+      transform: translateY(-265px) rotate(calc(var(--facing) * -14deg));
+    }
+  }
+
+  /* What a cat is carrying: a smell for Brew, a small thing for Marble */
+  .carry {
+    display: none;
+  }
+  [data-carry] .carry {
+    display: inline;
+  }
+  [data-turned] .carry {
+    transform: scaleX(-1);
+  }
+
+  /* The cardboard box's clickable area moves with it */
+  .follows-box {
+    transition: transform 1.6s steps(11);
+  }
+  [data-box="moved"] .follows-box {
+    transform: translateX(900px);
+  }
+
+  /* Curious: lean back to look up, with small excited hops */
+  [data-pose="curious"] .rock {
+    --from: -10deg;
+    --to: -6deg;
+    --lift: 8px;
+    --time: 0.8s;
+  }
+
+  /* The paper question mark: pops up over a curious cat, then wobbles */
+  .mark {
+    display: none;
+  }
+  [data-pose="curious"] .mark {
+    display: inline;
+    animation:
+      co-pop 0.3s steps(4) backwards,
+      co-wobble 0.8s 0.3s steps(3, jump-none) infinite alternate;
+  }
+  @keyframes co-pop {
+    from {
+      transform: translateY(40px) scale(0);
+    }
+  }
+  @keyframes co-wobble {
+    from {
+      transform: rotate(-9deg);
+    }
+    to {
+      transform: rotate(9deg);
+    }
+  }
+</style>
+
+<style is:global>
+  /* Things that get swatted shake; things that hang swing */
+  .prop {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .hangs {
+    transform-origin: 50% 0;
+  }
+  .prop.hit {
+    animation: co-shake 0.45s steps(6);
+  }
+  .hangs.hit {
+    animation: co-swing 1.4s steps(12);
+  }
+  @keyframes co-shake {
+    20% {
+      transform: rotate(3deg);
+    }
+    50% {
+      transform: rotate(-2.4deg);
+    }
+    80% {
+      transform: rotate(1.2deg);
+    }
+  }
+  @keyframes co-swing {
+    15% {
+      transform: rotate(24deg);
+    }
+    40% {
+      transform: rotate(-17deg);
+    }
+    65% {
+      transform: rotate(10deg);
+    }
+    85% {
+      transform: rotate(-4deg);
+    }
+  }
+
+  /* Whoever is speaking wobbles a little */
+  [data-speaker][data-talking] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: co-shake 0.5s steps(5) infinite;
+  }
+</style>

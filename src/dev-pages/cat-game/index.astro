@@ -1,0 +1,736 @@
+---
+/**
+ * Brew & Marble, from the torn page to the truth. Dev-only for now (/cat-game while `npm run dev` runs);
+ * it is meant to become the 404 page once it is ready. The words are in the script
+ * files, the puzzle logic in rules.ts, the engine in game.ts, and the plan in docs/cat-game-puzzles.md.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Actors from "./Actors.astro";
+import LivingRoom from "./LivingRoom.astro";
+import Balcony from "./rooms/Balcony.astro";
+import Bathroom from "./rooms/Bathroom.astro";
+import Bedroom from "./rooms/Bedroom.astro";
+import Hall from "./rooms/Hall.astro";
+import Kitchen from "./rooms/Kitchen.astro";
+import FishBar from "./worlds/FishBar.astro";
+import Giant from "./worlds/Giant.astro";
+import Grotto from "./worlds/Grotto.astro";
+import HallStreet from "./worlds/HallStreet.astro";
+import Harbour from "./worlds/Harbour.astro";
+import Lair from "./worlds/Lair.astro";
+import RealmOfMarble from "./worlds/RealmOfMarble.astro";
+import SmellCity from "./worlds/SmellCity.astro";
+
+/** Shown between the parts. */
+const intervals = [
+  {
+    part: "partOne",
+    title: "End of Part One",
+    text: "The Vacuum has the zero. The sun has been eaten. And somewhere in the dark, a detective puts on his hat.",
+    next: "Into Smell City",
+  },
+  {
+    part: "partTwo",
+    title: "End of Part Two",
+    text: "Two pieces found. One to go. The detective has a theory he doesn't like, and the Chief has changed the subject.",
+    next: "Into the Realm of Marble",
+  },
+  {
+    part: "partThree",
+    title: "End of Part Three",
+    text: "All three pieces found. The dragon sleeps. It's nearly morning, and there's a page to mend.",
+    next: "Go home",
+  },
+];
+---
+
+<BaseLayout title="Page not found" hidden>
+  <main class="game">
+    <header>
+      <h1>404: this page is missing</h1>
+      <ul class="plan" aria-label="What we need" hidden></ul>
+      <a class="button" href="/">
+        Take me home
+      </a>
+    </header>
+    <div class="stage">
+      <section>
+        <LivingRoom />
+        <Hall />
+        <Kitchen />
+        <Bathroom />
+        <Bedroom />
+        <Balcony />
+        <SmellCity game />
+        <FishBar />
+        <Harbour />
+        <HallStreet />
+        <RealmOfMarble game />
+        <Giant />
+        <Grotto />
+        <Lair />
+        <Actors />
+        <div class="darkness"></div>
+        <div class="sounds" aria-hidden="true"></div>
+      </section>
+    </div>
+    <footer>
+      <div class="choices" hidden></div>
+      <p class="caption" aria-live="polite">
+        Brew and Marble are on the case.
+      </p>
+      <button class="button hint" type="button" hidden>
+        Hint
+      </button>
+      <button class="button tool" type="button" hidden></button>
+    </footer>
+
+    <div class="card" data-card="start">
+      <h2>Somebody tore up this page.</h2>
+      <p>Two cats have offered to look into it.</p>
+      <div>
+        <button class="button" type="button" data-do="play">
+          Help the cats
+        </button>
+        <button class="button" type="button" data-do="restart" hidden>
+          Start over
+        </button>
+      </div>
+      <p class="small">
+        <button type="button" data-do="load">
+          I have a save code
+        </button>
+        <button type="button" data-do="code" hidden>
+          Get my save code
+        </button>
+      </p>
+      <p class="code" aria-live="polite"></p>
+    </div>
+
+    <div class="card" data-card="prologue" hidden>
+      <svg viewBox="0 0 300 130" role="img" aria-label="A torn page: a 4, then two missing pieces">
+        <path
+          d="M8 12L98 6L92 40L104 66L94 98L102 122L10 118L16 80L6 50Z"
+          fill="#fffaf0"
+          stroke="#d8cdb6"
+          stroke-width="2"
+        ></path>
+        <path d="M66 28L30 80H80M66 28V104" stroke="#c74b35" stroke-width="12" fill="none"></path>
+        <path
+          d="M112 8H192V120H112ZM206 8H292V120H206Z"
+          fill="none"
+          stroke="#a89a80"
+          stroke-width="3"
+          stroke-dasharray="9 7"
+        ></path>
+      </svg>
+      <h2>One piece found. Two to go.</h2>
+      <p>Something is humming in the hall. This next part is longer, and it saves as you play.</p>
+      <div>
+        <button class="button" type="button" data-do="follow">
+          Follow the humming
+        </button>
+        <a class="button" href="/">
+          Take me home
+        </a>
+      </div>
+    </div>
+
+    {intervals.map(({ part, title, text, next }) => (
+      <div class="card" data-card={part} hidden>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div>
+          <button class="button" type="button" data-do="follow">
+            {next}
+          </button>
+          <a class="button" href="/">
+            Take me home
+          </a>
+        </div>
+      </div>
+    ))}
+
+    <div class="card" data-card="partFour" hidden>
+      <svg viewBox="0 0 300 130" role="img" aria-label="The mended page: 404">
+        <path
+          d="M8 10L98 6L200 9L292 7V121L196 118L102 122L10 119Z"
+          fill="#fffaf0"
+          stroke="#d8cdb6"
+          stroke-width="2"
+        ></path>
+        <path
+          d="M66 28L30 80H80M66 28V104M250 28L214 80H264M250 28V104M150 28Q180 32 178 66Q176 102 150 104Q122 102 122 66Q122 32 150 28Z"
+          stroke="#c74b35"
+          stroke-width="12"
+          fill="none"
+        ></path>
+        <path
+          d="M78 14L122 10L124 26L80 30ZM180 98L224 102L222 118L178 114ZM84 96L124 92L126 106L86 110Z"
+          fill="#e8d38a"
+          opacity="0.85"
+        ></path>
+        <path
+          d="M8 10q-1 9 7 11q-7 6 1 12M292 94q-9 2-7 11q-9 0-9 11"
+          stroke="#7a4a2a"
+          stroke-width="4"
+          fill="none"
+        ></path>
+      </svg>
+      <h2>404: page found.</h2>
+      <p>It's a bit chewed, and it still doesn't go anywhere. But it's whole. Case closed.</p>
+      <p>Starring Brew and Marble, who are very sorry. One of them, anyway.</p>
+      <div>
+        <a class="button" href="/">
+          Take me home
+        </a>
+        <button class="button" type="button" data-do="restart">
+          Play again
+        </button>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import { startGame } from "./game";
+  import { clearSave, fromCode, load, save, toCode } from "./save";
+
+  const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+  const all = <T extends Element>(selector: string) => [...document.querySelectorAll<T>(selector)];
+  const card = (name: string) => find<HTMLElement>(`[data-card="${name}"]`);
+  const button = (name: string) => find<HTMLButtonElement>(`[data-do="${name}"]`);
+  const stage = find<HTMLElement>(".stage");
+  const hintButton = find<HTMLButtonElement>(".hint");
+
+  // Show the living room behind the start card until the game takes over.
+  find<SVGElement>('svg[data-room="living"]').style.display = "";
+  // On an upright phone the room is wider than the screen: start in the middle, near the cats.
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+
+  const saved = load();
+  if (saved) {
+    button("play").textContent = "Carry on";
+    button("restart").hidden = button("code").hidden = false;
+  }
+
+  button("code").addEventListener("click", () => {
+    find(".code").textContent = `Write this down, or take a photo of it: ${toCode(load()!)}`;
+  });
+  button("load").addEventListener("click", () => {
+    const code = prompt("Type your save code:");
+    if (code === null) return;
+    const found = fromCode(code);
+    if (!found) {
+      find(".code").textContent = "That code doesn't look right. Check each letter against your note.";
+      return;
+    }
+    save(found);
+    location.reload();
+  });
+
+  let game: ReturnType<typeof startGame>;
+  button("play").addEventListener("click", () => {
+    card("start").hidden = true;
+    hintButton.hidden = false;
+    game = startGame({
+      section: find<HTMLElement>("section"),
+      stage,
+      caption: find<HTMLElement>(".caption"),
+      choices: find<HTMLElement>(".choices"),
+      hintButton,
+      toolButton: find<HTMLButtonElement>(".tool"),
+      plan: find<HTMLElement>(".plan"),
+      onEnd: (part) => {
+        hintButton.hidden = true;
+        card(part).hidden = false;
+        card(part).querySelector<HTMLElement>(".button")!.focus();
+      },
+    });
+  });
+
+  all<HTMLButtonElement>('[data-do="follow"]').forEach((b) =>
+    b.addEventListener("click", () => {
+      b.closest<HTMLElement>(".card")!.hidden = true;
+      game.carryOn();
+    }),
+  );
+
+  all<HTMLButtonElement>('[data-do="restart"]').forEach((b) =>
+    b.addEventListener("click", () => {
+      clearSave();
+      location.reload();
+    }),
+  );
+</script>
+
+<style>
+  /* Astro's own floating toolbar covers the bottom of the room. */
+  :global(astro-dev-toolbar) {
+    display: none;
+  }
+
+  .game {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: #17131a;
+  }
+
+  header,
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .button {
+    flex: none;
+    text-decoration: none;
+  }
+
+  /* What this part of the story needs, ticked off as it is found */
+  .plan {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 6px 14px;
+    list-style: none;
+    background: #f7f1e3;
+    color: #2a1c18;
+    font-weight: bold;
+    rotate: -0.6deg;
+  }
+  .plan[hidden] {
+    display: none;
+  }
+  .plan :global(li)::before {
+    content: "☐ ";
+  }
+  .plan :global(.done) {
+    text-decoration: line-through;
+    opacity: 0.65;
+  }
+  .plan :global(.done)::before {
+    content: "☑ ";
+  }
+
+  /* Things to say: strips of paper above the caption */
+  .choices {
+    position: absolute;
+    z-index: 1;
+    bottom: 100%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: min(94vw, 560px);
+    padding-bottom: 6px;
+    transform: translateX(-50%);
+  }
+  .choices[hidden] {
+    display: none;
+  }
+  .choices :global(button) {
+    padding: 9px 16px;
+    border: 0;
+    background: #f7f1e3;
+    color: #2a1c18;
+    font: inherit;
+    font-weight: bold;
+    box-shadow: 3px 4px 6px rgba(28, 18, 16, 0.5);
+    cursor: pointer;
+  }
+  .choices :global(button:nth-child(odd)) {
+    rotate: -0.7deg;
+  }
+  .choices :global(button:hover),
+  .choices :global(button:focus-visible) {
+    background: #ffd35c;
+  }
+  .choices :global(.asked) {
+    color: #7d7165;
+  }
+  .choices :global(.bye) {
+    background: #a9392a;
+    color: #fffaf0;
+  }
+
+  /* What the cats say: a strip of paper under the room. Fixed height, so the room never jumps. */
+  footer {
+    position: relative;
+    min-height: 78px;
+    justify-content: center;
+  }
+
+  .caption {
+    margin: 0;
+    padding: 10px 18px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    text-align: center;
+    rotate: -0.5deg;
+  }
+  /* Brew leaves gaps where other people put commas. */
+  .caption,
+  .choices :global(button) {
+    white-space: pre-wrap;
+  }
+  /* The Narrator gets better paper than the cats do. */
+  .caption:global([data-who="Narrator"]) {
+    max-width: 860px;
+    background: #2a1c18;
+    color: #f7f1e3;
+    outline: 1px solid #c9a45c;
+    outline-offset: -5px;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.35;
+    rotate: 0deg;
+    text-wrap: balance;
+  }
+  .caption:global([data-who="Narrator"]) :global(b) {
+    color: #e8c15f;
+  }
+  .caption :global(em) {
+    color: #a9392a;
+    font-style: normal;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+  }
+
+  /* Comic book sounds: torn strips of paper, slapped on, which then drop off */
+  .sounds {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+  }
+  .sounds :global(span) {
+    position: absolute;
+    line-height: 1;
+    white-space: nowrap;
+    translate: -50% -50%;
+    rotate: var(--tilt);
+    filter: drop-shadow(3px 5px 3px rgba(28, 18, 16, 0.5));
+    animation: slap 1.7s steps(16) forwards;
+  }
+  .sounds :global(i) {
+    display: block;
+    padding: 0.32em 0.6em 0.26em;
+    background: #f7f1e3;
+    color: #a9392a;
+    font-size: 4.6cqh;
+    font-style: normal;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    /* prettier-ignore */
+    clip-path: polygon(0 9%, 14% 3%, 31% 7%, 52% 0, 74% 6%, 100% 2%, 97% 28%, 100% 55%, 96% 80%, 99% 97%, 78% 93%, 55% 100%, 33% 94%, 12% 99%, 2% 95%, 4% 66%, 0 40%);
+  }
+  .sounds :global([data-who="Brew"] i) {
+    color: #2f6b62;
+  }
+  .sounds :global([data-noise] i) {
+    background: #4a3040;
+    color: #f7f1e3;
+  }
+  @keyframes slap {
+    from {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+    8%,
+    62% {
+      transform: none;
+      opacity: 1;
+    }
+    70% {
+      transform: rotate(calc(var(--side) * 14deg));
+      transform-origin: 0 0;
+      opacity: 1;
+    }
+    to {
+      transform: translate(calc(var(--side) * 30%), 420%) rotate(calc(var(--side) * 70deg));
+      opacity: 0;
+    }
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: auto hidden;
+    container-type: size;
+  }
+
+  section {
+    position: relative;
+    flex: none;
+    margin: auto;
+    overflow: hidden;
+    isolation: isolate;
+    width: min(100cqw, 100cqh * 16 / 9);
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Upright phones: keep the room tall and let it slide sideways. */
+  @media (orientation: portrait) {
+    section {
+      width: calc(min(100cqh, 130cqw) * 16 / 9);
+    }
+  }
+
+  section :global(svg) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  section :global(svg svg) {
+    position: static;
+  }
+
+  /* Walking into another room: a quick blink */
+  .darkness {
+    position: absolute;
+    inset: 0;
+    background: #17131a;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s steps(4);
+  }
+  section:global(.leaving) .darkness {
+    opacity: 1;
+  }
+  section:global(.dark) .darkness {
+    opacity: 0.9;
+    transition: opacity 0.6s steps(3);
+  }
+
+  /* A new world is cut open around the cats, and its scenery pops up */
+  section :global(.opening) {
+    z-index: 1;
+    animation: open 1.9s steps(20) backwards;
+  }
+  section :global(.actors),
+  .darkness {
+    z-index: 2;
+  }
+  @keyframes open {
+    from {
+      clip-path: circle(0 at 45% 75%);
+    }
+    to {
+      clip-path: circle(120% at 45% 75%);
+    }
+  }
+  section :global(.opening .pop) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: pop 0.55s calc(0.5s + var(--order) * 0.12s) steps(7) backwards;
+  }
+  @keyframes pop {
+    from {
+      transform: scaleY(0);
+    }
+    70% {
+      transform: scaleY(1.08);
+    }
+  }
+  /* Marble's box became the police station and the royal ship */
+  section :global([data-box="moved"] .follows-box) {
+    transform: translateX(900px);
+  }
+
+  /* Blinking from one world to the next: two eyelids */
+  section::before,
+  section::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: 0 0 auto;
+    height: 51%;
+    background: #17131a;
+    transform: translateY(-101%);
+    transition: transform 0.2s steps(5);
+    pointer-events: none;
+  }
+  section::after {
+    inset: auto 0 0;
+    transform: translateY(101%);
+  }
+  section:global(.blink)::before,
+  section:global(.blink)::after {
+    transform: none;
+  }
+
+  /* Brew's notebook: loose scraps instead of a list */
+  .choices:global(.notebook) {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    margin-bottom: 8px;
+    background: #d9b98a;
+    box-shadow: 6px 8px 12px rgba(28, 18, 16, 0.55);
+  }
+  .notebook :global(p) {
+    flex: 1 0 100%;
+    margin: 0;
+    color: #2a1c18;
+    font-weight: bold;
+    text-align: center;
+  }
+  .choices :global(.clue[aria-pressed="true"]) {
+    background: #ffd35c;
+    outline: 3px solid #a9392a;
+  }
+
+  /* The staring contest: something precious, on its way to the edge */
+  .choices :global(.ledge) {
+    position: relative;
+    width: 100%;
+    height: 74px;
+  }
+  .choices :global(.ledge::after) {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 72%;
+    height: 14px;
+    background: #8a4b2a;
+    box-shadow: 3px 4px 6px rgba(28, 18, 16, 0.5);
+  }
+  .choices :global(.ledge span) {
+    --at: 0;
+    position: absolute;
+    bottom: 14px;
+    left: calc(4% + var(--at) * 62%);
+    max-width: 46%;
+    padding: 8px 14px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    font-weight: bold;
+    transform: translateX(calc(var(--at) * -34%));
+    transition: left 0.5s steps(5);
+  }
+  .choices :global(.ledge .teetering) {
+    transform-origin: 40% 100%;
+    animation: teeter 0.5s steps(4) infinite alternate;
+  }
+  @keyframes teeter {
+    from {
+      transform: translateX(-34%) rotate(2deg);
+    }
+    to {
+      transform: translateX(-34%) rotate(13deg);
+    }
+  }
+  .choices :global(.ledge .fell) {
+    opacity: 0;
+    transform: translate(40%, 120px) rotate(70deg);
+    transition:
+      left 0.4s steps(4),
+      transform 0.6s 0.4s steps(6),
+      opacity 0.2s 0.9s;
+  }
+
+  /* Small screens: the header has to fit the plan as well */
+  @media (max-width: 640px) {
+    .caption:global([data-who="Narrator"]) {
+      padding: 9px 13px;
+      font-size: 0.88rem;
+    }
+    header {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    h1 {
+      font-size: 0.85rem;
+    }
+    header .button {
+      font-size: 0.85rem;
+    }
+    .plan {
+      order: 3;
+      margin: auto;
+    }
+    footer {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  /* The start and end cards: a sheet of paper laid over the room */
+  .card {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: min(90vw, 440px);
+    padding: 22px;
+    background: #f7f1e3;
+    color: #2a1c18;
+    text-align: center;
+    box-shadow: 8px 11px 14px rgba(28, 18, 16, 0.55);
+    transform: translate(-50%, -50%) rotate(-1deg);
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .card h2 {
+    margin: 0 0 8px;
+  }
+
+  .card p {
+    margin: 0 0 16px;
+  }
+
+  .card div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .card .button {
+    background: #a9392a;
+    color: #fffaf0;
+  }
+
+  .card .small button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .card .small {
+    margin: 14px 0 0;
+  }
+  .card .code {
+    margin: 8px 0 0;
+    font-weight: bold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    section :global(*) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
