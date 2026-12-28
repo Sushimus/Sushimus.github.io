@@ -1,8 +1,8 @@
 # Brew & Marble: adventure plan (draft 2, spoilers)
 
-Status: plan approved 2026-12-28. **The whole story is built and playable** at `/cat-game` (dev only), from the
+Status: plan approved 2026-12-28. **The whole story is the live 404 page** (`src/pages/404.astro`), from the
 prologue to the ending. Nobody has playtested it yet. The words are in `script.ts` (prologue and Part One),
-`script-city.ts`, `script-realm.ts` and `script-truth.ts` in `src/dev-pages/cat-game/`.
+`script-city.ts`, `script-realm.ts` and `script-truth.ts` in `src/cat-game/`.
 Draft 1 was a 5 to 8 minute game in one room. Its three puzzles now open Part One.
 
 ## Target
@@ -91,7 +91,7 @@ Long adventures live on their conversations, so the apartment needs residents. E
 ## What a long game needs from a 404 page
 
 - The "page missing" message and a normal link home are always on screen.
-- The game loads only when someone starts to play, then one room at a time.
+- It stays small. All 14 scenes load together, because the whole page is only about 250 KB compressed. Split it by room if it ever grows a lot (more photos, for example).
 - Progress saves by itself. Safari can erase saves after 7 days without a visit, so there is also a short **save code** to copy.
 
 ## Size, as built
@@ -105,12 +105,11 @@ Long adventures live on their conversations, so the apartment needs residents. E
 
 The 7-hour target is **not met**. Playtest first, then lengthen the parts people enjoy most. Good places to grow: more cases for the notebook, and more characters to stare down.
 
-## Still to do before it can be the 404 page
+## Still to do
 
 1. Playtest with real people, and time them.
 2. Try it on real phones and in Safari.
-3. Load the game only when someone starts it, and one room at a time. Right now all 14 scenes load together.
-4. Decide whether to publish the prologue first or the whole story.
+3. Grow it toward the 7 hours, starting with the parts people enjoy most.
 
 ## Hooks for later sub-games
 
@@ -118,7 +117,7 @@ Left unexplained on purpose: the note on the fridge, the cereal box, and what li
 
 ## Controls
 
-A plain click **looks**: the Narrator describes the thing (`src/dev-pages/cat-game/looks.ts`), and
+A plain click **looks**: the Narrator describes the thing (`src/cat-game/looks.ts`), and
 nothing in the story changes. To **use a cat**, click the cat, then the thing. Each cat is good for one
 use, then the click goes back to looking. Click the same cat again, or press Escape, to put it down.
 The cursor shows which it is: a magnifying glass, Brew's face or Marble's paw. Ways out of a room need a
@@ -127,7 +126,7 @@ cat too. This replaced "one cat is always active" (owner's decision, 2026-12-28)
 ## The Narrator
 
 Each time a cat would speak there is a 20% chance that the Narrator does instead (`CHANCE` in
-`src/dev-pages/cat-game/narrator.ts`, where all his lines are too). He tells the cats' story in grand
+`src/cat-game/narrator.ts`, where all his lines are too). He tells the cats' story in grand
 past-tense English, announces what happens next, and sulks if the player does something else. The cats
 never hear him. He never hides a clue: before a scene he speaks first and the scene still plays, on an
 ordinary thing the cat's line waits for the next click, and on a hint he reads the hint out.

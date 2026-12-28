@@ -45,6 +45,7 @@ src/
   components/     ← SiteHeader, Panel, ProjectCard, SlidingPhotos
   islands/        ← React apps: moss/ (game + editor), cobblemon/ (exporter)
   pages/          ← one file per URL
+  cat-game/       ← the game on the 404 page (its page file is pages/404.astro)
   dev-pages/      ← pages that only exist in `npm run dev`
 ```
 

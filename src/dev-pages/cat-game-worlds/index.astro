@@ -3,12 +3,12 @@
  * Dev-only mockup of the two imagined worlds (/cat-game/worlds). It tests the look, the
  * transformation, and the main rule: what changes in one world stays changed in the others.
  */
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import LivingRoom from "../LivingRoom.astro";
-import RealmOfMarble from "./RealmOfMarble.astro";
-import SmellCity from "./SmellCity.astro";
-import WorldCats from "./WorldCats.astro";
-import { things, worlds } from "./things";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LivingRoom from "../../cat-game/LivingRoom.astro";
+import RealmOfMarble from "../../cat-game/worlds/RealmOfMarble.astro";
+import SmellCity from "../../cat-game/worlds/SmellCity.astro";
+import WorldCats from "../../cat-game/worlds/WorldCats.astro";
+import { things, worlds } from "../../cat-game/worlds/things";
 ---
 
 <BaseLayout title="Cat game: imagined worlds" hidden>
@@ -85,7 +85,7 @@ import { things, worlds } from "./things";
 </BaseLayout>
 
 <script>
-  import { box, things, worlds, type World } from "./things";
+  import { box, things, worlds, type World } from "../../cat-game/worlds/things";
 
   const section = document.querySelector<HTMLElement>("section")!;
   const stage = document.querySelector<HTMLElement>(".stage")!;

@@ -25,16 +25,12 @@ const devOnlyPages = {
         entrypoint: "./src/dev-pages/brew-cropper.astro",
       });
       injectRoute({
-        pattern: "/cat-game",
-        entrypoint: "./src/dev-pages/cat-game/index.astro",
-      });
-      injectRoute({
         pattern: "/cat-game/worlds",
-        entrypoint: "./src/dev-pages/cat-game/worlds/index.astro",
+        entrypoint: "./src/dev-pages/cat-game-worlds/index.astro",
       });
       injectRoute({
         pattern: "/cat-game/sounds",
-        entrypoint: "./src/dev-pages/cat-game/sound-looks/index.astro",
+        entrypoint: "./src/dev-pages/cat-game-sounds/index.astro",
       });
       injectRoute({
         pattern: "/cat-game/styles",
