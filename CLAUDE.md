@@ -22,9 +22,9 @@ before saying something is done. Verify visual changes in the browser preview (`
   are kept in the repo on purpose. Never delete, move out, compress, or strip any Brew file from
   git history, and never publish these subfolders: the photo globs in `src/lib/photos.ts`
   (top-level files only) skip them. Copies live in
-  `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram\` and `...\brew-archive\`.
-  The one big backup is `...\brew-and-marble\`: just two folders, `originals\` (Brew & Marble
-  and Instagram) and `crops\` (all crops). Add no more subfolders. Copy new crops there too. Never put
+  the one big backup, `C:\Users\sushi\Backups\Sushimus.github.io\brew-and-marble\`: just two folders,
+  `originals\` (Brew & Marble, Instagram and the older archive photos) and `crops\` (all crops). Add no
+  more subfolders. Copy new crops there too. Never put
   the Brew & Marble originals in this public repo: most contain GPS locations (the crops don't).
   Crops made with the Brew cropper (`brew/ig-<id>-<n>.jpg` from the Instagram files,
   `brew/bm-<id>-<n>.jpg` from the Brew & Marble folder) are copies and are meant to be published.
