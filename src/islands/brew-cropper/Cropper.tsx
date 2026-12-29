@@ -2,8 +2,8 @@
  * Brew cropper. DEV ONLY: mounted at /brew/cropper by the dev-only-pages integration in
  * astro.config.mjs and never published.
  *
- * Walks through the Instagram dump (photos, and frames paused from videos), lets you crop squares
- * out of them, and saves each crop into the gallery folder as ig-<id>-<n>.jpg. Cropping happens
+ * Walks through the Brew & Marble folder (photos, and frames paused from videos), lets you crop squares
+ * out of them, and saves each crop into the gallery folder as bm-<id>-<n>.jpg. Cropping happens
  * here at the source's full resolution; the local helper in src/dev-pages/brew-cropper-server.ts
  * only writes and deletes the files.
  */
@@ -23,6 +23,7 @@ const MIN_SIZE = 64;
 const SOFT_SIZE = 300;
 
 const sourceUrl = (name: string) => `${API}/source/${encodeURIComponent(name)}`;
+const thumbUrl = (name: string) => `${API}/thumb/${encodeURIComponent(name)}`;
 const cropUrl = (name: string) => `${API}/crop/${encodeURIComponent(name)}`;
 
 async function fetchSources(): Promise<Source[]> {
@@ -213,7 +214,7 @@ export default function Cropper() {
   }
 
   async function remove(name: string) {
-    if (!confirm(`Remove ${name} from the gallery? (The Instagram original is not touched.)`)) return;
+    if (!confirm(`Remove ${name} from the gallery? (Your original is not touched.)`)) return;
     const res = await fetch(cropUrl(name), { method: "DELETE" });
     setStatus(res.ok ? `Removed ${name}.` : `Could not remove: ${await res.text()}`);
     await refresh();
@@ -225,7 +226,7 @@ export default function Cropper() {
   return (
     <div className="cropper">
       <aside className="panel cropper-list">
-        <h2>Instagram ({sources.length})</h2>
+        <h2>Brew & Marble ({sources.length})</h2>
         <ol>
           {sources.map((s, i) => (
             <li key={s.name}>
@@ -235,7 +236,7 @@ export default function Cropper() {
                 onClick={() => goTo(i)}
               >
                 {s.kind === "photo" ? (
-                  <img src={sourceUrl(s.name)} alt="" loading="lazy" />
+                  <img src={thumbUrl(s.name)} alt="" loading="lazy" />
                 ) : (
                   <span className="cropper-video-thumb">▶</span>
                 )}

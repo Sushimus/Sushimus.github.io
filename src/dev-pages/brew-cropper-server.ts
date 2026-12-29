@@ -2,12 +2,14 @@
  * DEV ONLY. The local helper behind the Brew cropper page (/brew/cropper). It is plugged into
  * the dev server by the dev-only-pages integration in astro.config.mjs and never published.
  *
- * It reads the Instagram dump in src/assets/photos/brew/instagram/ (never changing it) and writes
- * the crops you save as src/assets/photos/brew/ig-<id>-<n>.jpg, where the gallery picks them up.
- * It can only delete files it made itself (names matching CROP_NAME).
+ * It reads the photos in Downloads/Brew & Marble (never changing them) and writes the crops you save
+ * as src/assets/photos/brew/bm-<id>-<n>.jpg, where the gallery picks them up. It can only delete
+ * files it made from that folder (names matching CROP_NAME). The older ig-* crops came from the
+ * Instagram folder, which is finished, so they are left alone.
  *
  *   GET    /__brew-cropper/list          sources + the crops already saved from each
- *   GET    /__brew-cropper/source/<name> an Instagram file (supports video seeking)
+ *   GET    /__brew-cropper/source/<name> an original photo or video (supports video seeking)
+ *   GET    /__brew-cropper/thumb/<name>  a small copy of a photo, for the list
  *   GET    /__brew-cropper/crop/<name>   a saved crop
  *   POST   /__brew-cropper/save?source=  body = cropped image; saved as JPEG
  *   DELETE /__brew-cropper/crop/<name>   remove a saved crop
@@ -16,14 +18,19 @@ import { createReadStream } from "node:fs";
 import { readdir, stat, unlink } from "node:fs/promises";
 import { Buffer } from "node:buffer";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { homedir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 export const CROPPER_API = "/__brew-cropper";
 
-const CROP_NAME = /^ig-[a-z0-9]+-\d+\.jpg$/;
-const MAX_UPLOAD = 30 * 1024 * 1024;
+/** Where the originals are. Point this at another folder to crop from there. */
+const SOURCE_DIR = path.join(homedir(), "Downloads", "Brew & Marble");
+const CROP_NAME = /^bm-[a-z0-9]+-\d+\.jpg$/;
+/** The biggest crop kept, in pixels: enough for any screen, and it keeps the repo small. */
+const MAX_SIZE = 2000;
+const MAX_UPLOAD = 100 * 1024 * 1024;
 const TYPES: Record<string, { mime: string; kind: "photo" | "video" }> = {
   ".jpg": { mime: "image/jpeg", kind: "photo" },
   ".jpeg": { mime: "image/jpeg", kind: "photo" },
@@ -36,8 +43,10 @@ const TYPES: Record<string, { mime: string; kind: "photo" | "video" }> = {
 type Source = { name: string; id: string; kind: "photo" | "video" };
 
 function idFor(name: string) {
-  const match = /instagram_([0-9a-z]+)\./i.exec(name);
-  return (match ? match[1] : path.parse(name).name).toLowerCase().replace(/[^a-z0-9]/g, "");
+  return path
+    .parse(name)
+    .name.toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 }
 
 const cropNumber = (name: string) => Number(/-(\d+)\.jpg$/.exec(name)?.[1] ?? 0);
@@ -99,7 +108,6 @@ async function readBody(req: IncomingMessage) {
 
 export function brewCropperMiddleware(root: URL) {
   const brewDir = fileURLToPath(new URL("src/assets/photos/brew/", root));
-  const instagramDir = path.join(brewDir, "instagram");
 
   return async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const url = new URL(req.url ?? "/", "http://localhost");
@@ -108,7 +116,7 @@ export function brewCropperMiddleware(root: URL) {
     try {
       const [action = "", rawName = ""] = url.pathname.slice(CROPPER_API.length + 1).split("/");
       const name = decodeURIComponent(rawName);
-      const sources = await listSources(instagramDir);
+      const sources = await listSources(SOURCE_DIR);
       const crops = (await readdir(brewDir)).filter((file) => CROP_NAME.test(file));
 
       if (req.method === "GET" && action === "list") {
@@ -117,7 +125,7 @@ export function brewCropperMiddleware(root: URL) {
             name: source.name,
             kind: source.kind,
             crops: crops
-              .filter((crop) => crop.startsWith(`ig-${source.id}-`))
+              .filter((crop) => crop.startsWith(`bm-${source.id}-`))
               .sort((a, b) => cropNumber(a) - cropNumber(b)),
           })),
         });
@@ -126,7 +134,17 @@ export function brewCropperMiddleware(root: URL) {
       if (req.method === "GET" && action === "source") {
         const source = sources.find((s) => s.name === name);
         if (!source) return fail(res, 404, "No such source");
-        return await sendFile(req, res, path.join(instagramDir, source.name));
+        return await sendFile(req, res, path.join(SOURCE_DIR, source.name));
+      }
+
+      if (req.method === "GET" && action === "thumb") {
+        const source = sources.find((s) => s.name === name && s.kind === "photo");
+        if (!source) return fail(res, 404, "No such photo");
+        const file = path.join(SOURCE_DIR, source.name);
+        const thumb = await sharp(file).rotate().resize(120, 160, { fit: "cover" }).jpeg().toBuffer();
+        res.setHeader("Content-Type", "image/jpeg");
+        res.setHeader("Cache-Control", "max-age=3600");
+        return res.end(thumb);
       }
 
       if (req.method === "GET" && action === "crop") {
@@ -138,9 +156,12 @@ export function brewCropperMiddleware(root: URL) {
         const source = sources.find((s) => s.name === url.searchParams.get("source"));
         if (!source) return fail(res, 400, "Unknown source");
         const body = await readBody(req);
-        const taken = crops.filter((crop) => crop.startsWith(`ig-${source.id}-`)).map(cropNumber);
-        const file = `ig-${source.id}-${Math.max(0, ...taken) + 1}.jpg`;
-        await sharp(body).jpeg({ quality: 90, mozjpeg: true }).toFile(path.join(brewDir, file));
+        const taken = crops.filter((crop) => crop.startsWith(`bm-${source.id}-`)).map(cropNumber);
+        const file = `bm-${source.id}-${Math.max(0, ...taken) + 1}.jpg`;
+        await sharp(body)
+          .resize(MAX_SIZE, MAX_SIZE, { fit: "inside", withoutEnlargement: true })
+          .jpeg({ quality: 90, mozjpeg: true })
+          .toFile(path.join(brewDir, file));
         return json(res, { name: file });
       }
 

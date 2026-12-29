@@ -23,8 +23,11 @@ before saying something is done. Verify visual changes in the browser preview (`
   git history, and never publish these subfolders: the photo globs in `src/lib/photos.ts`
   (top-level files only) skip them. Copies live in
   `C:\Users\sushi\Backups\Sushimus.github.io\brew-instagram\` and `...\brew-archive\`.
-  Crops made from the Instagram files with the Brew cropper (`brew/ig-<id>-<n>.jpg`) are copies and
-  are meant to be published.
+  The one big backup is `...\brew-and-marble\`: just two folders, `originals\` (Brew & Marble
+  and Instagram) and `crops\` (all crops). Add no more subfolders. Copy new crops there too. Never put
+  the Brew & Marble originals in this public repo: most contain GPS locations (the crops don't).
+  Crops made with the Brew cropper (`brew/ig-<id>-<n>.jpg` from the Instagram files,
+  `brew/bm-<id>-<n>.jpg` from the Brew & Marble folder) are copies and are meant to be published.
 - **No other big media in git.** Videos and other files over ~5 MB stay out of the repo (history was
   cleaned once already). Keep backups outside the repo.
 - Publishing = pushing to `master` (GitHub Actions deploys). Commit/push only when the owner asks.
@@ -70,16 +73,23 @@ The versions they were made from (400px; 480px for the `ig-` crops) are the real
 in `src/assets/photos/brew/archive/pre-upscale-400px/` under the same names. Never delete them. To
 drop a bad upscale, copy its original back over it.
 
-### Crop Instagram photos/videos of Brew into the gallery
+`135.jpg`…`151.jpg` were replaced by sharper `bm-*` crops of the same photos (Dec 2026); the old
+upscales are in `archive/replaced-dec-2026/`. New photos can repeat ones already on the site (some were
+downloaded from it), so check for duplicates before publishing. A close-up and a wide shot of the same
+photo are not duplicates when the owner made both on purpose.
 
-1. `npm run dev`, open `http://localhost:4321/brew/cropper`.
+### Crop photos/videos of Brew and Marble into the gallery
+
+1. `npm run dev`, open `http://localhost:4321/brew/cropper`. It shows the photos in the owner's
+   `Downloads\Brew & Marble` folder (`SOURCE_DIR` in `src/dev-pages/brew-cropper-server.ts`).
 2. Pick a photo (or a video: pause it, click **Use this frame**), rotate if needed, place the square
-   box, click **Save crop**. Each crop is saved as `src/assets/photos/brew/ig-<id>-<n>.jpg`;
-   **Remove** deletes only those crop files, never the Instagram originals.
-3. Crops are at the source's resolution (≤480px for photos, ≤720px for video frames). Restart
-   `npm run dev` to see new crops on `/brew` (the dev server ignores them so saving doesn't reload
-   the page). To match the rest of the gallery, upscale new crops the same way and move the
-   un-upscaled crops into `archive/pre-upscale-400px/`. Commit and push to publish.
+   box, click **Save crop**. Each crop is saved as `src/assets/photos/brew/bm-<id>-<n>.jpg`, at most
+   2000px; **Remove** deletes only those crop files, never the originals.
+3. Restart `npm run dev` to see new crops on `/brew` (the dev server ignores them so saving doesn't
+   reload the page). They are sharp already, so they need no AI upscaling. Commit and push to publish.
+
+The Instagram folder is finished (owner, Dec 2026): the cropper no longer reads it. Its files and the
+`ig-*` crops stay in the repo.
 
 ### Add an Of Moss and Bones encounter
 

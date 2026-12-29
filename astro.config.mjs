@@ -15,7 +15,7 @@ const devOnlyPages = {
       if (command !== "dev") return;
       // Saving a crop must not reload every open page (it would throw you back to the first
       // photo), so the dev server ignores the cropper's own files. Restart dev to see them on /brew.
-      updateConfig({ vite: { server: { watch: { ignored: ["**/src/assets/photos/brew/ig-*.jpg"] } } } });
+      updateConfig({ vite: { server: { watch: { ignored: ["**/src/assets/photos/brew/bm-*.jpg"] } } } });
       injectRoute({
         pattern: "/moss/editor",
         entrypoint: "./src/dev-pages/moss-editor.astro",
